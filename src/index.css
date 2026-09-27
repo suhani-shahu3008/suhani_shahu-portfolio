@@ -1915,7 +1915,6 @@ body,
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--bg-void);
 }
 
 .cs-featured__scrim {
