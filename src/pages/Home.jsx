@@ -11,6 +11,21 @@ export default function Home() {
     const onMessage = (e) => {
       const route = e.data?.kageNav
       if (typeof route === 'string') navigate(route)
+
+      // External links from inside the sandboxed frame: a popup opened there
+      // inherits the sandbox and breaks (Behance, LinkedIn...). Open it from
+      // here instead. Same-origin senders only, and http(s) URLs only.
+      const url = e.data?.kageOpen
+      if (typeof url === 'string' && e.origin === window.location.origin) {
+        try {
+          const { protocol } = new URL(url)
+          if (protocol === 'https:' || protocol === 'http:') {
+            window.open(url, '_blank', 'noopener,noreferrer')
+          }
+        } catch {
+          // not a valid URL — ignore
+        }
+      }
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)

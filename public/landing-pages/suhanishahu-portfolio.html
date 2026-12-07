@@ -5073,6 +5073,18 @@ function wireNav() {
       parent.postMessage({ kageNav: route }, '*');
     });
   });
+  /* external links (Behance, LinkedIn, GitHub …). This frame is sandboxed and
+     a popup opened from a sandboxed frame inherits the sandbox — scripts off,
+     storage blocked — so sites like Behance open as a dead page. Hand the URL
+     to the parent to open instead, where there is no sandbox. Only runs when
+     the page really is embedded; opened on its own, links behave normally. */
+  document.addEventListener('click', e => {
+    if (parent === window) return;
+    const a = e.target.closest && e.target.closest('a[target="_blank"]');
+    if (!a || !/^https?:\/\//i.test(a.href)) return;
+    e.preventDefault();
+    parent.postMessage({ kageOpen: a.href }, '*');
+  });
   window.addEventListener('scroll', () => {
     const y = scrollY;
     const a = Math.round(progressFor(y));
