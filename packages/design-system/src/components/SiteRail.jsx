@@ -55,7 +55,7 @@ export default function SiteRail({ sections = DEFAULT_SECTIONS }) {
     <div className="rail" aria-hidden="true">
       {sections.map((s, i) => (
         <button
-          key={s.label}
+          key={s.id || s.label}
           type="button"
           className={i === active ? 'on' : ''}
           tabIndex={-1}

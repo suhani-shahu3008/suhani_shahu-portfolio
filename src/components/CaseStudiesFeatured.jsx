@@ -7,7 +7,7 @@ const AUTOPLAY_MS = 1100
 export default function CaseStudiesFeatured({ projects }) {
   const outerRef = useRef(null)
   const stageRef = useRef(null)
-  const featured = projects.slice(0, 4)
+  const featured = projects
 
   useEffect(() => {
     featured.forEach((p) => {

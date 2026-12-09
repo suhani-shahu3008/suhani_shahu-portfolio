@@ -13,47 +13,79 @@ function ArrowIcon() {
   )
 }
 
+// Placeholder copy until the real project descriptions are written.
+const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.'
+
+// The five case studies, in the same order and with the same images as the
+// homepage cards. Tags are copied verbatim, in order, from the homepage cards.
 const PROJECTS = [
   {
     id: 'cs-01',
     num: '01',
-    slug: 'speedline-couriers-logistics-dashboard',
-    title: 'SpeedLine Couriers Logistics Dashboard',
-    desc: 'Speedline Couriers is a route planner-based logistics dashboard designed to help manage and optimize delivery operations. The goal of this project was to simplify route planning, improve efficiency, and present complex logistics data in a clear and easy-to-use way.',
-    tags: ['Dashboard', 'Logistics', 'Product Design'],
-    image: '/case-studies/logistics-dashboard.png',
+    slug: 'the-anomaly-observatory',
+    title: 'The Anomaly Observatory',
+    desc: 'The Anomaly Observatory is an immersive VR experience that brings unexplained phenomena to life through spatial exploration and interactive storytelling. Built around a futuristic, lotus-inspired virtual observatory, it acts as a gateway to mysterious events, documented evidence, and competing theories. Users explore anomaly exhibits and transition into dedicated 3D environments before returning to the central Observatory. The project combines UX research, user flows, spatial and interaction design, 3D environment development, and VR prototyping, refined through two rounds of user testing.',
+    tags: ['Spatial Design', 'AR/VR', 'UI/UX Design', '3D Modelling', 'Immersive Experience'],
+    image: '/case-studies/the-anomaly-observatory.webp',
     layout: 'split',
   },
   {
     id: 'cs-02',
     num: '02',
-    slug: 'vr-mall-navigator',
-    title: 'VR Mall Navigator',
-    desc: 'A smart indoor navigation and parking assistance mobile app for VR Mall that helps users easily locate stores, facilities, and parking spots using interactive 2D maps, AR-based directions, and a real-time parking reservation system. The project focused on improving wayfinding, reducing navigation confusion, and enhancing the overall mall experience through a seamless, user-friendly interface and integrated navigation ecosystem.',
-    tags: ['XR / Spatial', 'Navigation', 'Retail'],
-    image: '/case-studies/vr-mall-navigator.png',
+    slug: 'the-abandoned-gym-after-the-flood',
+    title: 'The Abandoned Gym: After the Flood',
+    desc: 'The Abandoned Gym: After the Flood reimagines a once-active fitness space as an abandoned world transformed by a devastating flood. Rusted equipment, damaged walls, standing water, broken glass, and overgrown vegetation bring the forgotten environment to life. Through 3D environment modelling, material exploration, lighting, and spatial design, the project creates a cinematic horror experience with a haunting horror abandoned atmosphere. Extended into an immersive VR walkthrough, the project allows users to experience the environment through spatial exploration.',
+    tags: ['AR/VR', 'Environment Design', '3D Modelling', 'Spatial Design', 'Product Design'],
+    image: '/case-studies/the-abandoned-gym-after-the-flood.webp',
     layout: 'split-reverse',
   },
   {
     id: 'cs-03',
     num: '03',
-    slug: 'netflix-vr-menu',
-    title: 'Netflix VR Menu',
-    desc: 'Designed a virtual reality Netflix menu interface to explore immersive content browsing and interaction within a VR environment. Focused on user experience, spatial navigation, visual hierarchy, and interactive UI elements to create an engaging and futuristic entertainment platform.',
-    tags: ['XR / Spatial', 'Entertainment', 'Interaction Design'],
-    image: '/case-studies/netflix-vr-menu-interface.png',
+    slug: 'bharat-sanskriti-website',
+    title: 'Bharat Sanskriti Website',
+    desc: 'Bharat Sanskriti is an introductory website concept for a visionary future civilization in Dubai, rooted in Indian culture and heritage. The project presents a futuristic ecosystem of cultural experiences, wellness, luxury living, and smart infrastructure through immersive visual storytelling and a contemporary digital experience, introducing the larger vision to potential investors, future residents, and the wider audience.',
+    website: 'https://bharatsanskrit.com/',
+    tags: ['UI/UX Design', 'Website Design', 'Concept Website', 'Introductory Experience'],
+    image: '/case-studies/bharat-sanskriti-website.webp',
+    live: 'left',
     layout: 'split',
   },
   {
     id: 'cs-04',
     num: '04',
-    slug: 'smart-home-control-dashboard',
-    title: 'Smart Home Control Dashboard',
-    desc: 'A smart home control dashboard designed to simplify the management of home devices through a centralized and intuitive interface. The project focuses on creating a clean, modern UI that allows users to monitor, control, and automate smart home functions efficiently.',
-    tags: ['Dashboard', 'IoT', 'Product Design'],
-    image: '/case-studies/smart-home-control-dashboard.png',
+    slug: 'gloitel-consulting-website-redesign',
+    title: 'Gloitel Consulting: Website Redesign',
+    desc: "Gloitel Consulting is a complete website redesign that expanded the original 5-page website into nearly 60 pages. The project features a consistent design system, reusable components and their variants, engaging micro-interactions, and animations. While retaining the brand's existing visual identity, the redesign focuses on cohesive layouts, clear visual hierarchy, and consistent grid systems throughout the website.",
+    website: 'https://www.gloitel.com/',
+    tags: ['UI/UX Design', 'Product Design', 'Website Redesign', 'Interaction Design', 'Micro-interactions'],
+    image: '/case-studies/gloitel-consulting-website-redesign.webp',
+    live: 'right',
+    imageZoom: 'soft',
     layout: 'split-reverse',
   },
+  {
+    id: 'cs-05',
+    num: '05',
+    slug: 'speedline-couriers-logistics-dashboard',
+    title: 'SpeedLine Couriers Logistics Dashboard',
+    desc: 'Speedline Couriers is a route planner-based logistics dashboard designed to streamline delivery operations and optimize route management. The project combines product design and branding with a comprehensive design system, featuring reusable components, detailed variants, and a coded component library documented through Storybook.',
+    // TODO: website URL still to come — the button shows but has no link until it's set.
+    website: null,
+    tags: ['Logistics', 'Dashboard', 'Design System', 'UI/UX Design', 'Route Planner'],
+    image: '/case-studies/logistics-dashboard.png',
+    layout: 'split',
+  },
+]
+
+// Featured reel images: the same five assets, in the same order, as the five
+// case study cards on the homepage.
+const FEATURED_REEL = [
+  { id: 'reel-anomaly-observatory', image: '/case-studies/the-anomaly-observatory.webp' },
+  { id: 'reel-abandoned-gym', image: '/case-studies/the-abandoned-gym-after-the-flood.webp' },
+  { id: 'reel-bharat-sanskriti', image: '/case-studies/bharat-sanskriti-website.webp' },
+  { id: 'reel-gloitel-consulting', image: '/case-studies/gloitel-consulting-website-redesign.webp' },
+  { id: 'reel-speedline-couriers', image: '/case-studies/logistics-dashboard.png' },
 ]
 
 const RAIL_SECTIONS = [
@@ -63,6 +95,7 @@ const RAIL_SECTIONS = [
   { label: PROJECTS[1].title, id: PROJECTS[1].id },
   { label: PROJECTS[2].title, id: PROJECTS[2].id },
   { label: PROJECTS[3].title, id: PROJECTS[3].id },
+  { label: PROJECTS[4].title, id: PROJECTS[4].id },
   { label: 'The Footer', id: 'site-footer' },
 ]
 
@@ -98,12 +131,30 @@ function SplitProject({ project }) {
       <h2 className="cs-info__title">{project.title}</h2>
       <p className="cs-info__desc">{project.desc}</p>
       <ProjectTags tags={project.tags} />
-      <div className="cs-info__cta"><ProjectCTA slug={project.slug} /></div>
+      <div className={'website' in project ? 'cs-info__cta cs-info__cta--pair' : 'cs-info__cta'}>
+        <ProjectCTA slug={project.slug} />
+        {'website' in project && (
+          <Button
+            as="a"
+            href={project.website || undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+            size="md"
+            iconTrailing={<ArrowIcon />}
+          >
+            Visit the Website
+          </Button>
+        )}
+      </div>
     </div>
   )
   const media = (
-    <div className="cs-media" key="media">
+    <div className={project.imageZoom === 'soft' ? 'cs-media cs-media--soft' : 'cs-media'} key="media">
       <img src={project.image} alt={project.title} loading="lazy" />
+      {project.live && (
+        <span className={`cs-live cs-live--${project.live}`}><span className="cs-live__dot" />LIVE</span>
+      )}
     </div>
   )
 
@@ -137,7 +188,7 @@ export default function WorkIndex() {
         </div>
       </header>
 
-      <CaseStudiesFeatured projects={PROJECTS} />
+      <CaseStudiesFeatured projects={FEATURED_REEL} />
 
       <div className="cs-list">
         {PROJECTS.map((project) => <SplitProject project={project} key={project.id} />)}

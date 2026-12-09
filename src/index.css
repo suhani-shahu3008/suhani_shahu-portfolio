@@ -1039,6 +1039,20 @@ body,
 .foot-socials__row { display: flex; align-items: flex-start; gap: 40px; }
 .foot-socials__col { display: flex; flex-direction: column; gap: 9px; }
 
+/* Socials: one shared two-column grid. Column 1: LinkedIn, Behance, Instagram,
+   GitHub, Vercel. Column 2: Pinterest, Snapchat — both start at the same x.
+   Every entry is its own 22px row with the same vertical spacing. */
+.foot ul.foot-socials {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 40px;
+  row-gap: 10px;
+  justify-content: start;
+  align-items: center;
+}
+.foot ul.foot-socials > li.foot-socials__row { display: contents; }
+.foot ul.foot-socials > li:not(.foot-socials__row) { grid-column: 1 / -1; display: flex; align-items: center; }
+
 .foot-contact li a { display: inline-flex; align-items: center; gap: 10px; }
 
 .foot-contact__icon {
@@ -1829,6 +1843,56 @@ body,
 
 .cs-card:hover .cs-media img, .cs-card:focus-within .cs-media img { transform: scale(1); }
 
+/* LIVE indicator — same pill as the homepage case study cards (.work-live):
+   sits on .cs-media, not on the zooming image, so it never scales on hover. */
+.cs-live {
+  position: absolute;
+  top: 20px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px 6px 10px;
+  border-radius: 99px;
+  background: rgba(6, 8, 11, .55);
+  border: 1px solid rgba(223, 231, 224, .16);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #dfe7e0; /* homepage --bone */
+  pointer-events: none;
+}
+.cs-live--left { left: 23px; }
+.cs-live--right { right: 20px; }
+.cs-live__dot {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: #f6b8d1; /* homepage --vermilion */
+  box-shadow: 0 0 10px #f6b8d1;
+}
+.cs-live__dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #f6b8d1;
+  animation: dotPing 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-live__dot::before { animation: none; }
+}
+
+/* Gloitel only: starts slightly less zoomed in; hover still eases to scale(1). */
+.cs-media--soft img { transform: scale(1.05); object-position: 54% center; }
+
 @media (prefers-reduced-motion: reduce) {
   .cs-card, .cs-media img { transition: none; }
 }
@@ -1852,9 +1916,14 @@ body,
 .cs-info__desc {
   margin: 12px 0 0;
   max-width: none;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.65;
   color: var(--text-dim);
+}
+
+/* Case Study 01: description runs a little further toward the card's right edge. */
+@media (min-width: 861px) {
+  #cs-01 .cs-info__desc { margin-right: -24px; }
 }
 
 .cs-tags {
@@ -1881,12 +1950,17 @@ body,
 
 .cs-info__cta { margin-top: 56px; }
 
+/* Two buttons side by side (primary + secondary); wraps neatly on narrow screens. */
+.cs-info__cta--pair { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
 @media (max-width: 860px) {
   .cs-card--split {
     grid-template-columns: 1fr;
     min-height: 0;
   }
-  .cs-media { min-height: 300px; order: -1; }
+  /* Mobile: frame follows the images' own 16:9 shape instead of a near-square
+     300px box, so wide images (e.g. the Gloitel logo) aren't cropped. */
+  .cs-media { min-height: 0; aspect-ratio: 16 / 9; order: -1; }
   .cs-info { padding: 32px 28px; }
 }
 

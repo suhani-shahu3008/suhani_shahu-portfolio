@@ -684,6 +684,20 @@
 .foot-socials__row { display: flex; align-items: flex-start; gap: 40px; }
 .foot-socials__col { display: flex; flex-direction: column; gap: 9px; }
 
+/* Socials: one shared two-column grid. Column 1: LinkedIn, Behance, Instagram,
+   GitHub, Vercel. Column 2: Pinterest, Snapchat — both start at the same x.
+   Every entry is its own 22px row with the same vertical spacing. */
+.foot ul.foot-socials {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 40px;
+  row-gap: 10px;
+  justify-content: start;
+  align-items: center;
+}
+.foot ul.foot-socials > li.foot-socials__row { display: contents; }
+.foot ul.foot-socials > li:not(.foot-socials__row) { grid-column: 1 / -1; display: flex; align-items: center; }
+
 .foot-contact li a { display: inline-flex; align-items: center; gap: 10px; }
 
 .foot-contact__icon {
