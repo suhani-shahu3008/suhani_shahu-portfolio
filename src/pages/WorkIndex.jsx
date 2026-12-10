@@ -4,6 +4,7 @@ import SiteRail from '../components/SiteRail'
 import Button from '../components/Button'
 import GrainField from '../components/GrainField'
 import CaseStudiesFeatured from '../components/CaseStudiesFeatured'
+import CaseStudiesHero from '../components/CaseStudiesHero'
 
 function ArrowIcon() {
   return (
@@ -175,18 +176,7 @@ export default function WorkIndex() {
       <SiteNav />
       <SiteRail sections={RAIL_SECTIONS} />
 
-      <header id="cs-header" className="cs-hero">
-        <CaseMeta num="04" label="Featured Work" />
-        <h1 className="cs-hero__title">Case Studies</h1>
-        <p className="cs-hero__lede">Four projects. One immersive frame.</p>
-        <p className="cs-hero__lede cs-hero__lede--dim">A closer look at four projects — how each one was framed, designed, and shipped.</p>
-        <div className="cs-hero__cue" aria-hidden="true">
-          <span className="k">Scroll to explore</span>
-          <span className="cs-hero__cue-rule">
-            <span className="cs-hero__cue-dot" />
-          </span>
-        </div>
-      </header>
+      <CaseStudiesHero />
 
       <CaseStudiesFeatured projects={FEATURED_REEL} />
 
