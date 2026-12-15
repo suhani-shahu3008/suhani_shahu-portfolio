@@ -216,8 +216,8 @@ export default function CaseStudiesHero() {
         </div>
         <div className="cs-hero__low">
           <p className="cs-hero__desc">
-            <span className="ln"><span>Five projects. One immersive frame.</span></span>
-            <span className="ln"><span>A closer look at how each one was framed, designed, and shipped.</span></span>
+            <span className="ln"><span>Five projects, from VR worlds to live websites.</span></span>
+            <span className="ln"><span>A closer look at how each one came together.</span></span>
           </p>
           <div className="cs-hero__cue" aria-hidden="true">
             <span className="k">Scroll to explore</span>

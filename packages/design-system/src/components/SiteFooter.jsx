@@ -86,7 +86,7 @@ export default function SiteFooter({
   contactPhone = '+91 92848 28790',
   contactPhoneHref = 'tel:+919284828790',
   contactEmail = 'suhanishahu3008@gmail.com',
-  contactNote = "Always open to exciting projects, collaborations, or just a good conversation about design, technology, and what's next.",
+  contactNote = "Always happy to hear about a new project or collaboration, or just to talk about design, technology and what's next.",
   copyrightText = '© 2026 Suhani Shahu. All rights reserved.',
   roleText = 'UI/UX Designer · Brand Designer · XR/Spatial Designer',
   closingText = '— Till we meet again —',
