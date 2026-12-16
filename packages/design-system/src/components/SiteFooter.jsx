@@ -75,6 +75,7 @@ const DEFAULT_SOCIALS = [
  *   copyrightText?: string,
  *   roleText?: string,
  *   closingText?: string,
+ *   bigName?: string,
  * }} props
  */
 export default function SiteFooter({
@@ -90,6 +91,7 @@ export default function SiteFooter({
   copyrightText = '© 2026 Suhani Shahu. All rights reserved.',
   roleText = 'UI/UX Designer · Brand Designer · XR/Spatial Designer',
   closingText = '— Till we meet again —',
+  bigName = 'Suhani Shahu',
 }) {
   return (
     <footer className="foot" id="site-footer">
@@ -158,6 +160,8 @@ export default function SiteFooter({
           <p className="foot-contact__note">{contactNote}</p>
         </div>
       </div>
+
+      {bigName && <p className="foot-word" aria-hidden="true"><span>{bigName}</span></p>}
 
       <div className="foot-base">
         <span>{copyrightText}</span>

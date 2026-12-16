@@ -1,5 +1,6 @@
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
+import LetsConnect from '../components/LetsConnect'
 import SiteRail from '../components/SiteRail'
 import Button from '../components/Button'
 import GrainField from '../components/GrainField'
@@ -97,6 +98,7 @@ const RAIL_SECTIONS = [
   { label: PROJECTS[2].title, id: PROJECTS[2].id },
   { label: PROJECTS[3].title, id: PROJECTS[3].id },
   { label: PROJECTS[4].title, id: PROJECTS[4].id },
+  { label: 'Get in Touch', id: 'lets-connect' },
   { label: 'The Footer', id: 'site-footer' },
 ]
 
@@ -183,6 +185,8 @@ export default function WorkIndex() {
       <div className="cs-list">
         {PROJECTS.map((project) => <SplitProject project={project} key={project.id} />)}
       </div>
+
+      <LetsConnect num="06" />
 
       <SiteFooter />
     </>

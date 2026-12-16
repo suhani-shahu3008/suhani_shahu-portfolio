@@ -212,15 +212,15 @@ export default function CaseStudiesHero() {
         <canvas className="cs-hero__canvas" ref={canvasRef} aria-hidden="true" />
         <h1 className="cs-hero__sr">Case Studies</h1>
         <div className="cs-hero__eye">
-          <span className="cs-hero__eyebrow"><i /><em>05</em> — Featured Work</span>
+          <span className="cs-hero__eyebrow"><i /><em>05</em> – Featured Work</span>
         </div>
         <div className="cs-hero__low">
           <p className="cs-hero__desc">
-            <span className="ln"><span>Five projects, from VR worlds to live websites.</span></span>
-            <span className="ln"><span>A closer look at how each one came together.</span></span>
+            <span className="ln"><span>Five projects. Five outcomes.</span></span>
+            <span className="ln"><span>Explore the thinking, design process, and experiences behind each project.</span></span>
           </p>
           <div className="cs-hero__cue" aria-hidden="true">
-            <span className="k">Scroll to explore</span>
+            <span className="k">↓ Scroll to Explore</span>
             <span className="cs-hero__cue-rule"><span className="cs-hero__cue-dot" /></span>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
+import LetsConnect from '../components/LetsConnect'
 import SiteRail from '../components/SiteRail'
 import IndexRail from '../components/IndexRail'
 import GrainField from '../components/GrainField'
@@ -64,6 +65,7 @@ export default function About() {
         <h1 className="page-stub__title">About Me</h1>
       </section>
       <IndexRail items={INDEX_ITEMS} />
+      <LetsConnect num="08" />
       <SiteFooter />
     </>
   )
