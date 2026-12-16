@@ -1,10 +1,16 @@
 import { useEffect, useRef } from 'react'
 
 // Case Studies hero — "Rings → Helix Warp" (lab concept 32).
-// On load the heading assembles from dots, ringed by faint level orbits with
-// small balls. On scroll the rings clear and the heading unspools into a short
-// double helix that the camera flies down, handing off to the featured reel.
+// On load the heading is set solid, ringed by faint level orbits with small
+// balls. As soon as scrolling starts the letters melt into pink and
+// off-white particles that are already on the move: the rings clear and the
+// dots unspool into a short double helix that the camera flies down, handing
+// off to the featured reel. One continuous, scroll-linked move, so scrolling
+// back reverses it all the way to the solid heading.
 // Everything is drawn on one canvas; the copy below stays real DOM text.
+
+// scroll progress over which the solid letters hand over to the particles
+const MELT = 0.09
 
 const PINK = '#f6b8d1'
 const BONE = '#ece6d6'
@@ -65,7 +71,7 @@ export default function CaseStudiesHero() {
         if (jx < 0 || jy < 0 || jx >= W || jy >= H) continue
         const i = at(jx, jy); if (data[i + 3] < 128) continue
         out.push({ tx: jx, ty: jy, pink: data[i + 1] < 212, r: step * 0.36, z: R() * 2 - 1, ph: R() * 6.283,
-          dl: Math.hypot(jx - cx, jy - cy) / st.maxD * 0.55 + R() * 0.3, spin: 1 + R() * 0.6, ox: 0, oy: 0 })
+          spin: 1 + R() * 0.6, ox: 0, oy: 0 })
       }
       return out
     }
@@ -110,19 +116,25 @@ export default function CaseStudiesHero() {
     const proj = (X, Y, D, z) => { const rel = D - z; if (rel <= 0.03) return null; const sc = 1 / rel; return [st.cx + X * sc - mx * 26 * sc, st.cy + Y * sc - my * 16 * sc, sc, rel] }
 
     function home(q, t, lx, ly, rep) {
-      const CX = st.cx, CY = st.cy, k = eOut(clamp01((t - q.dl) / 1.6))
-      let bx = CX + (q.tx - CX) * k, by = CY + (q.ty - CY) * k
-      if (k < 1) { const sw = (1 - k) * 2.6 * q.spin, dx = bx - CX, dy = by - CY, c = Math.cos(sw), s = Math.sin(sw); bx = CX + dx * c - dy * s; by = CY + dx * s + dy * c }
+      const bx = q.tx, by = q.ty
       let px = 0, py = 0
       if (rep && ptrMoved) { const dx = bx - lx, dy = by - ly, d = Math.hypot(dx, dy) || 1; if (d < 120) { const f = (1 - d / 120) ** 2 * 38; px = (dx / d) * f; py = (dy / d) * f } }
       q.ox += (px - q.ox) * 0.16; q.oy += (py - q.oy) * 0.16
       q.hx = bx + q.ox + Math.sin(t * 1.3 + q.ph) * 0.5 + mx * q.z * 6
       q.hy = by + q.oy + Math.cos(t * 1.1 + q.ph) * 0.5 + my * q.z * 4
-      q.k = k
+    }
+
+    // the solid heading, fading evenly as the particles take over
+    function solid(s, t) {
+      const a = sstep(0.05, 0.9, t) * (1 - s), rise = (1 - eOut(clamp01(t / 1.1))) * 14
+      if (a <= 0.01) return
+      ctx.globalAlpha = a; ctx.drawImage(st.src, -mx * 26, -my * 16 + rise, st.W, st.H)
     }
 
     function draw(now, p) {
       const { W, H, cx: CX, cy: CY } = st, RX = st.rx, t = (now - st.t0) / 1000
+      // 0 = solid letters, 1 = all particles; overlaps the start of the helix
+      const s = sstep(0, MELT, p)
       ctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round'
       const r0 = stage.getBoundingClientRect(), lx = ptrX - r0.left, ly = ptrY - r0.top
 
@@ -132,7 +144,7 @@ export default function CaseStudiesHero() {
       const Rw = st.narrow ? W * 0.46 : Math.min(W * 0.4, H * 0.6), tw = t * 0.25 + p * 3.5, end = 1 - sstep(0.88, 0.97, p)
       const RR = [0.66, 0.77, 0.88, 0.99, 1.1], SPAN = 4.2, TURNS = 2.5
       st.orb += 0.0028 + Math.min(0.03, Math.abs(vel) * 0.0009)
-      glowAt(CX, CY, st.fs * 2, Math.max(0.5 * loadGlow(t), 0.16 * sstep(0.6, 1.6, t) * ringA))
+      glowAt(CX, CY, st.fs * 2, Math.max(0.3 * loadGlow(t), 0.16 * sstep(0.6, 1.6, t) * ringA))
 
       // faint level rings + balls (rest only)
       const oa = sstep(0.6, 1.8, t) * ringA, balls = []
@@ -152,21 +164,27 @@ export default function CaseStudiesHero() {
       // heading → double helix (Case = bone strand, Studies = pink strand) → fly down it
       const rep = FINE && p < 0.2
       for (const q of st.pts) {
+        // where this dot is in the dissolve: 0 = still part of the solid letter, 1 = settled dot
+        if (s <= 0) break
         home(q, t, lx, ly, rep)
+        // dots start fat enough to read as the solid letter, then thin out as they travel
+        const lift = Math.min(1, s * 3), grow = 1.75 - 0.75 * s
         const u = q.ph / 6.283, Dh = 1.05 + u * SPAN, an = u * 6.283 * TURNS + (q.pink ? Math.PI : 0) + tw, jr = 1 + q.z * 0.06
         const X = (q.hx - CX) + (Math.cos(an) * Rw * jr - (q.hx - CX)) * g
         const Y = (q.hy - CY) + (Math.sin(an) * Rw * 0.85 * jr - (q.hy - CY)) * g
         const D = 1 + (Dh - 1) * g
         const P = proj(X, Y, D, cz); if (!P) continue
         const thin = q.z > 0.1 ? 1 - g : 1
-        const a = (0.2 + 0.8 * q.k) * sstep(0.04, 0.3, P[3]) * end * thin; if (a <= 0.01) continue
-        const col = q.pink ? PINK : BONE, r = Math.min(4, Math.max(0.4, q.r * P[2] * (0.45 + 0.55 * q.k)))
+        const a = lift * sstep(0.04, 0.3, P[3]) * end * thin; if (a <= 0.01) continue
+        const col = q.pink ? PINK : BONE, r = Math.min(4, Math.max(0.4, q.r * grow * P[2]))
         if (cz > 0.002) {
           const Q = proj(X, Y, D, cz2)
           if (Q && Math.hypot(P[0] - Q[0], P[1] - Q[1]) > 1.5) { streak(Q[0], Q[1], P[0], P[1], Math.min(r, 1.4), col, a * 0.5); continue }
         }
         dot(P[0], P[1], r, col, a)
       }
+
+      if (s < 1) solid(s, t)
     }
 
     // Manual pin (position:sticky doesn't engage in this app — see CaseStudiesFeatured.jsx).
