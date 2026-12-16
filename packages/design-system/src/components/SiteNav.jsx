@@ -8,7 +8,7 @@ const DEFAULT_LINKS = [
   { to: '/', label: 'Home', alt: 'ホーム' },
   { to: '/case-studies', label: 'Case Studies', alt: '事例' },
   { to: '/about-me', label: 'About Me', alt: '私について' },
-  { to: '/get-in-touch', label: 'Get in touch', alt: 'お問い合わせ' },
+  { to: '/#get-in-touch', label: 'Get in touch', alt: 'お問い合わせ' }, // the Let's Connect section on the homepage
 ]
 
 /**

@@ -1,11 +1,23 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { KageLandingPage } from '@designcodeio/threeui'
 import '@designcodeio/threeui/style.css'
 import SiteNav from '../components/SiteNav'
 
 export default function Home() {
   const navigate = useNavigate()
+  const location = useLocation()
+
+  // "Get in touch" links point at /#get-in-touch. The section lives inside
+  // the homepage iframe, so pass the request in; the iframe also reads the
+  // hash itself on first load, in case it isn't listening yet. location.key
+  // changes on every click, so a second click scrolls back there again.
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (id !== 'get-in-touch') return
+    const frame = document.querySelector('.home-hero iframe')
+    frame?.contentWindow?.postMessage({ kageScroll: id }, window.location.origin)
+  }, [location.key, location.hash])
 
   useEffect(() => {
     const onMessage = (e) => {

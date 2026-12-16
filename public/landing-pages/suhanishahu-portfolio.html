@@ -943,148 +943,124 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .fin h2{ font-size:clamp(38px,7.4vw,124px); line-height:.94; letter-spacing:-.03em; text-transform:uppercase; }
 .fin p{ max-width:44ch; margin:26px auto 0; }
 
-/* — Get in Touch form: own standalone section below the index rail, above
-     the footer — deliberately its own namespace (.gt- and .cf- prefixes)
-     so nothing here touches .fin/.sec-head/other section styling. */
-.gt-section{ position:relative; padding:clamp(60px,10vh,120px) var(--pad); overflow-x:clip; overflow-y:visible; } /* the scrim below bleeds 4% past each side; clip it at the frame so it can't widen the page (sideways pan on mobile Safari) */
+/* — Let's Connect: own standalone section below the index rail, above the
+     footer, in its own namespace (.gt- prefix) so nothing here touches
+     .fin/.sec-head/other section styling. Laid out like a masthead: a large
+     headline with a short standfirst beside it, then a ruled index of the
+     five contact links. The letters, the standfirst wipe and each row's
+     staggered reveal are started by the small script near the end of the
+     file. The hidden starting states only apply once that script has added
+     .gt-anim, so without JS (or with reduced motion) everything just shows. */
+.gt-section{ position:relative; padding:clamp(44px,6.6vh,88px) var(--pad) clamp(76px,13vh,150px); /* the larger bottom pad is the breathing room before the footer */ overflow-x:clip; overflow-y:visible; } /* the scrim below bleeds 4% past each side; clip it at the frame so it can't widen the page (sideways pan on mobile Safari) */
 .gt-section::before{
-  /* the same "hold the copy off the scene" scrim every other .sec gets,
-     just noticeably lighter — the 3D garden should still read clearly
-     through the whole Get in Touch section, not just around the form. */
+  /* the same darkening About Me sits on (#eternity::before): the scene stays
+     faintly visible in the middle and falls to near-black towards the
+     edges, so the full-width contact rows read cleanly over the stairs */
   content:''; position:absolute; inset:-10% -4%; z-index:-1; pointer-events:none;
-  background:radial-gradient(100% 62% at 32% 44%, rgba(4,7,10,.46), rgba(4,7,10,.3) 46%, rgba(4,7,10,.1) 74%, rgba(4,7,10,0));
+  background:radial-gradient(82% 58% at 50% 46%, rgba(4,7,10,.42), rgba(4,7,10,.8) 56%, rgba(4,7,10,.96) 82%, rgba(4,7,10,.1));
   -webkit-mask-image:linear-gradient(transparent, #000 20%, #000 82%, transparent);
           mask-image:linear-gradient(transparent, #000 20%, #000 82%, transparent);
 }
-.gt-grid{
-  width:100%;
-  display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.18fr);
-  gap:clamp(32px,5vw,84px); align-items:center; text-align:left;
+.gt-mast{
+  display:grid; grid-template-columns:minmax(0,8fr) minmax(0,4fr);
+  gap:clamp(24px,4vw,72px); align-items:end; padding-bottom:clamp(24px,4.4vh,56px);
 }
 .gt-title{
-  margin:0; font-size:clamp(34px,5.0vw,76px); line-height:.98; letter-spacing:-.02em;
-  font-weight:400; text-transform:none; color:var(--bone);
+  margin:0; font-size:clamp(50px,7.4vw,132px); line-height:.9; letter-spacing:-.05em;
+  font-weight:400; text-transform:none; color:var(--bone); white-space:nowrap;
   text-shadow:0 2px 34px rgba(3,6,8,.72);
 }
-.gt-lede{ max-width:46ch; margin:20px 0 0; font-family:'Manrope',system-ui,sans-serif; font-size:clamp(14px,1.25vw,17px); line-height:1.6; color:var(--bone); font-weight:500; }
+.gt-title .gt-w{ display:inline-block; white-space:nowrap; }
+.gt-title .ch-o{ display:inline-block; vertical-align:top; padding-bottom:.1em; margin-bottom:-.1em; }
+.gt-title .ch{ display:inline-block; }
+.gt-side{ display:flex; flex-direction:column; gap:20px; padding-bottom:.4em; }
+.gt-lede{ max-width:46ch; margin:0; font-family:'Manrope',system-ui,sans-serif; font-size:clamp(14px,1.25vw,17px); line-height:1.6; color:var(--bone); font-weight:500; text-shadow:0 1px 20px rgba(3,6,8,.88); }
+.gt-meta{
+  display:flex; justify-content:space-between; gap:16px; padding-top:12px; border-top:1px solid var(--line);
+  font-family:'JetBrains Mono',ui-monospace,monospace; font-size:10px; font-weight:500;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--muted);
+}
+.gt-meta b{ color:var(--vermilion); font-weight:500; }
 
-/* Get in touch form — same liquid-glass material language as .about-btn:
-   a translucent dark-plum panel (never opaque black) that still lets the
-   3D scene breathe through it, a single soft-white hairline border, and a
-   faint inset highlight for depth instead of any outer glow. A very soft
-   pink refraction glow bleeds in from the top-right corner so the glass
-   reads as tinted rather than neutral, still restrained. */
-.cf-card{
-  position:relative; isolation:isolate;
-  /* a little breathing room off the section's right edge — the fixed
-     progress rail sits right there, so the form shouldn't crowd it */
-  margin-right:clamp(12px,2.4vw,32px);
-  background:
-    radial-gradient(120% 85% at 100% 0%, rgba(255,180,215,.07), transparent 60%),
-    linear-gradient(165deg, rgba(30,14,23,.58), rgba(9,7,11,.52));
-  border:1px solid rgba(255,214,231,.15);
-  border-radius:28px; padding:clamp(28px,3.2vw,46px);
-  backdrop-filter:blur(30px) saturate(140%); -webkit-backdrop-filter:blur(30px) saturate(140%);
-  box-shadow:0 30px 70px -32px rgba(0,0,0,.6), 0 0 60px -24px rgba(255,180,215,.1),
-    inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.025);
+/* the index: number, link name, its address, arrow. A hairline between rows,
+   a pink line that draws under the row on hover. */
+.gt-rows{ list-style:none; margin:0; padding:0; }
+.gt-rows li{ position:relative; }
+.gt-row{
+  position:relative; display:grid; grid-template-columns:5em minmax(0,1fr) auto 2.4em;
+  align-items:center; gap:clamp(12px,2vw,36px); padding:clamp(14px,2.5vh,30px) 0; color:var(--bone);
 }
-.cf-card::before{
-  content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; pointer-events:none;
-  background:linear-gradient(135deg, rgba(255,255,255,.07) 0%, transparent 42%);
-}
-.cf-row{ margin-bottom:22px; }
-.cf-row--split{ display:grid; grid-template-columns:.8fr 1.2fr; gap:18px; }
-.cf-field{ display:flex; flex-direction:column; }
-.cf-label{ margin-bottom:10px; font-family:'Manrope',system-ui,sans-serif; font-size:12.5px; font-weight:600; letter-spacing:.02em; color:rgba(223,231,224,.62); transition:color .25s ease; }
-.cf-field:focus-within .cf-label{ color:rgba(255,214,231,.86); }
-.cf-req{ color:rgba(255,180,215,.85); margin-left:3px; }
+.gt-row:focus-visible{ outline:none; }
+.gt-rule{ position:absolute; left:0; right:0; top:0; height:1px; background:var(--line); transform-origin:left center; }
+.gt-rule--b{ top:auto; bottom:0; }
+.gt-fill{ position:absolute; left:0; right:0; bottom:-1px; z-index:1; height:1px; background:var(--vermilion); transform:scaleX(0); transform-origin:left center; transition:transform .8s var(--ease-out); }
+.gt-n{ font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11px; font-weight:500; letter-spacing:.14em; color:var(--muted); transition:color .3s var(--ease); }
+.gt-lb{ display:block; overflow:hidden; height:1.2em; font-size:clamp(28px,3.7vw,66px); font-weight:300; line-height:1.2; letter-spacing:-.035em; }
+.gt-lb .in, .gt-lb .roll, .gt-lb .roll span{ display:block; }
+.gt-lb .roll{ transition:transform .7s var(--ease-out); }
+.gt-lb .roll span{ height:1.2em; }
+.gt-lb .roll span + span{ color:var(--vermilion); font-weight:400; }
+.gt-v{ font-size:clamp(13px,1.1vw,17px); color:var(--bone-dim); text-align:right; white-space:nowrap; text-shadow:0 1px 20px rgba(3,6,8,.88); transition:transform .7s var(--ease-out), color .3s var(--ease); }
+.gt-vi, .gt-aw{ display:inline-block; }
+.gt-aw{ justify-self:end; width:22px; height:22px; }
+.gt-ar{ display:block; width:22px; height:22px; color:var(--bone-dim); transition:transform .7s var(--ease-out), color .3s var(--ease); }
 
-.cf-input{
-  width:100%; box-sizing:border-box; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
-  border-radius:999px; padding:14px 20px; font-family:'Manrope',system-ui,sans-serif; font-size:14px;
-  color:var(--bone); cursor:text; -webkit-appearance:none; appearance:none;
-  transition:border-color .25s ease, box-shadow .25s ease, background .25s ease, transform .12s ease;
+/* hover (and keyboard focus): the name rolls over to its pink twin, the
+   number warms, the address steps left, the arrow turns to point at it and
+   a pink line draws under the row */
+@media (hover:hover){
+  .gt-row:hover .gt-lb .roll{ transform:translate3d(0,-1.2em,0); }
+  .gt-row:hover .gt-n{ color:var(--vermilion); }
+  .gt-row:hover .gt-v{ color:var(--bone); transform:translate3d(-12px,0,0); }
+  .gt-row:hover .gt-ar{ color:var(--vermilion); transform:rotate(45deg); }
+  .gt-row:hover .gt-fill{ transform:scaleX(1); }
 }
-.cf-input::placeholder{ color:rgba(223,231,224,.4); }
-/* hover — a faint material lift, nothing more */
-/* :not(:focus) here matters, not just style — without it this rule's higher
-   specificity (three simple selectors vs. plain :focus's one) silently wins
-   over focus/typing whenever the field is both hovered and focused, which is
-   exactly what happens on every real mouse click into a field */
-.cf-input:hover:not(:disabled):not(:focus){ border-color:rgba(255,255,255,.16); background:rgba(255,255,255,.05); }
-/* filled — quietly brighter than empty/default so the field reads as "has content" */
-.cf-input:not(:placeholder-shown):not(:focus){ border-color:rgba(255,255,255,.13); background:rgba(255,255,255,.05); }
-/* focus — the one place the restrained pink accent appears, kept small and soft */
-.cf-input:focus{
-  outline:none; border-color:rgba(255,180,215,.55); background:rgba(255,255,255,.06);
-  box-shadow:0 0 0 4px rgba(255,180,215,.12), inset 0 1px 0 rgba(255,255,255,.08);
-}
-/* typing — a genuinely separate state from plain focus, toggled by JS on the
-   'input' event and cleared a beat after the last keystroke (see the form's
-   wiring script below); the accent just reads a touch warmer/more present
-   while text is actively landing, then settles back to the quieter focus ring */
-.cf-input:focus.cf-input--typing{
-  border-color:rgba(255,180,215,.72); background:rgba(255,255,255,.075);
-  box-shadow:0 0 0 4px rgba(255,180,215,.18), inset 0 1px 0 rgba(255,255,255,.1);
-}
-/* active / pressed — a hair of compression on the tap itself */
-.cf-input:active:not(:disabled){ transform:scale(.997); }
-.cf-input:disabled{ opacity:.46; cursor:not-allowed; background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.06); }
-.cf-input--error, .cf-input--error:focus{ border-color:rgba(255,130,148,.55); box-shadow:0 0 0 4px rgba(255,130,148,.1); }
-.cf-input--success, .cf-input--success:focus{ border-color:rgba(160,222,190,.55); box-shadow:0 0 0 4px rgba(160,222,190,.1); }
-.cf-textarea{ border-radius:22px; resize:vertical; min-height:130px; line-height:1.6; padding:16px 20px; cursor:auto; }
-.cf-error{ display:block; margin-top:7px; min-height:1px; font-size:12px; color:rgba(255,150,164,.92); }
-
-/* select — a native control skinned to match, with its own caret so it
-   never falls back to the browser's default chrome */
-.cf-select-wrap{ position:relative; }
-.cf-select{ padding-right:44px; }
-.cf-select:invalid, .cf-select--placeholder{ color:rgba(223,231,224,.32); }
-.cf-select option{ background:#151019; color:var(--bone); }
-.cf-select-caret{
-  position:absolute; right:20px; top:50%; width:11px; height:11px; transform:translateY(-50%);
-  color:rgba(223,231,224,.5); pointer-events:none; transition:transform .25s ease, color .25s ease;
-}
-.cf-field:focus-within .cf-select-caret{ color:rgba(255,180,215,.85); transform:translateY(-50%) rotate(180deg); }
-
-.cf-submit{
-  position:relative; overflow:hidden; isolation:isolate; width:100%; margin-top:8px;
-  display:inline-flex; align-items:center; justify-content:center; gap:9px;
-  height:52px; padding:0 24px; border:1px solid rgba(255,255,255,.7); border-radius:999px;
-  background:linear-gradient(180deg, rgba(255,208,228,.82), rgba(255,190,218,.78));
-  color:#241c22; font-family:'Manrope',system-ui,sans-serif; font-size:15px; font-weight:600; letter-spacing:.005em;
-  cursor:pointer; backdrop-filter:blur(24px) saturate(160%); -webkit-backdrop-filter:blur(24px) saturate(160%);
-  box-shadow:0 1px 3px rgba(255,105,170,.18), inset 0 1px 0 rgba(255,255,255,.75);
-  transition:transform .18s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease, color .25s ease, opacity .25s ease;
-}
-.cf-submit__gloss{ position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(135deg, rgba(255,255,255,.55) 0%, transparent 55%); }
-.cf-submit__label{ position:relative; z-index:1; }
-.cf-submit:hover:not(:disabled){
-  background:linear-gradient(180deg, rgba(255,218,234,.9), rgba(255,198,222,.86));
-  border-color:rgba(255,255,255,.85); box-shadow:0 2px 6px rgba(255,105,170,.28), inset 0 1px 0 rgba(255,255,255,.85);
-}
-.cf-submit:focus-visible{ outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 0 0 3px rgba(255,180,215,.85); }
-.cf-submit:active:not(:disabled){
-  color:#1c1519; background:linear-gradient(180deg, rgba(255,195,220,.8), rgba(255,170,205,.76));
-  border-color:rgba(255,255,255,.55); box-shadow:inset 0 1px 2px rgba(200,60,120,.2); transform:scale(.98);
-}
-.cf-submit:disabled{ opacity:.55; cursor:not-allowed; transform:none; filter:none; }
-.cf-submit--loading{ cursor:wait; }
-.cf-submit--loading .cf-submit__label{ opacity:.85; }
-.cf-submit--success{
-  background:linear-gradient(180deg, rgba(200,238,220,.85), rgba(178,228,204,.8));
-  border-color:rgba(255,255,255,.8); color:#12271c;
+.gt-row:focus-visible .gt-lb .roll{ transform:translate3d(0,-1.2em,0); }
+.gt-row:focus-visible .gt-n{ color:var(--vermilion); }
+.gt-row:focus-visible .gt-v{ color:var(--bone); transform:translate3d(-12px,0,0); }
+.gt-row:focus-visible .gt-ar{ color:var(--vermilion); transform:rotate(45deg); }
+.gt-row:focus-visible .gt-fill{ transform:scaleX(1); }
+/* touch: the same answer while a finger is on the row */
+@media (hover:none){
+  .gt-row:active .gt-lb .roll{ transform:translate3d(0,-1.2em,0); }
+  .gt-row:active .gt-n{ color:var(--vermilion); }
+  .gt-row:active .gt-ar{ color:var(--vermilion); transform:rotate(45deg); }
+  .gt-row:active .gt-fill{ transform:scaleX(1); transition-duration:.45s; }
 }
 
-.cf-footnote{ margin:16px 2px 0; text-align:center; font-size:12.5px; line-height:1.6; color:var(--muted); }
+/* motion: letters rise through their own masks and lean back into place,
+   the standfirst and its meta line wipe open from the left, and each row
+   draws its rule first, then its name rises, then the number, address and
+   arrow arrive. --i is the letter's index, --d the row's stagger. */
+.gt-anim .gt-title .ch-o{ overflow:hidden; }
+.gt-anim .gt-mast.is-done .gt-title .ch-o{ overflow:visible; }
+.gt-anim .gt-title .ch{ transform:translate3d(0,118%,0) rotate(9deg); transform-origin:0 100%; transition:transform 1.25s var(--ease-out) calc(var(--i, 0) * 32ms); }
+.gt-anim .gt-mast.is-in .gt-title .ch{ transform:none; }
+.gt-anim .gt-side > *{ clip-path:inset(-2em calc(100% + 2em) -2em -2em); transition:clip-path 1.2s var(--ease-io) .2s; }
+.gt-anim .gt-side > :nth-child(2){ transition-delay:.35s; }
+.gt-anim .gt-mast.is-in .gt-side > *{ clip-path:inset(-2em -2em -2em -2em); }
+.gt-anim .gt-rule{ transform:scaleX(0); transition:transform 1.1s var(--ease-io) var(--d, 0ms); }
+.gt-anim .gt-lb .in{ transform:translate3d(0,105%,0); transition:transform 1s var(--ease-out) calc(var(--d, 0ms) + .35s); }
+.gt-anim .gt-n{ opacity:0; transform:translate3d(-24px,0,0); transition:opacity .8s var(--ease-out) calc(var(--d, 0ms) + .45s), transform .8s var(--ease-out) calc(var(--d, 0ms) + .45s), color .3s var(--ease); }
+.gt-anim .gt-vi{ opacity:0; transform:translate3d(48px,0,0); transition:opacity 1s var(--ease-out) calc(var(--d, 0ms) + .5s), transform 1s var(--ease-out) calc(var(--d, 0ms) + .5s); }
+.gt-anim .gt-aw{ transform:scale(0) rotate(-135deg); transition:transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0ms) + .6s); }
+.gt-anim .gt-row.is-in .gt-rule,
+.gt-anim .gt-row.is-in .gt-lb .in,
+.gt-anim .gt-row.is-in .gt-vi,
+.gt-anim .gt-row.is-in .gt-aw{ transform:none; }
+.gt-anim .gt-row.is-in .gt-n, .gt-anim .gt-row.is-in .gt-vi{ opacity:1; transform:none; }
 
-@media (max-width:900px){
-  .gt-grid{ grid-template-columns:1fr; text-align:center; }
-  .gt-copy{ display:flex; flex-direction:column; align-items:center; }
-  .cf-card{ margin-right:0; }
+/* the chapter rail sits fixed at the right edge on wide screens; keep the
+   arrows and the standfirst clear of it */
+@media (min-width:821px){
+  .gt-mast, .gt-rows{ margin-right:clamp(28px,2.6vw,44px); }
 }
-@media (max-width:560px){
-  .cf-row--split{ grid-template-columns:1fr; gap:20px; }
+@media (max-width:760px){
+  .gt-mast{ grid-template-columns:1fr; }
+  .gt-title{ white-space:normal; font-size:clamp(54px,17vw,96px); }
+  .gt-row{ grid-template-columns:2.6em minmax(0,1fr) 22px; row-gap:6px; padding:20px 0; }
+  .gt-v{ grid-column:2 / 3; grid-row:2; text-align:left; font-size:14px; }
+  .gt-aw{ grid-column:3; grid-row:1; }
 }
 
 .cta{
@@ -1101,18 +1077,21 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .cta:hover svg path{ stroke:#05070a; }
 
 /* — footer */
-.foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) clamp(26px,4vh,40px);
+.foot{ position:relative; padding:clamp(42px,6.2vh,80px) var(--pad) clamp(22px,3.4vh,34px);
   border-top:1px solid rgba(255,255,255,.14); }
 .foot-grid,.foot-base{ position:relative; }
-.foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); }
+.foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); row-gap:clamp(20px,3vw,42px); }
+/* the chapter rail is fixed at the right edge on wide screens; keep the
+   last column's text from running underneath it */
+@media (min-width:821px){ .foot-grid{ padding-right:clamp(28px,2.6vw,44px); } }
 .foot h4{ margin:0 0 16px; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--bone); }
 .foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-.foot li a{ font-size:13px; color:#8f9a93; transition:color .35s; }
+.foot li a{ font-size:15px; color:#b3bdb6; transition:color .35s; }
 .foot li a:hover{ color:var(--bone); }
 .foot-meta{ margin:0 0 14px; }
 .foot-brand__l1{ margin:0 0 10px; font-family:'Instrument Serif',serif; font-style:italic;
   font-size:clamp(25px,3vw,40px); line-height:1.3; color:#dbe3dd; }
-.foot-brand__l2{ margin:0; font-size:14px; line-height:1.68; color:#9aa5a0; font-weight:300; max-width:44ch; }
+.foot-brand__l2{ margin:0; font-size:16px; line-height:1.68; color:#b7c1ba; font-weight:300; max-width:44ch; }
 .foot-closing{ text-align:center; padding:22px var(--pad) 8px; position:relative;
   font-family:'JetBrains Mono',ui-monospace,monospace; font-size:9px; font-weight:500;
   letter-spacing:.3em; text-transform:uppercase; color:var(--muted); }
@@ -1141,7 +1120,28 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .foot-socials__arrow{ opacity:.5; transition:opacity .35s, transform .35s; }
 .foot-socials li a:hover .foot-socials__arrow{ opacity:1; transform:translate3d(1px,-1px,0); }
 .foot-contact{ margin-bottom:14px; }
-.foot-contact__note{ margin:14px 0 0; max-width:44ch; font-size:12.5px; line-height:1.65; color:#79847e; }
+.foot-contact__note{ margin:14px 0 0; max-width:44ch; font-size:14.5px; line-height:1.65; color:#9ca7a1; }
+/* the oversized name that closes the footer, sat right on the divider above
+   the copyright row. It is its own size container, so the word is sized off
+   the footer's real content width (cqw) and spans it edge to edge at every
+   screen size: "Suhani Shahu" in Manrope 800 at -.045em is ~6.28em wide. */
+.foot-word{ position:relative; container-type:inline-size; margin:clamp(30px,5vh,64px) 0 0; pointer-events:none; }
+.foot-word span{
+  display:block; white-space:nowrap; font-family:'Manrope',system-ui,sans-serif; font-weight:800;
+  font-size:calc(100cqw / 6.34); line-height:.74; letter-spacing:-.045em; color:var(--bone);
+  /* background-clip:text only paints inside the element's own box, and the
+     S's round left edge (pulled further left by the tight tracking) hangs
+     outside it, so it was coming out unpainted. Pad the box out on every
+     side and take the same amount back with negative margins: the word
+     stays exactly where it was, and every glyph edge now gets the wash. The
+     extra .035em on the left keeps the S optically flush with the columns. */
+  padding:.08em .06em .06em; margin:-.08em -.06em -.06em -.095em;
+  /* the hero wordmark's own wash: white at the top to soft pink at the foot
+     (the same three stops the 3-D name is painted with) */
+  background:linear-gradient(180deg, rgb(255,255,255) 0%, rgb(252,232,239) 55%, rgb(248,214,228) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.foot-word + .foot-base{ margin-top:clamp(16px,2.2vw,32px); }
 .foot-base{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
   margin-top:clamp(38px,6vh,74px); padding-top:20px; border-top:1px solid var(--line-soft);
   font-family:'JetBrains Mono',ui-monospace,monospace;
@@ -1378,7 +1378,7 @@ body[data-layout-footer="b"] .foot-brand{
   /* right padding keeps the tag clear of the fixed progress rail, which sits
      at this same vertical height for the whole page */
   grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:clamp(20px,3vw,48px);
-  padding-bottom:34px; padding-right:clamp(40px,6vw,90px); margin-bottom:8px; border-bottom:1px solid var(--line-soft);
+  padding-bottom:28px; padding-right:clamp(40px,6vw,90px); margin-bottom:8px; border-bottom:1px solid var(--line-soft);
 }
 body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
   padding-left:clamp(18px,2.2vw,34px); border-left:1px solid var(--line-soft);
@@ -1523,9 +1523,6 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
 [data-fg="eternity"] .fg-grass  { right:-7%; bottom:-60px; width:clamp(300px,37vw,670px); }
 [data-fg="eternity"] .fg-sakura { left:-15%; bottom:-70px; width:clamp(280px,33vw,580px); }
 
-/* — colophon: one restrained planting along the lower edge, nothing above it */
-[data-fg="foot"] .fg-bush   { left:-6%;  bottom:-110px; width:clamp(230px,28vw,480px); }
-[data-fg="foot"] .fg-grass  { right:-5%; bottom:-98px;  width:clamp(255px,30vw,530px); }
 
 @media (max-width:1080px){
   /* the columns have collapsed and the copy has taken the width back, so the
@@ -1551,8 +1548,6 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
   [data-fg="lessons"] .fg-grass   { left:auto; right:-8%; bottom:-44px; width:min(70vw,380px); }
   [data-fg="eternity"] .fg-ruins  { left:-8%;   bottom:-25px; width:min(54vw,300px); }
   [data-fg="eternity"] .fg-grass  { right:-12%; bottom:-34px; width:min(80vw,440px); }
-  [data-fg="foot"] .fg-bush  { left:-12%;  bottom:-26px; width:min(68vw,340px); }
-  [data-fg="foot"] .fg-grass { right:-12%; bottom:-30px; width:min(74vw,380px); }
 }
 @media (prefers-reduced-motion:reduce){
   .fg-el--sway > img{ animation:none; }
@@ -1845,76 +1840,55 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
   </div>
 </section>
 
-<!-- ============================================================ get in touch form -->
-<section class="gt-section" data-cam="3">
+<!-- ============================================================ let's connect -->
+<section class="gt-section" id="get-in-touch" data-cam="3">
   <div class="idx-rail idx-rail--tight" data-rv="fade">
     <div class="idx-rail__row"><span class="dot"></span><span class="k"><b>04</b> — Get in Touch</span><span class="rule"></span></div>
   </div>
-  <div class="gt-grid">
-    <div class="gt-copy">
-      <h2 class="gt-title" data-rv="up">Let's Connect.</h2>
-      <p class="gt-lede" data-rv="up">Whether you have a project in mind, an opportunity to share, or simply
+  <div class="gt-mast">
+    <h2 class="gt-title">Let's Connect.</h2>
+    <div class="gt-side">
+      <p class="gt-lede">Whether you have a project in mind, an opportunity to share, or simply
         want to talk design, I'd love to hear from you.</p>
+      <div class="gt-meta"><span>Contact</span><span><b>05</b> Links</span></div>
     </div>
-
-    <form class="cf-card" id="cf-form" novalidate data-rv="up">
-      <div class="cf-row cf-row--split">
-        <div class="cf-field">
-          <label class="cf-label" for="cf-name">Name<span class="cf-req">*</span></label>
-          <input id="cf-name" name="name" class="cf-input" type="text" placeholder="Your name" autocomplete="name" data-cursor>
-          <span class="cf-error" data-for="name"></span>
-        </div>
-        <div class="cf-field">
-          <label class="cf-label" for="cf-email">Email<span class="cf-req">*</span></label>
-          <input id="cf-email" name="email" class="cf-input" type="email" placeholder="you@example.com" autocomplete="email" data-cursor>
-          <span class="cf-error" data-for="email"></span>
-        </div>
-      </div>
-      <div class="cf-row">
-        <div class="cf-field">
-          <label class="cf-label" for="cf-project">Project Type<span class="cf-req">*</span></label>
-          <div class="cf-select-wrap">
-            <select id="cf-project" name="projectType" class="cf-input cf-select cf-select--placeholder" data-cursor>
-              <option value="" disabled selected hidden>Select a project type</option>
-              <option value="UI/UX Design">UI/UX Design</option>
-              <option value="Brand Design">Brand Design</option>
-              <option value="XR / Spatial Design">XR / Spatial Design</option>
-              <option value="Internship Opportunity">Internship Opportunity</option>
-              <option value="Freelance">Freelance</option>
-              <option value="Have a Conversation">Have a Conversation</option>
-              <option value="Other">Other</option>
-            </select>
-            <svg class="cf-select-caret" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <span class="cf-error" data-for="projectType"></span>
-        </div>
-      </div>
-      <div class="cf-row">
-        <div class="cf-field">
-          <label class="cf-label" for="cf-message">Message<span class="cf-req">*</span></label>
-          <textarea id="cf-message" name="message" class="cf-input cf-textarea" placeholder="Tell me a little about your project, idea, or opportunity..." rows="6" data-cursor></textarea>
-          <span class="cf-error" data-for="message"></span>
-        </div>
-      </div>
-      <button type="submit" class="cf-submit" id="cf-submit-btn" data-cursor>
-        <span class="cf-submit__gloss"></span><span class="cf-submit__label">Send Message ↗</span>
-      </button>
-      <p class="cf-footnote">I'll get back to you as soon as I can.</p>
-    </form>
   </div>
+  <ul class="gt-rows">
+    <li><a class="gt-row" href="mailto:suhanishahu3008@gmail.com" data-cursor>
+      <i class="gt-rule"></i><i class="gt-fill"></i>
+      <span class="gt-n">01</span>
+      <span class="gt-lb"><span class="in"><span class="roll"><span>Email</span><span aria-hidden="true">Email</span></span></span></span>
+      <span class="gt-v"><span class="gt-vi">suhanishahu3008@gmail.com</span></span><span class="gt-aw"><svg class="gt-ar" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a></li>
+    <li><a class="gt-row" href="tel:+919284828790" data-cursor>
+      <i class="gt-rule"></i><i class="gt-fill"></i>
+      <span class="gt-n">02</span>
+      <span class="gt-lb"><span class="in"><span class="roll"><span>Phone</span><span aria-hidden="true">Phone</span></span></span></span>
+      <span class="gt-v"><span class="gt-vi">+91 92848 28790</span></span><span class="gt-aw"><svg class="gt-ar" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a></li>
+    <li><a class="gt-row" href="https://www.linkedin.com/in/suhani-shahu-b755463a0/" target="_blank" rel="noopener noreferrer" data-cursor>
+      <i class="gt-rule"></i><i class="gt-fill"></i>
+      <span class="gt-n">03</span>
+      <span class="gt-lb"><span class="in"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></span></span>
+      <span class="gt-v"><span class="gt-vi">Suhani Shahu</span></span><span class="gt-aw"><svg class="gt-ar" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a></li>
+    <li><a class="gt-row" href="https://www.behance.net/suhanishahu" target="_blank" rel="noopener noreferrer" data-cursor>
+      <i class="gt-rule"></i><i class="gt-fill"></i>
+      <span class="gt-n">04</span>
+      <span class="gt-lb"><span class="in"><span class="roll"><span>Behance</span><span aria-hidden="true">Behance</span></span></span></span>
+      <span class="gt-v"><span class="gt-vi">suhanishahu</span></span><span class="gt-aw"><svg class="gt-ar" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a></li>
+    <li><a class="gt-row" href="https://www.instagram.com/_softy_3008" target="_blank" rel="noopener noreferrer" data-cursor>
+      <i class="gt-rule"></i><i class="gt-rule gt-rule--b"></i><i class="gt-fill"></i>
+      <span class="gt-n">05</span>
+      <span class="gt-lb"><span class="in"><span class="roll"><span>Instagram</span><span aria-hidden="true">Instagram</span></span></span></span>
+      <span class="gt-v"><span class="gt-vi">_softy_3008</span></span><span class="gt-aw"><svg class="gt-ar" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9" stroke="currentColor" stroke-width="1.3"/></svg></span>
+    </a></li>
+  </ul>
 </section>
 
 <!-- ============================================================ footer -->
 <footer class="foot" data-cam="4">
-  <!-- foreground: one planting along the lower edge of the colophon -->
-  <div class="fg" data-fg="foot" aria-hidden="true">
-    <span class="fg-el fg-bush" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
-    </span>
-    <span class="fg-el fg-grass" data-fg-in="up">
-      <img src="secret-pathways-assets/foreground/png/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
-    </span>
-  </div>
   <div class="foot-grid">
     <div class="foot-brand">
       <div>
@@ -1928,7 +1902,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
       <li><a href="#top" data-cursor data-route="/">Home</a></li>
       <li><a href="#pathways" data-cursor data-route="/case-studies">Case Studies</a></li>
       <li><a href="#eternity" data-cursor data-route="/about-me">About Me</a></li>
-      <li><a href="#eternity" data-cursor data-route="/get-in-touch">Get in Touch</a></li>
+      <li><a href="#get-in-touch" data-cursor>Get in Touch</a></li>
     </ul></div>
     <div><h4>Socials</h4><ul class="foot-socials">
       <li class="foot-socials__row">
@@ -1952,6 +1926,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
         talk about design, technology and what's next.</p>
     </div>
   </div>
+  <p class="foot-word" aria-hidden="true" data-rv="up"><span>Suhani Shahu</span></p>
   <div class="foot-base">
     <span>© 2026 Suhani Shahu. All rights reserved.</span>
     <span>UI/UX Designer · Brand Designer · XR/Spatial Designer</span>
@@ -5283,6 +5258,29 @@ function wireNav() {
     e.preventDefault();
     parent.postMessage({ kageOpen: a.href }, '*');
   });
+  /* "Get in touch" in the app's own nav and footer lands here as /#get-in-touch.
+     The hash belongs to the parent page (this file is its iframe), so read it
+     from there on arrival, and also answer a { kageScroll: id } message for
+     clicks made while the homepage is already open. Wait out the preloader
+     (body.is-locked) first, then go to the same spot the rail would. */
+  const goToSection = (id, smooth) => {
+    const t = document.getElementById(id);
+    if (!t) return;
+    let tries = 0;
+    const run = () => {
+      if (document.body.classList.contains('is-locked') && tries++ < 60) { setTimeout(run, 200); return; }
+      scrollTo({ top: sectionLanding(t), behavior: smooth && !REDUCE ? 'smooth' : 'auto' });
+    };
+    run();
+  };
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || typeof e.data.kageScroll !== 'string') return;
+    goToSection(e.data.kageScroll, !document.body.classList.contains('is-locked'));
+  });
+  try {
+    const h = (parent !== window ? parent.location.hash : location.hash).slice(1);
+    if (h === 'get-in-touch') goToSection(h, false);
+  } catch (_) {}
   window.addEventListener('scroll', syncRail, { passive: true });
   window.addEventListener('resize', syncRail);
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -5849,132 +5847,57 @@ else addEventListener('DOMContentLoaded', boot);
 })();
 </script>
 
-<!-- Get in touch form (chapter IV / #eternity) — plain, self-contained JS -->
+<!-- Let's Connect reveal (chapter 04) and the About Me scrapbook — plain, self-contained JS -->
 <script>
 (function () {
-  function wire() {
-    const form = document.getElementById('cf-form');
-    if (!form) return;
+  /* Let's Connect: split the headline into letters (kept whole per word so a
+     narrow screen only ever breaks between words), then reveal the masthead
+     and each contact row once it scrolls into view. Reduced motion, or no
+     IntersectionObserver: leave everything as plain, visible markup. */
+  const sec = document.querySelector('.gt-section');
+  if (!sec) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const mast = sec.querySelector('.gt-mast');
+  const title = sec.querySelector('.gt-title');
+  const rows = [].slice.call(sec.querySelectorAll('.gt-row'));
+  if (!mast || !title) return;
 
-    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const fields = ['name', 'email', 'projectType', 'message'];
-    const inputOf = (name) => form.elements[name];
-    const errorOf = (name) => form.querySelector('.cf-error[data-for="' + name + '"]');
-    const select = inputOf('projectType');
-
-    function validate() {
-      const errors = {};
-      if (!inputOf('name').value.trim()) errors.name = 'Name is required';
-      const email = inputOf('email').value.trim();
-      if (!email) errors.email = 'Email is required';
-      else if (!EMAIL_RE.test(email)) errors.email = 'Enter a valid email address';
-      if (!select.value) errors.projectType = 'Choose a project type';
-      if (!inputOf('message').value.trim()) errors.message = 'Message is required';
-      return errors;
-    }
-
-    function paint(errors) {
-      fields.forEach((name) => {
-        const el = inputOf(name);
-        const err = errorOf(name);
-        if (errors[name]) {
-          el.classList.add('cf-input--error');
-          if (err) err.textContent = errors[name];
-        } else {
-          el.classList.remove('cf-input--error');
-          if (err) err.textContent = '';
-        }
-      });
-    }
-
-    fields.forEach((name) => {
-      const el = inputOf(name);
-      el.addEventListener('blur', () => paint(validate()));
-      el.addEventListener('input', () => {
-        if (el.classList.contains('cf-input--error')) paint(validate());
-      });
+  const text = title.textContent.replace(/\s+/g, ' ').trim();
+  title.setAttribute('aria-label', text);
+  title.textContent = '';
+  let n = 0;
+  text.split(' ').forEach((word, w) => {
+    if (w) title.appendChild(document.createTextNode(' '));
+    const ws = document.createElement('span');
+    ws.className = 'gt-w'; ws.setAttribute('aria-hidden', 'true');
+    Array.from(word).forEach(c => {
+      const o = document.createElement('span'), ch = document.createElement('span');
+      o.className = 'ch-o'; ch.className = 'ch'; ch.textContent = c;
+      ch.style.setProperty('--i', n++);
+      o.appendChild(ch); ws.appendChild(o);
     });
+    title.appendChild(ws);
+  });
+  sec.classList.add('gt-anim');
 
-    /* typing state — a real, transient state driven by actual keystrokes,
-       not an alias for :focus. Text/textarea fields only: a native <select>
-       doesn't take keystrokes the same way, so it has no typing state. */
-    const typingTimers = {};
-    ['name', 'email', 'message'].forEach((name) => {
-      const el = inputOf(name);
-      el.addEventListener('input', () => {
-        el.classList.add('cf-input--typing');
-        clearTimeout(typingTimers[name]);
-        typingTimers[name] = setTimeout(() => el.classList.remove('cf-input--typing'), 650);
-      });
-      el.addEventListener('blur', () => {
-        clearTimeout(typingTimers[name]);
-        el.classList.remove('cf-input--typing');
-      });
+  const io = new IntersectionObserver(es => {
+    let k = 0;
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      if (e.target === mast) {
+        mast.classList.add('is-in');
+        /* once every letter has landed, drop the masks so the heading's
+           shadow isn't clipped into little boxes */
+        setTimeout(() => mast.classList.add('is-done'), 1450 + n * 32);
+      } else {
+        e.target.style.setProperty('--d', (k++ * 110) + 'ms');
+        e.target.classList.add('is-in');
+      }
     });
-
-    /* the select has no :placeholder-shown, so its "filled" look is a class
-       toggled on change — same visual language as the filled text inputs */
-    select.addEventListener('change', () => {
-      select.classList.toggle('cf-select--placeholder', !select.value);
-      if (select.classList.contains('cf-input--error')) paint(validate());
-    });
-
-    const WEB3FORMS_ACCESS_KEY = 'c9f6d11f-38bb-49ab-b90b-a7667f112ca4';
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const errors = validate();
-      paint(errors);
-      if (Object.keys(errors).length > 0) return;
-
-      const btn = document.getElementById('cf-submit-btn');
-      const label = btn.querySelector('.cf-submit__label');
-      btn.disabled = true;
-      btn.classList.add('cf-submit--loading');
-      label.textContent = 'Sending…';
-
-      const name = inputOf('name').value.trim();
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: 'New message from ' + name + ' (portfolio site)',
-          name: name,
-          email: inputOf('email').value.trim(),
-          project_type: select.value,
-          message: inputOf('message').value.trim(),
-        }),
-      })
-        .then((r) => r.json())
-        .then((data) => {
-          if (data.success) {
-            btn.classList.remove('cf-submit--loading');
-            btn.classList.add('cf-submit--success');
-            label.textContent = 'Sent ✓';
-            setTimeout(() => {
-              form.reset();
-              select.classList.add('cf-select--placeholder');
-              btn.disabled = false;
-              btn.classList.remove('cf-submit--success');
-              label.textContent = 'Send Message ↗';
-            }, 1600);
-          } else {
-            throw new Error(data.message || 'Send failed');
-          }
-        })
-        .catch(() => {
-          btn.classList.remove('cf-submit--loading');
-          label.textContent = 'Failed — try again';
-          btn.disabled = false;
-          setTimeout(() => { label.textContent = 'Send Message ↗'; }, 2200);
-        });
-    });
-  }
-
-  if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(wire, 0);
-  else addEventListener('DOMContentLoaded', wire);
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .15 });
+  io.observe(mast);
+  rows.forEach(r => io.observe(r));
 })();
 
 /* About Me scrapbook — gentle mouse parallax, an entrance, and every piece can be picked up.

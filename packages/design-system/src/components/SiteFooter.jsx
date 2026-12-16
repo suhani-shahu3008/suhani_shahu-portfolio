@@ -38,7 +38,7 @@ const DEFAULT_NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/case-studies', label: 'Case Studies' },
   { to: '/about-me', label: 'About Me' },
-  { to: '/get-in-touch', label: 'Get in Touch' },
+  { to: '/#get-in-touch', label: 'Get in Touch' }, // the Let's Connect section on the homepage
 ]
 
 // Each inner array is one footer row — one social for a full-width row, two
