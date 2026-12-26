@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/case-studies", "destination": "/index.html" },
+    { "source": "/case-studies/:slug", "destination": "/index.html" },
+    { "source": "/about-me", "destination": "/index.html" },
+    { "source": "/get-in-touch", "destination": "/index.html" }
+  ]
+}
