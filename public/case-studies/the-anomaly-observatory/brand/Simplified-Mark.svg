@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-90 -182 180 364" width="180" height="364" role="img" aria-labelledby="t d">
+<title id="t">The Anomaly Observatory — Simplified Mark</title>
+<desc id="d">Minimal four-point star on a vertical celestial axis.</desc>
+<defs>
+<linearGradient id="sm-sstar" gradientUnits="userSpaceOnUse" x1="0" y1="-124" x2="0" y2="124">
+<stop offset="0" stop-color="#FF65C8"/><stop offset=".25" stop-color="#FF65C8"/><stop offset=".42" stop-color="#F5EDF5"/><stop offset=".58" stop-color="#F5EDF5"/><stop offset=".75" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8"/>
+</linearGradient>
+<linearGradient id="sm-snt" gradientUnits="userSpaceOnUse" x1="0" y1="-168" x2="0" y2="-134">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<linearGradient id="sm-snb" gradientUnits="userSpaceOnUse" x1="0" y1="168" x2="0" y2="134">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<radialGradient id="sm-sbloom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="26">
+<stop offset="0" stop-color="#F5EDF5"/><stop offset=".2" stop-color="#F5EDF5" stop-opacity=".85"/><stop offset=".45" stop-color="#FF65C8" stop-opacity=".6"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sm-shalo" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="80">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".30"/><stop offset=".5" stop-color="#FF65C8" stop-opacity=".1"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<filter id="sm-sglow" filterUnits="userSpaceOnUse" x="-100" y="-200" width="200" height="400" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="tight"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/>
+<feMerge><feMergeNode in="wide"/><feMergeNode in="tight"/></feMerge>
+</filter>
+</defs>
+
+<circle r="80" fill="url(#sm-shalo)"/>
+<use xlink:href="#sm-art" href="#sm-art" filter="url(#sm-sglow)" opacity=".8"/>
+<g id="sm-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 -168V-145.4M0 -134.6V-122" stroke="url(#sm-snt)" stroke-width=".6"/>
+<path d="M0 168V145.4M0 134.6V122" stroke="url(#sm-snb)" stroke-width=".6"/>
+<circle cy="-140" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="1.5" cy="-140" r="1.9" fill="#FF65C8" stroke="none"/>
+<circle cy="140" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="-1.5" cy="140" r="1.9" fill="#FF65C8" stroke="none"/>
+<path id="sm-star-shape" d="M0 -124C0.99 -9.3 5.32 -1.49 38 0C5.32 1.49 0.99 9.3 0 124C-0.99 9.3 -5.32 1.49 -38 0C-5.32 -1.49 -0.99 -9.3 0 -124Z" fill="url(#sm-sstar)" stroke="none"/>
+<circle cy="-120" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle cy="120" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle r="26" fill="url(#sm-sbloom)" stroke="none"/>
+<circle r="2.3" fill="#F5EDF5" stroke="none"/>
+</g>
+</svg>

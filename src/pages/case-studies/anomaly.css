@@ -1,0 +1,130 @@
+/* The Anomaly Observatory · "The Observatory Dossier"
+   One system: 12 columns, 64px margins at 1440, 24px gutters, max content 1312px, 8px spacing steps.
+   Michroma for display and headings, Avenir for everything else. Project palette only.
+   Natural vertical scroll: no pins, no sticky, no inner scrolling. Everything is scoped under .ao. */
+
+/* Avenir is used from the system family with its genuine faces: 400 = Book, 500 = Medium, 700 = Heavy
+   (checked in the browser). Michroma has only Regular 400. font-synthesis: none so no weight is ever faked. */
+html.ao-on, html.ao-on body, html.ao-on #root { overflow-x: clip; }
+
+
+.ao {
+  --bg: #08080D;
+  --navy: #151522;
+  --mauve: #74516F;
+  --steel: #9DA7C4;
+  --baby: #F3BDDC;
+  --star: #F5EDF5;
+  --white: #FFFFFF;
+  --text: rgba(245, 237, 245, .86);
+  --dim: rgba(245, 237, 245, .6);
+  --line: rgba(245, 237, 245, .1);
+  --line-2: rgba(245, 237, 245, .2);
+  --disp: 'Michroma', sans-serif;
+  --sans: 'Avenir', 'Avenir Next', 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --m: 64px;
+  --g: 24px;
+  --edge: max(var(--m), calc((100% - 1312px) / 2));
+  --blk: 80px;
+  --r: 6px;
+  position: relative;
+  z-index: 1;
+  margin-left: -48px;
+  margin-right: -48px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 720px) { .ao { margin-left: -24px; margin-right: -24px; } }
+@media (max-width: 1100px) { .ao { --m: 40px; --g: 20px; --blk: 72px; } }
+@media (max-width: 767px) { .ao { --m: 20px; --g: 16px; --blk: 56px; font-size: 16px; } }
+
+.ao img { display: block; max-width: 100%; height: auto; }
+.ao :where(figure, blockquote, dl, dd, dt, h1, h2, h3, h4, p) { margin: 0; }
+.ao :where(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.ao :where(button) { font: inherit; color: inherit; }
+/* the site's button keeps its own typeface */
+.ao .btn { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.ao em { font: inherit; font-style: normal; color: var(--baby); }
+.ao-wrap { padding-left: var(--edge); padding-right: var(--edge); }
+
+.ao-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60; pointer-events: none; }
+.ao-progress span { display: block; height: 100%; background: #F3BDDC; transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- type scale ---------- */
+.ao-d2 { font-family: var(--disp); font-weight: 400; font-size: clamp(28px, 3.06vw, 44px); line-height: 1.15; letter-spacing: .01em; text-transform: uppercase; color: var(--star); max-width: 20ch; text-wrap: balance; }
+.ao-d3 { font-family: var(--disp); font-weight: 400; font-size: clamp(20px, 1.95vw, 28px); line-height: 1.3; letter-spacing: .01em; color: var(--star); text-wrap: balance; }
+.ao-h4 { font-family: var(--disp); font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--star); }
+.ao-label { font-family: var(--sans); font-weight: 700; font-size: 12px; line-height: 1.5; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); }
+.ao-body { font-size: 17px; line-height: 1.65; color: var(--text); max-width: 60ch; text-wrap: pretty; }
+.ao-cap { font-size: 14px; line-height: 1.5; color: var(--steel); }
+.ao-glass { background: rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px; }
+
+/* ---------- section rhythm ---------- */
+.ao > section { position: relative; }
+
+/* ================= 01 HERO · "Four corners" =================
+   The aerial render, about 16% smaller than a full cover, centred with its orbital ring; its edges dissolve into
+   the dark page. Title top-left and tagline top-right share one top line; the four facts sit on
+   one 12-column row along the bottom. Attention: render → title → tagline → facts → labels. */
+.ao-hero { --pad: clamp(20px, 3.4vw, 56px); /* same side padding as the nav */
+  position: relative; height: 100svh; min-height: 680px; overflow: hidden; isolation: isolate; background: var(--bg); }
+.ao-hero__stage { position: absolute; z-index: -2; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.ao-hero__img { flex: none; height: 84% !important; width: auto !important; max-width: none !important; aspect-ratio: 16 / 9; object-fit: cover; transform-origin: 50% 48%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 76%, transparent 96%), linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 76%, transparent 96%), linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect; }
+.ao-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 34% at 0% 0%, rgba(8, 8, 13, .7), transparent),
+    radial-gradient(ellipse 36% 32% at 100% 0%, rgba(8, 8, 13, .8), transparent),
+    linear-gradient(0deg, rgba(8, 8, 13, .92) 0%, rgba(8, 8, 13, .55) 13%, transparent 27%); }
+
+/* top line: title left, tagline right, both starting on the title's first line */
+.ao-hero__tl { position: absolute; left: var(--pad); top: calc(var(--nav-h, 84px) + 8px); display: grid; gap: 16px; }
+.ao-hero__tl::before { content: ''; position: absolute; z-index: -1; inset: -64px -220px -80px -96px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 8, 13, .92), rgba(8, 8, 13, .78) 50%, rgba(8, 8, 13, .4) 78%, transparent); }
+/* Michroma ships only Regular 400, so weight comes from scale. The size is the largest that still leaves a 20px gap
+   before the top petal: petal edge = 50vw − 10.75svh (render is 84svh tall); title ≈ 10.72em wide at −.04em tracking. */
+.ao-hero__title { font-family: var(--disp); font-weight: 400; line-height: .98; letter-spacing: -.04em; text-transform: uppercase; color: var(--star);
+  font-size: clamp(34px, calc((50vw - 10.75svh - var(--pad) - 20px) / 10.72), 64px);
+  text-shadow: 0 2px 24px rgba(8, 8, 13, .55); }
+.ao-hero__line { display: block; overflow: hidden; padding: .04em 0 .08em; }
+.ao-hero__line > span { display: inline-block; }
+.ao-hero__line:last-child { color: var(--baby); }
+.ao-hero__tag { position: absolute; right: var(--pad); top: calc(var(--nav-h, 84px) + 8px + 40px); text-align: right;
+  font-family: var(--sans); font-weight: 500; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--star);
+  text-shadow: 0 1px 2px rgba(8, 8, 13, .6), 0 0 22px rgba(8, 8, 13, .85); }
+.ao-hero__tag > span { display: block; white-space: nowrap; }
+
+/* bottom row: four equal columns across the full width, one top rule each, identical label and text styles */
+.ao-hero__base { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; }
+.ao-hero__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+.ao-hero__facts > div { display: grid; gap: 8px; align-content: start; padding-top: 14px; border-top: 1px solid rgba(245, 237, 245, .22); }
+.ao-hero__facts dd { font-family: var(--sans); font-weight: 400; font-size: 15px; line-height: 1.5; color: var(--star); text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .ao-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding: calc(var(--nav-h, 84px) + 24px) var(--m) 32px; gap: 24px; }
+  .ao-hero__tl, .ao-hero__tag, .ao-hero__base { position: static; }
+  .ao-hero__tl { order: -2; } .ao-hero__tag { order: -1; text-align: left; }
+  .ao-hero__title { font-size: min(64px, calc((100vw - 2 * var(--m)) / 11)); }
+  .ao-hero__tl::before, .ao-hero::after { display: none; }
+  .ao-hero__stage { position: relative; inset: auto; z-index: 0; margin: 8px calc(-1 * var(--m)); aspect-ratio: 1 / 1; }
+  .ao-hero__img { height: 100% !important; }
+  .ao-hero__facts { grid-template-columns: 1fr 1fr; column-gap: 24px; row-gap: 20px; }
+}
+@media (max-width: 767px) {
+  .ao-hero__title { font-size: calc((100vw - 2 * var(--m)) / 11.6); }
+  .ao-hero__tag > span { display: inline; white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ao *, .ao *::before, .ao *::after { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 880" width="900" height="880" role="img" aria-labelledby="t d">
+<title id="t">The Anomaly Observatory — Primary Vertical Logo</title>
+<desc id="d">Celestial orbital emblem above the ANOMALY OBSERVATORY wordmark, star divider and tagline.</desc>
+<defs>
+<linearGradient id="pv-star" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8"/><stop offset=".2" stop-color="#FF65C8"/><stop offset=".4" stop-color="#F5EDF5"/><stop offset=".6" stop-color="#F5EDF5"/><stop offset=".8" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8"/>
+</linearGradient>
+<linearGradient id="pv-cstroke" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8"/><stop offset=".22" stop-color="#FF65C8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".78" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8"/>
+</linearGradient>
+<linearGradient id="pv-cfill" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="-24" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".46"/><stop offset=".5" stop-color="#FF65C8" stop-opacity=".2"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".04"/>
+</linearGradient>
+<linearGradient id="pv-cglint" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".0"/><stop offset=".5" stop-color="#F5EDF5" stop-opacity=".95"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".0"/>
+</linearGradient>
+<linearGradient id="pv-ring" gradientUnits="userSpaceOnUse" x1="-162" y1="0" x2="162" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".35"/><stop offset=".22" stop-color="#FF65C8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".78" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".35"/>
+</linearGradient>
+<linearGradient id="pv-eq" gradientUnits="userSpaceOnUse" x1="-162" y1="0" x2="162" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".35" stop-color="#FF65C8" stop-opacity=".8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".65" stop-color="#FF65C8" stop-opacity=".8"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="pv-nt" gradientUnits="userSpaceOnUse" x1="0" y1="-152" x2="0" y2="-104">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<linearGradient id="pv-nb" gradientUnits="userSpaceOnUse" x1="0" y1="152" x2="0" y2="104">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<radialGradient id="pv-bloom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="24">
+<stop offset="0" stop-color="#F5EDF5"/><stop offset=".2" stop-color="#F5EDF5" stop-opacity=".85"/><stop offset=".45" stop-color="#FF65C8" stop-opacity=".6"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="pv-halo" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="118">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".32"/><stop offset=".4" stop-color="#FF65C8" stop-opacity=".13"/><stop offset=".75" stop-color="#FF65C8" stop-opacity=".04"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<filter id="pv-glow" filterUnits="userSpaceOnUse" x="-200" y="-180" width="400" height="360" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="tight"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/>
+<feMerge><feMergeNode in="wide"/><feMergeNode in="tight"/></feMerge>
+</filter><linearGradient id="pv-dl" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="426" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".6" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<linearGradient id="pv-dr" gradientUnits="userSpaceOnUse" x1="640" y1="0" x2="474" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".6" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient><filter id="pv-tglow" filterUnits="userSpaceOnUse" x="0" y="560" width="900" height="200" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+
+<g id="pv-symbol" transform="translate(450 285) scale(1.65)">
+<circle id="pv-halo-disc" r="115" fill="url(#pv-halo)"/>
+<use xlink:href="#pv-art" href="#pv-art" filter="url(#pv-glow)" opacity=".8"/>
+<g id="pv-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle id="pv-orbit" r="100" stroke="#FF65C8" stroke-width=".45" opacity=".5"/>
+<path id="pv-ring-back" d="M-162 0A162 22 0 0 1 162 0" stroke="url(#pv-ring)" stroke-width=".55" opacity=".9"/>
+<path id="pv-equator" d="M-162 0H162" stroke="url(#pv-eq)" stroke-width=".35"/>
+<g id="pv-arcs">
+<path id="pv-arc-left" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="url(#pv-cfill)" stroke="url(#pv-cstroke)" stroke-width=".9"/>
+<path d="M-30 -85.91A91 91 0 0 0 -30 85.91" stroke="url(#pv-cglint)" stroke-width=".35"/>
+<g transform="scale(-1 1)">
+<path id="pv-arc-right" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="url(#pv-cfill)" stroke="url(#pv-cstroke)" stroke-width=".9"/>
+<path d="M-30 -85.91A91 91 0 0 0 -30 85.91" stroke="url(#pv-cglint)" stroke-width=".35"/>
+</g>
+</g>
+<g id="pv-axis">
+<path d="M0 -152V-131.4M0 -120.6V-103.6" stroke="url(#pv-nt)" stroke-width=".6"/>
+<path d="M0 152V131.4M0 120.6V103.6" stroke="url(#pv-nb)" stroke-width=".6"/>
+<circle cy="-126" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="1.5" cy="-126" r="1.9" fill="#FF65C8" stroke="none"/>
+<circle cy="126" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="-1.5" cy="126" r="1.9" fill="#FF65C8" stroke="none"/>
+</g>
+<path id="pv-star-shape" d="M0 -100C0.8 -7.5 6.44 -1.2 46 0C6.44 1.2 0.8 7.5 0 100C-0.8 7.5 -6.44 1.2 -46 0C-6.44 -1.2 -0.8 -7.5 0 -100Z" fill="url(#pv-star)" stroke="none"/>
+<circle cy="-100" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle cy="100" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle r="24" fill="url(#pv-bloom)" stroke="none"/>
+<path id="pv-ring-front" d="M-162 0A162 22 0 0 0 162 0" stroke="url(#pv-ring)" stroke-width=".8"/>
+<circle r="2.3" fill="#F5EDF5" stroke="none"/>
+</g>
+</g>
+<g id="pv-wordglow" fill="#FF65C8" opacity=".38" filter="url(#pv-tglow)"><use xlink:href="#pv-anomaly" href="#pv-anomaly"/><use xlink:href="#pv-observatory" href="#pv-observatory"/></g>
+<g id="pv-wordmark" fill="#F5EDF5">
+<text id="pv-the" x="404" y="595" font-family="Avenir, 'Avenir Next', sans-serif" font-weight="300" font-size="23" textLength="92" lengthAdjust="spacing" fill="#F5EDF5">THE</text>
+<path id="pv-anomaly" d="M130 680 162.67 624H172L204.67 680H196.5L167.33 626.52L138.17 680ZM227.86 680V624H235.15L291.4 671.36H291.48V624H298.48V680H291.18L234.93 632.24H234.86V680ZM351.09 681.17Q342.88 681.17 337.6 680.05Q332.31 678.94 329.34 675.95Q326.37 672.96 325.18 667.35Q324 661.73 324 652.73V651.27Q324 643.83 324.73 638.78Q325.46 633.73 327.24 630.56Q329.03 627.39 332.11 625.71Q335.19 624.04 339.86 623.43Q344.52 622.83 351.09 622.83H365.78Q372.34 622.83 377.01 623.43Q381.68 624.04 384.76 625.71Q387.84 627.39 389.62 630.56Q391.41 633.73 392.14 638.78Q392.87 643.83 392.87 651.27V652.73Q392.87 661.73 391.68 667.35Q390.5 672.96 387.53 675.95Q384.56 678.94 379.27 680.05Q373.98 681.17 365.78 681.17ZM351.09 675.11H365.78Q370.99 675.11 374.57 674.75Q378.14 674.39 380.38 673.18Q382.62 671.98 383.81 669.54Q384.99 667.09 385.43 663.01Q385.87 658.93 385.87 652.73V651.27Q385.87 644.85 385.43 640.7Q384.99 636.54 383.81 634.14Q382.62 631.73 380.38 630.62Q378.14 629.51 374.57 629.2Q370.99 628.89 365.78 628.89H351.09Q345.87 628.89 342.3 629.2Q338.73 629.51 336.49 630.62Q334.24 631.73 333.06 634.14Q331.87 636.54 331.44 640.7Q331 644.85 331 651.27V652.73Q331 658.93 331.44 663.01Q331.87 667.09 333.06 669.54Q334.24 671.98 336.49 673.18Q338.73 674.39 342.3 674.75Q345.87 675.11 351.09 675.11ZM418.54 680V624H428.96L462.83 669.68L496.19 624H506.62V680H499.62V630.34L466.19 676.32H459.84L425.54 630.34V680ZM529.95 680 562.62 624H571.95L604.62 680H596.45L567.29 626.52L538.12 680ZM627.81 680V624H634.81V674.17H679.14V680ZM731.5 680V656.67L700 624H709.33L735 651.42L760.67 624H770L738.5 656.67V680Z"/>
+<path id="pv-observatory" d="M202.58 738.54Q198.77 738.54 196.31 738.03Q193.86 737.51 192.48 736.12Q191.1 734.73 190.55 732.13Q190 729.52 190 725.34V724.66Q190 721.21 190.34 718.86Q190.68 716.52 191.51 715.05Q192.34 713.57 193.77 712.8Q195.2 712.02 197.36 711.74Q199.53 711.46 202.58 711.46H209.4Q212.45 711.46 214.61 711.74Q216.78 712.02 218.21 712.8Q219.64 713.57 220.47 715.05Q221.3 716.52 221.64 718.86Q221.98 721.21 221.98 724.66V725.34Q221.98 729.52 221.43 732.13Q220.88 734.73 219.5 736.12Q218.12 737.51 215.66 738.03Q213.21 738.54 209.4 738.54ZM202.58 735.73H209.4Q211.82 735.73 213.48 735.56Q215.14 735.39 216.18 734.83Q217.22 734.28 217.77 733.14Q218.32 732.01 218.52 730.11Q218.73 728.22 218.73 725.34V724.66Q218.73 721.68 218.52 719.75Q218.32 717.82 217.77 716.71Q217.22 715.59 216.18 715.07Q215.14 714.56 213.48 714.41Q211.82 714.27 209.4 714.27H202.58Q200.16 714.27 198.5 714.41Q196.84 714.56 195.8 715.07Q194.76 715.59 194.21 716.71Q193.66 717.82 193.45 719.75Q193.25 721.68 193.25 724.66V725.34Q193.25 728.22 193.45 730.11Q193.66 732.01 194.21 733.14Q194.76 734.28 195.8 734.83Q196.84 735.39 198.5 735.56Q200.16 735.73 202.58 735.73ZM241.19 738V712H261.91Q264.85 712 266.74 712.55Q268.63 713.1 269.53 714.5Q270.44 715.89 270.44 718.45Q270.44 720.75 269.37 722.26Q268.3 723.76 266.1 723.92Q268.98 724.2 270.25 725.97Q271.52 727.74 271.52 730.42Q271.52 732.74 270.99 734.23Q270.45 735.71 269.2 736.54Q267.95 737.36 265.81 737.68Q263.67 738 260.47 738ZM244.44 722.83H259.59Q262.21 722.83 263.89 722.65Q265.56 722.46 266.38 721.55Q267.19 720.63 267.19 718.45Q267.19 716.74 266.71 715.94Q266.22 715.15 265.07 714.93Q263.92 714.71 261.91 714.71H244.44ZM244.44 735.29H260.47Q262.79 735.29 264.3 735.17Q265.82 735.05 266.69 734.6Q267.56 734.14 267.92 733.15Q268.27 732.16 268.27 730.42Q268.27 728.62 267.6 727.62Q266.93 726.62 265.74 726.18Q264.55 725.74 262.97 725.64Q261.4 725.54 259.59 725.54H244.44ZM318.41 730.48Q318.41 728.98 318.17 728.11Q317.93 727.25 317.11 726.84Q316.28 726.42 314.53 726.29Q312.79 726.17 309.76 726.12L300.35 725.98Q296.86 725.93 294.74 725.56Q292.63 725.19 291.55 724.38Q290.46 723.58 290.1 722.22Q289.73 720.87 289.73 718.84Q289.73 716.62 290.23 715.18Q290.73 713.74 292.04 712.93Q293.36 712.12 295.76 711.79Q298.16 711.46 301.97 711.46H309.22Q312.67 711.46 314.97 711.68Q317.27 711.9 318.63 712.69Q319.98 713.49 320.57 715.17Q321.15 716.84 321.15 719.77H317.9Q317.9 717.5 317.47 716.34Q317.04 715.18 316.05 714.76Q315.06 714.34 313.38 714.3Q311.71 714.27 309.22 714.27H302.14Q299.11 714.27 297.29 714.39Q295.47 714.51 294.54 714.93Q293.61 715.35 293.3 716.28Q292.98 717.21 292.98 718.84Q292.98 720.21 293.2 721.04Q293.42 721.87 294.19 722.3Q294.96 722.73 296.57 722.89Q298.18 723.05 300.96 723.09L311.05 723.22Q314.6 723.27 316.72 723.64Q318.85 724 319.91 724.81Q320.96 725.63 321.31 727.01Q321.66 728.39 321.66 730.48Q321.66 732.77 321.23 734.32Q320.8 735.87 319.56 736.8Q318.32 737.73 315.99 738.14Q313.65 738.54 309.84 738.54H301.92Q298.45 738.54 296.1 738.24Q293.75 737.93 292.35 737.01Q290.95 736.09 290.34 734.26Q289.73 732.43 289.73 729.38H292.98Q292.98 731.77 293.37 733.07Q293.76 734.38 294.74 734.94Q295.71 735.51 297.46 735.62Q299.21 735.73 301.92 735.73H309.67Q312.7 735.73 314.46 735.54Q316.23 735.34 317.07 734.79Q317.92 734.24 318.16 733.21Q318.41 732.18 318.41 730.48ZM340.79 738V712H366.31V714.71H344.04V723.38H365.38V726.08H344.04V735.29H366.79V738ZM384.98 712H402.38Q406.19 712 408.52 712.34Q410.85 712.68 412.05 713.51Q413.25 714.34 413.67 715.77Q414.1 717.21 414.1 719.41V720.09Q414.1 722.12 413.62 723.59Q413.13 725.05 411.76 725.96Q410.39 726.86 407.7 727.23L413.35 738H410.1L404.57 727.47Q404.23 727.49 403.87 727.49Q403.5 727.49 403.11 727.49H388.23V738H384.98ZM388.23 724.68H402.6Q405.5 724.68 407.17 724.48Q408.83 724.29 409.62 723.8Q410.41 723.31 410.63 722.41Q410.85 721.51 410.85 720.09V719.41Q410.85 717.81 410.54 716.88Q410.24 715.94 409.32 715.5Q408.41 715.06 406.6 714.94Q404.79 714.81 401.76 714.81H388.23ZM445.95 738 431.94 712H435.66L448.12 735.7L460.58 712H464.25L450.29 738ZM480.33 738 495.5 712H499.83L515 738H511.21L497.67 713.17L484.12 738ZM544.47 738V714.71H531.47V712H560.72V714.71H547.72V738ZM590.85 738.54Q587.04 738.54 584.59 738.03Q582.13 737.51 580.75 736.12Q579.37 734.73 578.82 732.13Q578.27 729.52 578.27 725.34V724.66Q578.27 721.21 578.61 718.86Q578.95 716.52 579.78 715.05Q580.61 713.57 582.04 712.8Q583.47 712.02 585.64 711.74Q587.8 711.46 590.85 711.46H597.67Q600.72 711.46 602.89 711.74Q605.05 712.02 606.48 712.8Q607.91 713.57 608.74 715.05Q609.57 716.52 609.91 718.86Q610.25 721.21 610.25 724.66V725.34Q610.25 729.52 609.7 732.13Q609.15 734.73 607.77 736.12Q606.39 737.51 603.93 738.03Q601.48 738.54 597.67 738.54ZM590.85 735.73H597.67Q600.09 735.73 601.75 735.56Q603.41 735.39 604.45 734.83Q605.49 734.28 606.04 733.14Q606.59 732.01 606.8 730.11Q607 728.22 607 725.34V724.66Q607 721.68 606.8 719.75Q606.59 717.82 606.04 716.71Q605.49 715.59 604.45 715.07Q603.41 714.56 601.75 714.41Q600.09 714.27 597.67 714.27H590.85Q588.43 714.27 586.77 714.41Q585.11 714.56 584.07 715.07Q583.03 715.59 582.48 716.71Q581.93 717.82 581.73 719.75Q581.52 721.68 581.52 724.66V725.34Q581.52 728.22 581.73 730.11Q581.93 732.01 582.48 733.14Q583.03 734.28 584.07 734.83Q585.11 735.39 586.77 735.56Q588.43 735.73 590.85 735.73ZM629.53 712H646.93Q650.74 712 653.07 712.34Q655.39 712.68 656.6 713.51Q657.8 714.34 658.22 715.77Q658.64 717.21 658.64 719.41V720.09Q658.64 722.12 658.16 723.59Q657.68 725.05 656.31 725.96Q654.94 726.86 652.24 727.23L657.9 738H654.65L649.11 727.47Q648.77 727.49 648.41 727.49Q648.05 727.49 647.66 727.49H632.78V738H629.53ZM632.78 724.68H647.15Q650.04 724.68 651.71 724.48Q653.38 724.29 654.17 723.8Q654.95 723.31 655.17 722.41Q655.39 721.51 655.39 720.09V719.41Q655.39 717.81 655.09 716.88Q654.78 715.94 653.87 715.5Q652.96 715.06 651.14 714.94Q649.33 714.81 646.3 714.81H632.78ZM692.12 738V727.17L677.5 712H681.83L693.75 724.73L705.67 712H710L695.38 727.17V738Z"/>
+</g>
+<g id="pv-divider" transform="translate(0 778)"><line x1="260" y1="0" x2="426" y2="0" stroke="url(#pv-dl)" stroke-width="1"/><line x1="474" y1="0" x2="640" y2="0" stroke="url(#pv-dr)" stroke-width="1"/><g transform="translate(450 0)"><path d="M0 -12C0.1 -0.9 1.68 -0.14 12 0C1.68 0.14 0.1 0.9 0 12C-0.1 0.9 -1.68 0.14 -12 0C-1.68 -0.14 -0.1 -0.9 0 -12Z" fill="#F5EDF5"/></g></g>
+<text id="pv-tagline" x="100" y="828" font-family="Avenir, 'Avenir Next', sans-serif" font-weight="300" font-size="19" textLength="700" lengthAdjust="spacing" fill="#F5EDF5">UNCOVERING MYSTERIES BEYOND THE SURFACE.</text>
+</svg>

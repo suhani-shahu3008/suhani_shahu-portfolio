@@ -1,0 +1,46 @@
+/* Section 11 (.ao-rc). Grid, label, heading and spacing come from anomalySystem.css.
+   Reading text starts at column 8 in both parts. No boxes: plain type under hairlines, with one whole picture between Reflections and Credits. */
+.ao-rc-top .ao-sx-h1 { grid-column: 1 / -1; margin-top: clamp(28px, 2.6vw, 36px); }
+.ao-rc-notes { margin-top: var(--in); }
+/* whole and centred. Its top and foot melt into the page; --w is how far it has opened from the doorway to each side (66% = to the edges of the page) */
+.ao-rc figure { --w: 66%; aspect-ratio: 16 / 9; overflow: hidden;
+  --x: linear-gradient(to right, transparent calc(50% - var(--w)), rgba(0, 0, 0, .3) calc(55% - var(--w)), rgba(0, 0, 0, .75) calc(61% - var(--w)), #000 calc(66% - var(--w)), #000 calc(34% + var(--w)), rgba(0, 0, 0, .75) calc(39% + var(--w)), rgba(0, 0, 0, .3) calc(45% + var(--w)), transparent calc(50% + var(--w)));
+  --y: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .1) 3%, rgba(0, 0, 0, .38) 8%, rgba(0, 0, 0, .74) 14%, #000 21%, #000 76%, rgba(0, 0, 0, .74) 84%, rgba(0, 0, 0, .36) 91%, rgba(0, 0, 0, .1) 97%, transparent);
+  -webkit-mask-image: var(--x), var(--y); -webkit-mask-composite: source-in; -webkit-mask-repeat: no-repeat; mask-image: var(--x), var(--y); mask-composite: intersect; mask-repeat: no-repeat; }
+.ao .ao-rc figure img { display: block; width: 100%; height: 100%; }
+.ao-rc-notes > div { padding-top: var(--rule); padding-bottom: clamp(36px, 3.4vw, 60px); }
+.ao-rc-notes > div::before { content: ''; position: absolute; top: 0; left: var(--pad); right: var(--pad); height: 1px; background: var(--hair); transform: scaleX(var(--on, 1)); transform-origin: 0 0; }
+.ao-rc-notes > div > div { grid-column: 1 / 8; }
+.ao-rc-k, .ao-rc dt { font-family: var(--disp); font-weight: 400; font-size: 12px; line-height: 1.6; letter-spacing: .06em; text-transform: uppercase; }
+.ao-rc-k { margin-bottom: 12px; color: var(--baby); }
+.ao-rc h3 { font-family: var(--sans); font-weight: 500; font-size: clamp(25px, 2.3vw, 36px); line-height: 1.15; letter-spacing: -.024em; color: var(--star); text-wrap: balance; }
+.ao-rc-notes > div > p { grid-column: 8 / -1; max-width: 58ch; padding-top: 2px; font-size: clamp(16.5px, 1.2vw, 21px); line-height: 1.52; color: var(--text); text-wrap: pretty; }
+
+.ao-rc-cr { margin-top: clamp(12px, 1.6vw, 28px); }
+.ao-rc-cr h2 { grid-column: 1 / -1; margin-bottom: var(--head); font-family: var(--sans); font-weight: 500; font-size: clamp(25px, 2.3vw, 36px); line-height: 1.15; letter-spacing: -.024em; color: var(--star); }
+.ao-rc dl { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: clamp(36px, 3.2vw, 60px); }
+.ao-rc dl > div { grid-column: 1 / 5; }
+.ao-rc dl > :nth-child(2) { grid-column: 5 / 8; }
+.ao-rc dl > :nth-child(3), .ao-rc dl > :nth-child(5) { grid-column: 8 / -1; }
+.ao-rc dl > :nth-child(4) { grid-column: 1 / 8; }
+.ao-rc dt { margin-bottom: 10px; color: var(--steel); }
+.ao-rc dd { max-width: 44ch; font-size: clamp(17px, 1.3vw, 23px); line-height: 1.45; color: var(--star); text-wrap: pretty; }
+/* the tools stand under Project and Designer */
+.ao-rc dl > :nth-child(4), .ao-rc ul { display: grid; grid-template-columns: subgrid; }
+.ao-rc dl > :nth-child(4) > * { grid-column: 1 / -1; }
+.ao-rc dd:has(ul) { display: grid; grid-template-columns: subgrid; max-width: none; }
+.ao-rc ul { grid-column: 1 / -1; row-gap: 18px; }
+.ao-rc li { grid-column: 1 / 5; }
+.ao-rc li:nth-child(even) { grid-column: 5 / -1; }
+.ao-rc li span { display: block; font-size: clamp(16px, 1.1vw, 18.5px); color: var(--text); }
+
+.app-shell:has(.ao-rc.is-quiet) > div > canvas { opacity: .16; }
+
+@media (max-width: 767px) {
+  .ao-rc-notes > div { display: block; }
+  .ao-rc h3 { margin-bottom: 14px; }
+  .ao-rc dl, .ao-rc dl > :nth-child(4), .ao-rc dd:has(ul) { display: block; }
+  .ao-rc dl > div + div { margin-top: 30px; }
+  .ao-rc ul { display: block; }
+  .ao-rc li + li { margin-top: 12px; }
+}

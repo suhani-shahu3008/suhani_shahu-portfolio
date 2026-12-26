@@ -1,7 +1,18 @@
+import { useParams } from 'react-router-dom'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
+import AnomalyObservatory from './case-studies/AnomalyObservatory'
+
+// Case studies that have their own page. The rest show the stub until they are built.
+const PAGES = {
+  'the-anomaly-observatory': AnomalyObservatory,
+}
 
 export default function CaseStudy() {
+  const { slug } = useParams()
+  const Page = PAGES[slug]
+  if (Page) return <Page key={slug} />
+
   return (
     <>
       <SiteNav />

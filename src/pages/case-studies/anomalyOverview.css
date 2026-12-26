@@ -1,0 +1,96 @@
+/* SECTION 02 · Project Overview & Concept. Scoped under .ao-ov; the Hero's rules are untouched.
+   One idea: a flat screen becomes a spatial world, and the composition itself changes as you scroll.
+   12-column grid, side padding = the nav's --pad. Michroma = small labels only. Avenir = everything else.
+   Natural vertical scroll: no pin, no sticky. The default state of every animated element is its FINISHED state. */
+
+.ao-ov { --pad: clamp(20px, 3.4vw, 56px); --hair: rgba(245, 237, 245, .16); --hair-2: rgba(245, 237, 245, .1);
+  position: relative; background: var(--bg); padding-bottom: clamp(40px, 4vw, 56px); overflow-x: clip; }
+.ao-ov-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 0 var(--pad); }
+.ao-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ao-ov-k { margin: 0; font-family: var(--disp); font-size: 12px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; color: var(--steel); }
+.ao-ov-k b { font-weight: 400; color: var(--baby); margin-right: 12px; }
+.ao-ov em { font-style: normal; color: var(--baby); }
+
+/* ================= header ================= */
+.ao-ov-head { padding-top: clamp(56px, 5vw, 72px); }
+.ao-ov-head__l { grid-column: 1 / 8; margin: 0; padding-top: 16px; border-top: 1px solid var(--hair); font-family: var(--disp); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--baby); }
+.ao-ov-head__l span { margin-right: 14px; }
+
+/* ================= 1 · the screen opens into the world ================= */
+.ao-ov-s1 { position: relative; }
+.ao-ov-s1__top { position: relative; z-index: 3; align-items: end; margin-top: clamp(28px, 2.6vw, 36px); }
+.ao-ov-s1__t { grid-column: 1 / 10; margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(32px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -.03em; color: var(--star); text-wrap: balance; text-shadow: 0 2px 28px rgba(8, 8, 13, .8); }
+.ao-ov-s1__t em { text-shadow: 0 0 32px rgba(243, 189, 220, .3); }
+.ao-ov-s1__p { grid-column: 10 / -1; margin: 0 0 6px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 16px; line-height: 1.52; font-weight: 500; color: var(--text); text-wrap: pretty; }
+
+.ao-ov-win { position: relative; height: clamp(460px, 62vh, 580px); margin-top: -56px; }
+.ao-ov-win__frame { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; overflow: hidden; background: var(--navy); box-shadow: 0 0 0 1px rgba(245, 237, 245, .14); }
+.ao .ao-ov-win__frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 72%; will-change: transform, filter; }
+.ao-ov-win__shade { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(8, 8, 13, .84) 0, rgba(8, 8, 13, .74) 20%, rgba(8, 8, 13, 0) 36%), linear-gradient(180deg, rgba(8, 8, 13, .8) 0, rgba(8, 8, 13, 0) 28%, rgba(8, 8, 13, 0) 40%, rgba(8, 8, 13, .9) 100%); pointer-events: none; }
+.ao-ov-win__cap { position: absolute; left: 0; right: 0; bottom: clamp(20px, 2vw, 28px); align-items: end; }
+.ao-ov-win__capt { grid-column: 1 / 9; display: grid; gap: 14px; }
+.ao-ov-win__capt h3 { margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(24px, 2.7vw, 40px); line-height: 1.12; letter-spacing: -.025em; color: var(--star); text-wrap: balance; text-shadow: 0 2px 24px rgba(8, 8, 13, .85); }
+.ao-ov-win__capp { grid-column: 10 / -1; margin: 0; display: grid; gap: 9px; }
+.ao-ov-win__capp > div { display: grid; gap: 3px; padding-top: 8px; border-top: 1px solid rgba(245, 237, 245, .28); }
+.ao-ov-win__capp dt { font-family: var(--disp); font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--baby); text-shadow: 0 1px 12px rgba(8, 8, 13, .9); }
+.ao-ov-win__capp dd { margin: 0; text-wrap: pretty; font-size: 15px; line-height: 1.45; letter-spacing: -.006em; font-weight: 500; color: var(--star); text-shadow: 0 1px 16px rgba(8, 8, 13, .9); }
+
+/* ================= 2 · five objectives: five slices of one render ================= */
+.ao-ov-s2 { margin-top: clamp(40px, 3.6vw, 52px); }
+.ao-ov-s2__top { align-items: end; margin-bottom: 22px; }
+.ao-ov-s2__top .ao-ov-k { grid-column: 1 / 4; padding-bottom: 8px; }
+.ao-ov-s2__top h3 { grid-column: 4 / -1; margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -.028em; color: var(--star); }
+.ao-ov-slats { list-style: none; margin: 0 var(--pad); padding: 0; display: flex; gap: 4px; height: clamp(340px, 44vh, 400px); }
+.ao-ov-slat { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 3px; background: var(--navy); transition: filter .5s var(--ease), translate .6s var(--ease); cursor: default; }
+.ao-ov-slat__img { position: absolute; inset: 0; background-image: var(--bg); background-repeat: no-repeat; background-size: 500% auto; background-position: calc(var(--i) * 25%) 40%; transition: transform .8s var(--ease); }
+.ao-ov-slat::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 13, 0) 30%, rgba(8, 8, 13, .92) 88%); }
+.ao-ov-slat__tx { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 18px 20px; display: grid; gap: 8px; }
+.ao-ov-slat__tx b { font-family: var(--disp); font-weight: 400; font-size: 12px; letter-spacing: .06em; color: var(--baby); text-shadow: 0 0 10px rgba(8, 8, 13, .95), 0 0 3px rgba(8, 8, 13, .8); }
+.ao-ov-slat__tx h4 { margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.16; letter-spacing: -.012em; color: var(--star); }
+.ao-ov-slat__tx p { margin: 0; font-size: 15px; line-height: 1.48; color: var(--text); }
+.ao-ov-slats:hover .ao-ov-slat:not(:hover) { filter: brightness(.5); }
+.ao-ov-slat:hover { translate: 0 -12px; }
+.ao-ov-slat:hover .ao-ov-slat__img { transform: scale(1.05); }
+
+/* ================= 3 · the storytelling film ================= */
+.ao-ov-film { margin: clamp(40px, 3.6vw, 52px) var(--pad) 0; }
+.ao-ov-film__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; margin-bottom: 20px; }
+.ao-ov-film__top > div { grid-column: 1 / 10; display: grid; gap: 12px; }
+.ao-ov-film__t { margin: 0; font-family: var(--sans); font-weight: 500; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -.028em; color: var(--star); }
+.ao-ov-film__n { grid-column: 10 / -1; margin: 0; padding-top: 14px; border-top: 1px solid var(--hair); font-size: 15.5px; line-height: 1.5; color: var(--steel); }
+.ao-ov-film__glow { box-shadow: 0 50px 140px -50px rgba(243, 189, 220, .3); border-radius: 6px; }
+.ao-ov-film__frame { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-radius: 6px; box-shadow: 0 0 0 1px rgba(245, 237, 245, .12); }
+.ao-ov-film__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.ao-ov-film__play { position: absolute; left: 50%; top: 50%; width: clamp(76px, 7vw, 108px); aspect-ratio: 1; margin: calc(clamp(76px, 7vw, 108px) / -2) 0 0 calc(clamp(76px, 7vw, 108px) / -2); border-radius: 50%; border: 1px solid rgba(245, 237, 245, .6); background: rgba(8, 8, 13, .42); backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; transition: transform .4s var(--ease), border-color .3s, background .3s; }
+.ao-ov-film__play i { width: 0; height: 0; margin-left: 7px; border-left: 22px solid var(--star); border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+.ao-ov-film__play:hover { transform: scale(1.07); border-color: var(--baby); background: rgba(243, 189, 220, .18); }
+.ao-ov-film__frame.is-playing .ao-ov-film__play { display: none; }
+
+/* ================= responsive ================= */
+@media (max-width: 1100px) {
+  .ao-ov-s1__t { grid-column: 1 / -1; }
+  .ao-ov-s1__p { grid-column: 1 / 8; margin-top: 18px; }
+  .ao-ov-win__capt { grid-column: 1 / -1; }
+  .ao-ov-win__capp { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+}
+@media (max-width: 900px) {
+  .ao-ov-g { column-gap: 16px; }
+  .ao-ov-head__l { grid-column: 1 / -1; }
+  @media (max-width: 420px) { .ao-ov-head__l { font-size: 11px; } } /* stays on one line */
+  .ao-ov-s1__p { grid-column: 1 / -1; }
+  .ao-ov-win { height: 78vh; min-height: 700px; margin-top: -20px; }
+  /* on narrow screens the words lie over the building itself, so the shade starts just above them: halfway down on a tablet, a third down on a phone */
+  .ao-ov-win__shade { --from: 34%; --to: 56%; background: linear-gradient(180deg, rgba(8, 8, 13, .8) 0, rgba(8, 8, 13, 0) 10%, rgba(8, 8, 13, 0) var(--from), rgba(8, 8, 13, .8) var(--to), rgba(8, 8, 13, .86) 76%, rgba(8, 8, 13, .94) 100%); }
+  @media (max-width: 600px) { .ao-ov-win__shade { --from: 13%; --to: 31%; } }
+  .ao-ov-win__capp { grid-template-columns: 1fr; gap: 10px; }
+  .ao-ov-s2__top .ao-ov-k, .ao-ov-s2__top h3 { grid-column: 1 / -1; }
+  .ao-ov-s2__top h3 { margin-top: 10px; }
+  .ao-ov-slats { flex-direction: column; height: auto; }
+  .ao-ov-slat { flex: none; height: 150px; }
+  .ao-ov-slat__img { background-size: 100% 500%; background-position: 50% calc(var(--i) * 25%); }
+  .ao-ov-slat__tx { padding: 0 16px 14px; }
+  .ao-ov-slat__tx p { display: none; }
+  .ao-ov-film__top > div, .ao-ov-film__n { grid-column: 1 / -1; }
+  .ao-ov-film__n { margin-top: 18px; }
+  .ao-ov-film__frame { border-radius: 4px; }
+}

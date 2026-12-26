@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="t d">
+<title id="t">The Anomaly Observatory — App Icon (Light)</title>
+<desc id="d">Void Black symbol on a Soft Starlight rounded square.</desc>
+<defs>
+<radialGradient id="al-bgglow" gradientUnits="userSpaceOnUse" cx="512" cy="512" r="440">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".30"/><stop offset=".5" stop-color="#FF65C8" stop-opacity=".09"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+
+<rect id="al-tile" width="1024" height="1024" rx="232" fill="#F5EDF5"/><rect width="1024" height="1024" rx="232" fill="url(#al-bgglow)"/>
+<g id="al-symbol" transform="translate(512 512) scale(2.3)">
+<g id="al-art" fill="none" stroke="#08080D" stroke-linecap="round" stroke-linejoin="round">
+<circle id="al-orbit" r="100" stroke="#FF65C8" stroke-width=".45" opacity=".6"/>
+<path id="al-ring-back" d="M-162 0A162 22 0 0 1 162 0" stroke="#FF65C8" stroke-width=".7" opacity=".7"/>
+<g id="al-arcs">
+<path id="al-arc-left" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="#08080D" fill-opacity="1" stroke-width="1"/>
+<g transform="scale(-1 1)"><path id="al-arc-right" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="#08080D" fill-opacity="1" stroke-width="1"/></g>
+</g>
+<g id="al-axis">
+<path d="M0 -152V-131.4M0 -120.6V-103.6" stroke-width=".8"/>
+<path d="M0 152V131.4M0 120.6V103.6" stroke-width=".8"/>
+<circle cy="-126" r="5.2" stroke-width="1"/><circle cx="1.5" cy="-126" r="1.9" fill="#FF65C8" stroke="none"/>
+<circle cy="126" r="5.2" stroke-width="1"/><circle cx="-1.5" cy="126" r="1.9" fill="#FF65C8" stroke="none"/>
+</g>
+<path id="al-star-shape" d="M0 -100C0.8 -7.5 6.44 -1.2 46 0C6.44 1.2 0.8 7.5 0 100C-0.8 7.5 -6.44 1.2 -46 0C-6.44 -1.2 -0.8 -7.5 0 -100Z" fill="#08080D" stroke="none"/>
+<circle cy="-100" r="3.6" fill="#08080D" stroke="none"/><circle cy="100" r="3.6" fill="#08080D" stroke="none"/>
+<path id="al-ring-front" d="M-162 0A162 22 0 0 0 162 0" stroke="#FF65C8" stroke-width="1"/>
+<circle r="2.6" fill="#FF65C8" stroke="none"/>
+</g>
+</g>
+</svg>

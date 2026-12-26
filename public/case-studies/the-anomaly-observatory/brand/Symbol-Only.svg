@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-185 -168 370 336" width="370" height="336" role="img" aria-labelledby="t d">
+<title id="t">The Anomaly Observatory — Symbol</title>
+<desc id="d">Four-point star inside two orbital arcs and a thin orbital ring.</desc>
+<defs>
+<linearGradient id="sy-star" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8"/><stop offset=".2" stop-color="#FF65C8"/><stop offset=".4" stop-color="#F5EDF5"/><stop offset=".6" stop-color="#F5EDF5"/><stop offset=".8" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8"/>
+</linearGradient>
+<linearGradient id="sy-cstroke" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8"/><stop offset=".22" stop-color="#FF65C8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".78" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8"/>
+</linearGradient>
+<linearGradient id="sy-cfill" gradientUnits="userSpaceOnUse" x1="-100" y1="0" x2="-24" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".46"/><stop offset=".5" stop-color="#FF65C8" stop-opacity=".2"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".04"/>
+</linearGradient>
+<linearGradient id="sy-cglint" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="100">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".0"/><stop offset=".5" stop-color="#F5EDF5" stop-opacity=".95"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".0"/>
+</linearGradient>
+<linearGradient id="sy-ring" gradientUnits="userSpaceOnUse" x1="-162" y1="0" x2="162" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".35"/><stop offset=".22" stop-color="#FF65C8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".78" stop-color="#FF65C8"/><stop offset="1" stop-color="#FF65C8" stop-opacity=".35"/>
+</linearGradient>
+<linearGradient id="sy-eq" gradientUnits="userSpaceOnUse" x1="-162" y1="0" x2="162" y2="0">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".35" stop-color="#FF65C8" stop-opacity=".8"/><stop offset=".5" stop-color="#F5EDF5"/><stop offset=".65" stop-color="#FF65C8" stop-opacity=".8"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="sy-nt" gradientUnits="userSpaceOnUse" x1="0" y1="-152" x2="0" y2="-104">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<linearGradient id="sy-nb" gradientUnits="userSpaceOnUse" x1="0" y1="152" x2="0" y2="104">
+<stop offset="0" stop-color="#FF65C8" stop-opacity="0"/><stop offset=".55" stop-color="#FF65C8"/><stop offset="1" stop-color="#F5EDF5"/>
+</linearGradient>
+<radialGradient id="sy-bloom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="24">
+<stop offset="0" stop-color="#F5EDF5"/><stop offset=".2" stop-color="#F5EDF5" stop-opacity=".85"/><stop offset=".45" stop-color="#FF65C8" stop-opacity=".6"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sy-halo" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="118">
+<stop offset="0" stop-color="#FF65C8" stop-opacity=".32"/><stop offset=".4" stop-color="#FF65C8" stop-opacity=".13"/><stop offset=".75" stop-color="#FF65C8" stop-opacity=".04"/><stop offset="1" stop-color="#FF65C8" stop-opacity="0"/>
+</radialGradient>
+<filter id="sy-glow" filterUnits="userSpaceOnUse" x="-200" y="-180" width="400" height="360" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="tight"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="7" result="wide"/>
+<feMerge><feMergeNode in="wide"/><feMergeNode in="tight"/></feMerge>
+</filter>
+</defs>
+
+<circle id="sy-halo-disc" r="115" fill="url(#sy-halo)"/>
+<use xlink:href="#sy-art" href="#sy-art" filter="url(#sy-glow)" opacity=".8"/>
+<g id="sy-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle id="sy-orbit" r="100" stroke="#FF65C8" stroke-width=".45" opacity=".5"/>
+<path id="sy-ring-back" d="M-162 0A162 22 0 0 1 162 0" stroke="url(#sy-ring)" stroke-width=".55" opacity=".9"/>
+<path id="sy-equator" d="M-162 0H162" stroke="url(#sy-eq)" stroke-width=".35"/>
+<g id="sy-arcs">
+<path id="sy-arc-left" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="url(#sy-cfill)" stroke="url(#sy-cstroke)" stroke-width=".9"/>
+<path d="M-30 -85.91A91 91 0 0 0 -30 85.91" stroke="url(#sy-cglint)" stroke-width=".35"/>
+<g transform="scale(-1 1)">
+<path id="sy-arc-right" d="M-24 -97.08A100 100 0 0 0 -24 97.08A116.62 116.62 0 0 1 -24 -97.08Z" fill="url(#sy-cfill)" stroke="url(#sy-cstroke)" stroke-width=".9"/>
+<path d="M-30 -85.91A91 91 0 0 0 -30 85.91" stroke="url(#sy-cglint)" stroke-width=".35"/>
+</g>
+</g>
+<g id="sy-axis">
+<path d="M0 -152V-131.4M0 -120.6V-103.6" stroke="url(#sy-nt)" stroke-width=".6"/>
+<path d="M0 152V131.4M0 120.6V103.6" stroke="url(#sy-nb)" stroke-width=".6"/>
+<circle cy="-126" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="1.5" cy="-126" r="1.9" fill="#FF65C8" stroke="none"/>
+<circle cy="126" r="5.2" stroke="#F5EDF5" stroke-width=".8"/><circle cx="-1.5" cy="126" r="1.9" fill="#FF65C8" stroke="none"/>
+</g>
+<path id="sy-star-shape" d="M0 -100C0.8 -7.5 6.44 -1.2 46 0C6.44 1.2 0.8 7.5 0 100C-0.8 7.5 -6.44 1.2 -46 0C-6.44 -1.2 -0.8 -7.5 0 -100Z" fill="url(#sy-star)" stroke="none"/>
+<circle cy="-100" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle cy="100" r="3.4" fill="#F5EDF5" stroke="#FF65C8" stroke-width="1"/>
+<circle r="24" fill="url(#sy-bloom)" stroke="none"/>
+<path id="sy-ring-front" d="M-162 0A162 22 0 0 0 162 0" stroke="url(#sy-ring)" stroke-width=".8"/>
+<circle r="2.3" fill="#F5EDF5" stroke="none"/>
+</g>
+</svg>

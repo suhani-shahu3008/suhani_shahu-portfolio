@@ -1,0 +1,30 @@
+/* Shared by Sections 04 to 07 (.ao-ef, .ao-sn, .ao-id, .ao-la): the grid, label and heading sizes of the approved Sections 02 and 03.
+   Spacing, largest to smallest: --sec above and below a section and --sub before a subsection, --in between groups inside one, --head under a title.
+   A picture that fades to black already leaves room under it, so the subsection after one starts at half of --sub.
+   Every subsection starts the same way: a hairline across the page's columns, its title at the left, its line of text at column 9. */
+.ao-sx { --pad: clamp(20px, 3.4vw, 56px); --hair: rgba(245, 237, 245, .16); --gap: clamp(28px, 2.6vw, 40px);
+  --sec: clamp(72px, 7.2vw, 132px); --sub: clamp(72px, 7.2vw, 132px); --in: clamp(48px, 5.4vw, 96px); --head: clamp(28px, 3vw, 54px); --rule: clamp(22px, 2vw, 34px);
+  position: relative; padding: var(--sec) 0; border-top: 1px solid var(--hair); background: var(--bg); overflow-x: clip; }
+.ao-sx-g { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 0 var(--pad); }
+.ao-sx-lb { grid-column: 1 / 8; padding-top: 16px; border-top: 1px solid var(--hair); font-family: var(--disp); font-weight: 400; font-size: 12px; line-height: 1.65; letter-spacing: .06em; text-transform: uppercase; color: var(--baby); }
+.ao-sx-lb span { margin-right: 14px; }
+.ao-sx-h1, .ao-sx-h2 { font-family: var(--sans); font-weight: 500; color: var(--star); text-wrap: balance; }
+.ao-sx-h1 { font-size: clamp(32px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -.03em; }
+.ao-sx-h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -.028em; }
+.ao-sx-hd { align-items: first baseline; margin-top: var(--sub); margin-bottom: var(--head); }
+:is(.ao-id-open, .ao-la-scene, .ao-la-light) + .ao-sx-hd { margin-top: calc(var(--sub) * .5); }
+.ao-sx-hd::before { content: ''; grid-column: 1 / -1; height: 1px; margin-bottom: var(--rule); background: var(--hair); }
+.ao-sx-hd .ao-sx-h2 { grid-column: 1 / 8; }
+.ao-sx-p { font-size: clamp(16.5px, 1.1vw, 20px); line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.ao-sx-hd .ao-sx-p { grid-column: 9 / -1; }
+.ao-sx h4, .ao-sx-k, .ao-sx figcaption b { font-family: var(--disp); font-weight: 400; font-size: 12px; line-height: 1.6; letter-spacing: .06em; text-transform: uppercase; color: var(--star); }
+.ao-sx figcaption b { display: block; }
+.ao .ao-sx img { max-width: none; }
+@media (max-width: 1100px) {
+  .ao-sx-hd { row-gap: 14px; }
+  .ao-la-scene + .ao-sx-hd { margin-top: var(--sub); }
+  .ao-sx-hd::before { margin-bottom: calc(var(--rule) - 14px); }
+  .ao-sx-hd .ao-sx-h2, .ao-sx-hd .ao-sx-p { grid-column: 1 / -1; }
+  .ao-sx-hd .ao-sx-p { max-width: 56ch; }
+}
+@media (max-width: 767px) { :is(.ao-id-open, .ao-la-light) + .ao-sx-hd { margin-top: var(--sub); } .ao-sx-lb { grid-column: 1 / -1; } .ao-sx-g { column-gap: 12px; } }
