@@ -1,0 +1,62 @@
+/* 03 Research & spatial planning. Type (.ag-ov__k/h/p) and the 12-column .ag-row come from abandonedGymOverview.css.
+   Written first as a page that stands still (reduced motion); the scenes for a moving page (.is-live) follow. In a scene the drawing
+   holds the screen alone: its heading stands well above it, nothing lies on anything, and the next one arrives after this one has left. */
+.ag-rs { --amber: #ffc98a; --soft: rgba(243, 236, 224, .82); --hair: rgba(243, 236, 224, .24); --gap: clamp(12px, 1.25vw, 20px); --canvas: #dcd8cf; --paper: #f3f1ec; --part: clamp(88px, 10vw, 180px); position: relative; background: #0b1011; overflow-x: clip; padding-bottom: var(--sec); }
+.ag-rs :where(h2, h3, h4, p, figure, figcaption) { margin: 0; padding: 0; }
+.ag-rs em { font-style: normal; color: var(--amber); }
+.ag-rs img { display: block; width: 100%; max-width: 100%; height: auto; }
+.ag-rs .btn { font-family: inherit; white-space: nowrap; }
+
+/* opening */
+.ag-rs__top { padding-top: var(--sec); align-items: stretch; }
+.ag-rs__say { grid-column: 2 / 9; display: flex; flex-direction: column; } .ag .ag-rs__k { padding-top: 16px; border-top: 1px solid var(--hair); }
+.ag .ag-rs__say .ag-ov__h { margin-top: clamp(28px, 3vw, 52px); } .ag .ag-rs__say .ag-ov__p { margin-top: auto; padding-top: 32px; max-width: 24em; }
+.ag-rs__map { grid-column: 10 / 14; } .ag-rs__map .ag-pic { aspect-ratio: 1468 / 1375; }
+/* the gym front, whole, on the page itself: the picture file ends in the colour of the page, so it has no visible edge */
+.ag-front { margin-top: clamp(20px, 2vw, 40px) !important; } .ag-front__pic { position: relative; overflow: hidden; } .ag .ag-rs .ag-front figcaption { padding-inline: var(--p); padding-top: 12px; }
+.ag-front__pic i { position: absolute; inset-inline: 0; opacity: 0; pointer-events: none; background: linear-gradient(transparent, #0b1011 12%, #0b1011 88%, transparent); }
+.ag-rs .ag-part { padding-top: var(--part); }
+
+/* pictures: two of the same height side by side (--r is width / height, so nothing is cropped), captions always underneath */
+.ag-pair, .ag-photos { padding: 0 var(--p); display: grid; gap: clamp(32px, 3.2vw, 56px) var(--gap); }
+.ag-pic { overflow: hidden; }
+.ag-photos { grid-template-columns: 1fr 1fr; } .ag-photos img { aspect-ratio: 1290 / 715; object-fit: cover; } /* the four files differ by 3 px in height; this keeps their captions on one line */
+.ag-pair { display: flex; } .ag-pair > figure { flex: var(--r) 1 0; min-width: 0; }
+.ag-pair--model .ag-pic { aspect-ratio: var(--r); }
+.ag .ag-pic--light { background: var(--canvas); padding: clamp(18px, 2.2vw, 40px); } .ag-pic--light img { height: 100%; object-fit: contain; }
+.ag .ag-rs figcaption { padding-top: 14px; font-weight: 500; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.4; color: var(--copy); } .ag-rs figcaption .ag-ov__k { margin-bottom: 4px; }
+
+/* one block per drawing: a line, the name, a few words, then room, then the drawing on a light field */
+.ag-dwg { --len: 3.15; padding-top: clamp(92px, 9.5vw, 172px); } .ag-dwg[data-sheet='zoning'] { --len: 3.95; padding-top: clamp(20px, 2vw, 36px); }
+.ag-dwg__head { align-items: start; padding-bottom: clamp(56px, 6.2vw, 112px); } .ag-dwg__head::before { content: ''; grid-column: 2 / 14; height: 1px; background: var(--hair); margin-bottom: clamp(24px, 2.4vw, 44px); }
+.ag .ag-dwg__head h4 { grid-column: 2 / 9; font-family: inherit; font-weight: 500; font-size: clamp(25px, 2.5vw, 46px); line-height: 1.16; letter-spacing: -.016em; color: var(--copy); text-wrap: balance; }
+.ag-dwg__say { grid-column: 10 / 14; padding-top: .3em; } .ag-dwg__say .btn { margin-top: 24px; }
+.ag-dwg__frame { background: var(--paper); overflow: hidden; } .ag-cam { aspect-ratio: var(--w) / var(--h); margin: clamp(12px, 2vw, 40px); } .ag-cam svg { display: block; width: 100%; height: 100%; }
+
+/* a phone lying on its side is too low for a scene: there the page stands still */
+@media (min-height: 480px) {
+  .is-live .ag-dwg__scene { --high: 100vh; --high: 100svh; height: calc(var(--high) + var(--len) * 24vh); height: calc(var(--high) + var(--len) * 24svh); }
+  .is-live .ag-dwg__frame { position: sticky; top: 0; height: var(--high); }
+  .is-live .ag-cam { position: absolute; left: 0; top: 0; margin: 0; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); transform-origin: 0 0; } .is-live .is-moving .ag-cam { will-change: transform; }
+}
+@media (min-height: 480px) and (max-aspect-ratio: 4 / 5) { .is-live .ag-dwg__scene { --high: 112vw; } .is-live .ag-dwg__frame { top: calc(50vh - 56vw); top: calc(50svh - 56vw); } } /* upright screens: a wide drawing in a tall field would leave most of it empty */
+/* elsewhere the drawing has the whole screen: the menu steps aside for it (not while it is open or used from the keyboard) */
+@media (min-height: 480px) and (min-aspect-ratio: 4 / 5) { body:has(.ag-dwg__frame.is-held) .nav:not(.menu-open, :focus-within) { transform: translate3d(0, -101%, 0); } }
+
+@media (max-width: 1100px) {
+  .ag-rs__say { grid-column: 2 / 9; } .ag-rs__map { grid-column: 9 / 14; } .ag-dwg__say { grid-column: 9 / 14; }
+}
+@media (max-width: 700px) {
+  .ag-rs__say, .ag-rs__map, .ag .ag-dwg__head h4, .ag-dwg__say { grid-column: 2 / 14; } .ag-dwg__say { padding-top: 18px; }
+  .ag-rs__map { margin-top: 44px !important; } .ag .ag-rs .ag-front figcaption { padding-top: 10px; }
+  .ag-pair { flex-direction: column; } .ag-pair > figure { flex: none; } .ag-photos { grid-template-columns: 1fr; }
+}
+
+/* ================= a sheet at full size ================= */
+.ag-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--canvas); color: var(--copy); overflow: hidden; overscroll-behavior: contain; }
+.ag-view[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.ag-view__bar { display: flex; align-items: center; gap: 12px; padding: 12px var(--p); background: #0b1011; } .ag .ag-view__bar p { flex: 1; min-width: 0; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.ag-view__area { overflow: auto; overscroll-behavior: contain; display: grid; cursor: zoom-in !important; outline-offset: -3px; } .ag-view.is-near .ag-view__area { cursor: grab !important; } .ag-view.is-near .ag-view__area:active { cursor: grabbing !important; }
+.ag-view__area img { width: min(100vw - 24px, (100dvh - 90px) * 1.5); height: auto; margin: auto; background: #fff; user-select: none; -webkit-user-drag: none; }
+.ag-view.is-near .ag-view__area img { width: max(2400px, 100vw); } .ag-rs .ag-view__area img { max-width: none; }
+@media (max-width: 560px) { .ag-view__bar { flex-wrap: wrap; gap: 10px; } .ag .ag-view__bar p { flex-basis: 100%; } }

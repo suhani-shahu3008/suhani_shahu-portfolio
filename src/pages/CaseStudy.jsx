@@ -2,10 +2,12 @@ import { useParams } from 'react-router-dom'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import AnomalyObservatory from './case-studies/AnomalyObservatory'
+import AbandonedGym from './case-studies/AbandonedGym'
 
 // Case studies that have their own page. The rest show the stub until they are built.
 const PAGES = {
   'the-anomaly-observatory': AnomalyObservatory,
+  'the-abandoned-gym-after-the-flood': AbandonedGym,
 }
 
 export default function CaseStudy() {

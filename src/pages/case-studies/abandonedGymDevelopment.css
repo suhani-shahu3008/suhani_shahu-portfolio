@@ -1,0 +1,73 @@
+/* 04 3D & environmental development. Type (.ag-ov__k/h/p) and the 12-column .ag-row come from abandonedGymOverview.css.
+   Written in its finished state; the motion file only brings each element here. No sticky, no pins, nothing on top of anything. */
+.ag-dv { --amber: #ffc98a; --soft: rgba(243, 236, 224, .82); --hair: rgba(243, 236, 224, .24); --gap: clamp(12px, 1.25vw, 20px); --canvas: #dcd8cf; --part: clamp(92px, 10vw, 180px); --step: clamp(44px, 4.6vw, 84px); position: relative; background: #0b1011; overflow-x: clip; padding-bottom: var(--sec); }
+.ag-dv :where(h2, h3, p, figure, figcaption, ol, ul, li, dl, dt, dd) { margin: 0; padding: 0; list-style: none; }
+.ag-dv em { font-style: normal; color: var(--amber); }
+.ag-dv img, .ag-dv video { display: block; width: 100%; max-width: 100%; height: auto; }
+.ag-dv__pic { position: relative; overflow: hidden; background: #10181a; }
+.ag .ag-dv figcaption { padding-top: 14px; font-weight: 500; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.4; color: var(--copy); text-wrap: pretty; } .ag-dv figcaption .ag-ov__k { margin-bottom: 4px; }
+
+/* headings */
+.ag-dv__top { padding-top: var(--sec); align-items: end; padding-bottom: clamp(44px, 4.8vw, 88px); }
+.ag .ag-dv__k { grid-column: 2 / 9; padding-top: 16px; border-top: 1px solid var(--hair); } .ag .ag-dv__title { grid-column: 2 / 10; margin-top: clamp(28px, 3vw, 52px); } .ag .ag-dv__lead { grid-column: 10 / 14; padding-bottom: .4em; }
+.ag-dv__ch { padding-top: var(--part); } .ag-dv__ch > * + * { margin-top: var(--step); } .ag .ag-dv .ag-part + * { margin-top: 0; }
+
+/* picture arrangements */
+.ag-dv__wide img { aspect-ratio: 16 / 9; max-height: 100vh; max-height: 100svh; object-fit: cover; } .ag .ag-dv .ag-dv__wide figcaption { padding-inline: var(--p); padding-top: 18px; }
+/* the opening: 32 machines straight on the page, no picture behind them; places in % of the group come from abandonedGymMachines.js */
+.ag-dv__all { position: relative; margin-inline: var(--p); aspect-ratio: 2684 / 1360; } .ag-dv__all span { position: absolute; left: var(--x); top: var(--y); width: var(--w); } 
+.ag-dv__all img { transition: filter .45s; }
+.ag .ag-dv .ag-dv__floor figcaption { padding-inline: var(--p); padding-top: clamp(26px, 2.6vw, 46px); }
+@media (hover: hover) { .ag-dv__all span:hover img { filter: brightness(1.28); } }
+.ag-dv__pair, .ag-dv__two, .ag-dv__three, .ag-dv__big, .ag-dv__left, .ag-dv__cmp:not(.is-tall) { margin-inline: var(--p); }
+.ag-dv__two, .ag-dv__three, .ag-dv__big, .ag-dv__left { display: grid; gap: clamp(30px, 2.4vw, 44px) var(--gap); align-items: start; }
+.ag-dv__two { grid-template-columns: 1fr 1fr; } .ag-dv__three { grid-template-columns: repeat(3, 1fr); }
+.ag-dv__big { grid-template-columns: repeat(12, minmax(0, 1fr)); } .ag-dv__big > :first-child { grid-column: 1 / 9; } .ag-dv__big > :last-child { grid-column: 9 / -1; display: grid; gap: clamp(24px, 2vw, 38px); }
+.ag-dv__big.is-flip > :first-child { grid-column: 5 / -1; grid-row: 1; } .ag-dv__big.is-flip > :last-child { grid-column: 1 / 5; grid-row: 1; }
+
+/* A · one height, two widths */
+.ag-dv__pair { display: flex; gap: var(--gap); } .ag-dv__pair .is-photo { flex: 1.827 1 0; min-width: 0; } .ag-dv__pair .is-model { flex: 1.08 1 0; min-width: 0; }
+.ag-dv__stage { display: grid; place-items: center; } .is-wire { background: #10191b; } .is-clay { background: #4b5453; } .is-final { background: var(--canvas); }
+.ag-dv .is-joined { column-gap: 0; } /* rows of modelling stages: one line runs under them, from the first stage to the last */
+.ag .ag-dv [data-steps] figcaption { position: relative; padding-top: 18px; } .ag-dv [data-steps] figcaption::before, .ag-dv [data-steps] figcaption::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--hair); } .ag-dv [data-steps] figcaption::after { background: var(--amber); transform: scaleX(var(--on, 1)); transform-origin: 0 50%; }
+.is-stages img { filter: brightness(1.25); }
+.is-joined .ag-dv__stage { aspect-ratio: .94; } .is-joined .ag-dv__stage img { width: 78%; }
+
+/* B · the building and its five layers */
+.ag-dv__axo { align-items: stretch; } .ag-dv__house { grid-column: 2 / 10; position: relative; aspect-ratio: 1460 / 2528; width: min(100%, 60svh); min-width: min(100%, 440px); justify-self: center; } .ag-dv__house img { position: absolute; will-change: transform; }
+.ag-dv__parts { grid-column: 10 / 14; position: relative; } .ag-dv__parts > div { position: absolute; left: 0; right: 0; top: var(--y); border-top: 1px solid var(--hair); padding-top: 14px; }
+.ag .ag-dv__parts dt { font-weight: 500; font-size: clamp(20px, 1.8vw, 34px); line-height: 1.25; letter-spacing: -.01em; color: var(--copy); } .ag .ag-dv__parts dd { margin-top: 4px; font-weight: 500; font-size: clamp(16px, 1.18vw, 21px); line-height: 1.5; color: var(--soft); }
+
+/* one camera, two states; --x is where the second one starts. The whole picture fits on the screen under the menu, so it can be compared in one look */
+.ag .ag-dv__cmp:not(.is-tall) .ag-dv__pic > img { max-height: max(calc(100vh - 110px), 44vw); max-height: max(calc(100svh - 110px), 44vw); object-fit: cover; }
+.ag-dv__cmp .ag-dv__pic { display: grid; } .ag-dv__cmp .ag-dv__pic > img { grid-area: 1 / 1; } .ag-dv__cmp .ag-dv__pic > img + img { clip-path: inset(0 0 0 var(--x, 50%)); }
+.ag-dv__cmp .ag-dv__pic::after { content: ''; position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: var(--amber); } .ag-dv__pic.is-light { background: var(--canvas); }
+.ag-dv__cmp input { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; } .ag-dv__cmp input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; } .ag-dv__cmp input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.ag-dv__grip { position: absolute; z-index: 2; top: 50%; left: var(--x, 50%); translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255, 201, 138, .8); background: rgba(9, 13, 14, .62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--copy); } .ag-dv__cmp input:focus-visible ~ .ag-dv__grip { box-shadow: 0 0 0 4px rgba(255, 201, 138, .45); }
+.ag-dv .is-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .is-split > :last-child { text-align: right; }
+
+/* D · the machine, what is left, the room from above */
+.ag-dv__left { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: stretch; } .ag-dv__left > :first-child { grid-column: 1 / 6; } .ag-dv__left > :last-child { grid-column: 6 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.ag-dv__facts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 1.8vw, 34px) var(--gap); } .ag-dv__facts > div { border-top: 1px solid var(--hair); padding-top: 12px; } .ag .ag-dv__facts dd { margin-top: 4px; text-wrap: balance; font-weight: 500; font-size: clamp(16px, 1.32vw, 24px); line-height: 1.4; color: var(--copy); }
+
+/* E · the four layers of light; --n of them are on */
+.ag .ag-dv .ag-dv__light figcaption { padding: 0 var(--p) clamp(18px, 1.8vw, 30px); } .ag-dv__light ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); } .ag-dv__light li { position: relative; padding-top: 14px; border-top: 1px solid var(--hair); } .ag-dv__light li::before { content: ''; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: var(--c); transform: scaleX(var(--on, 1)); transform-origin: 0 50%; }
+.ag-dv__light .ag-dv__pic { display: grid; } .ag-dv__light img { grid-area: 1 / 1; aspect-ratio: 16 / 9; max-height: 100vh; max-height: 100svh; object-fit: cover; }
+.ag-dv .is-clip { align-items: stretch; } .ag .ag-dv .ag-dv__notes { grid-auto-rows: 1fr; gap: 0; padding-bottom: clamp(58px, 4.6vw, 80px); } .ag .ag-dv__notes li { border-top: 1px solid var(--hair); padding: 16px 0 clamp(20px, 2vw, 36px); font-weight: 500; font-size: clamp(20px, 1.7vw, 32px); line-height: 1.3; letter-spacing: -.008em; color: var(--copy); text-wrap: balance; } .ag .ag-dv__notes li:last-child { padding-bottom: 0; }
+.ag-dv video { aspect-ratio: 16 / 9; object-fit: cover; transition: opacity .6s; } .ag-dv video.is-out { opacity: 0; }
+
+@media (max-width: 1100px) {
+  .ag .ag-dv__title { grid-column: 2 / 14; } .ag .ag-dv__lead { grid-column: 2 / 11; margin-top: 22px; }
+  .ag-dv__house { grid-column: 2 / 8; } .ag-dv__parts { grid-column: 8 / 14; }
+}
+@media (max-width: 700px) {
+  .ag-dv__grip { width: 46px; height: 46px; }
+  .ag .ag-dv__k, .ag .ag-dv__lead { grid-column: 2 / 14; }
+  .ag-dv__pair { flex-direction: column; gap: 30px; } .ag-dv__pair > figure { flex: none !important; }
+  .ag-dv__two, .ag-dv__three:not(.is-joined), .ag-dv__left { grid-template-columns: 1fr; } .ag-dv .ag-dv__big > *, .ag-dv .ag-dv__left > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .ag-dv__big > :last-child { grid-template-columns: 1fr; }
+  .ag-dv__wide img, .ag-dv__light img { aspect-ratio: 4 / 3; } .ag-dv__all { aspect-ratio: 716 / 2153; } .ag-dv__all span { left: var(--px); top: var(--py); width: var(--pw); }
+  .is-joined .ag-dv__stage { aspect-ratio: .8; } .is-joined .ag-dv__stage img { width: 84%; } .ag .ag-dv .is-joined figcaption { font-size: 14px; padding-right: 10px; }
+  .ag-dv__house { grid-column: 2 / 14; width: min(100%, 340px); min-width: 0; } .ag-dv__parts { grid-column: 2 / 14; margin-top: 32px; display: grid; gap: 14px; } .ag-dv__parts > div { position: static; padding-top: 10px; }
+  .ag-dv__light ol { grid-template-columns: 1fr 1fr; row-gap: 16px; } .ag .ag-dv .ag-dv__notes { padding-bottom: 0; }
+}
