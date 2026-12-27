@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { KageLandingPage } from '@designcodeio/threeui'
 import '@designcodeio/threeui/style.css'
@@ -7,6 +7,26 @@ import SiteNav from '../components/SiteNav'
 export default function Home() {
   const navigate = useNavigate()
   const location = useLocation()
+  const [scroller, setScroller] = useState(null)
+
+  // The homepage scrolls inside its iframe, so the nav listens there: it hides
+  // on the way down and comes back on the way up, like on every other page.
+  useEffect(() => {
+    const frame = document.querySelector('.home-hero iframe')
+    if (!frame) return
+    const attach = () => {
+      try {
+        // a new object each time the frame loads a document, so the nav re-attaches
+        const view = frame.contentWindow
+        if (view?.document?.body) setScroller(view)
+      } catch {
+        // not readable from here: the nav simply stays in place
+      }
+    }
+    attach()
+    frame.addEventListener('load', attach)
+    return () => frame.removeEventListener('load', attach)
+  }, [])
 
   // "Get in touch" links point at /#get-in-touch. The section lives inside
   // the homepage iframe, so pass the request in; the iframe also reads the
@@ -46,10 +66,9 @@ export default function Home() {
   return (
     <>
       {/* The Kage iframe no longer draws its own nav — this is the same
-          SiteNav every other page uses, overlaid above the 3D scene. It
-          doesn't see the iframe's internal scroll, so it stays in its
-          default (non-"stuck") state rather than hiding/showing on scroll. */}
-      <SiteNav />
+          SiteNav every other page uses, overlaid above the 3D scene and
+          following the iframe's own scroll. */}
+      <SiteNav scroller={scroller} />
       <div className="home-hero">
         <KageLandingPage
           headingFont="onest"

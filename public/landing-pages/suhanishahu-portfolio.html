@@ -262,6 +262,19 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .hero h1{ margin-bottom:18px; }
 .hero-sub{ max-width:480px; font-size:13px !important; text-shadow:0 1px 26px rgba(3,6,8,.95); }
+/* low windows: the copy sits tighter, so the big name below it stays clear */
+@media (min-width:821px) and (max-height:700px){
+  .hero-top{ padding-top:calc(var(--nav-h) + 4px); }
+  .hero-top .eyebrow{ margin-bottom:14px; }
+  .hero h1{ margin-bottom:12px; }
+}
+/* a phone held sideways */
+@media (min-width:560px) and (max-height:500px){
+  body[data-layout-hero] .hero-top{ padding-top:74px; max-width:none; }
+  .hero-top .eyebrow{ margin-bottom:8px; }
+  .hero h1{ margin-bottom:8px; }
+  .hero-sub{ max-width:none; }
+}
 .hero-spacer{ flex:1 1 auto; min-height:clamp(140px,26vh,300px); }
 .hero-foot{ padding-bottom:clamp(22px,4.2vh,42px); position:relative; z-index:2; }
 .hero-cue{ display:flex; align-items:center; justify-content:flex-end; gap:12px; margin-bottom:14px;
@@ -432,7 +445,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transition:border-color .5s var(--ease), background .5s var(--ease),
     transform .25s var(--ease-out), box-shadow .5s var(--ease);
 }
-@media (max-width:720px){ .work-fr{ aspect-ratio:4/5; } }
+@media (max-width:720px){ .work-fr:not(.work-fr--wide){ aspect-ratio:4/5; } }   /* --wide keeps 4/3: a tall frame cuts the Gloitel logo at both ends */
 .work-fr:hover, .work-fr:focus-visible{
   border-color:rgba(246,184,209,.55);
   box-shadow:0 0 0 1px rgba(246,184,209,.12), 0 24px 60px -24px rgba(0,0,0,.6);
@@ -635,11 +648,12 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* the scrapbook */
 .scrap{
   --u:calc(100cqw / 950);
+  --ux:var(--u);   /* horizontal unit: larger than --u when a low window leaves spare width (see the 1000px rule) */
   position:relative; width:100%; max-width:min(1500px, calc((100vh - 170px) * 950 / 770)); justify-self:center; aspect-ratio:950 / 770;
   container-type:inline-size;
 }
 .scrap .pc{
-  position:absolute; left:calc(var(--u) * var(--x)); top:calc(var(--u) * var(--y)); z-index:var(--zi,4); margin:0;
+  position:absolute; left:calc(var(--ux) * var(--x)); top:calc(var(--u) * var(--y)); z-index:var(--zi,4); margin:0;
   transform:rotate(var(--r,0deg));
   translate:calc(var(--mx,0) * var(--d,8) * 1px) calc(var(--my,0) * var(--d,8) * .6px);
   transition:transform .6s var(--ease-out), translate 1.1s var(--ease-out), filter .5s;
@@ -689,7 +703,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 
 /* the philosophy note: three short bullets, the belief gets the emphasis */
 .scrap .note{
-  position:relative; width:calc(var(--u) * 276); padding:calc(var(--u) * 11) calc(var(--u) * 16) calc(var(--u) * 21);
+  position:relative; width:max(190px, calc(var(--u) * 276)); padding:calc(var(--u) * 11) calc(var(--u) * 16) calc(var(--u) * 21);
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--u) * 24),calc(100% - var(--u) * 24) 100%,0 100%);
 }
 .scrap .note::after{
@@ -752,14 +766,27 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   .about-lead mark::before{ transform:none !important; }
 }
 
-@media (min-width:901px){
+@media (min-width:1000px){
   /* keeps the pieces clear of the right-hand section dashes: the collage's right-most piece stops ~90px before the window edge */
   .scrap{
-    justify-self:start;
-    width:calc((100vw - 90px - (var(--pad) + clamp(360px,30vw,540px) + clamp(24px,3.2vw,64px)) - min(1.8vw,36px)) / 1.02);
-    max-width:min(1470px, calc((100vh - 124px) * 1.085));   /* leaves room for the whole collage when the About dash opens the section */
-    translate:min(1.8vw, 36px) 0;
+    --room:calc((100vw - 90px - (var(--pad) + clamp(360px,30vw,540px) + clamp(24px,3.2vw,64px)) - min(1.8vw,36px)) / 1.02);
+    /* a piece's size follows the window's height, so the whole collage fits when the About dash opens the section */
+    --u:calc(min(var(--room), 1470px, (87vh - 45px) * 1.1875) / 950);
+    /* on a laptop that is less than the room there is: the pieces keep their size and spread out to the right edge (699 is the right-most piece's --x) */
+    --wide:min(var(--room), var(--u) * 1330);
+    --ux:calc(var(--u) + (var(--wide) - var(--u) * 950) / 699);
+    justify-self:start; width:var(--wide); max-width:none; height:calc(var(--u) * 770); aspect-ratio:auto;
+    translate:calc(min(1.8vw, 36px) + (var(--room) - var(--wide)) / 2) 0;
   }
+}
+/* tablets and small laptops: two tags no longer fit side by side, so the five step down one under the other */
+@media (min-width:641px) and (max-width:1240px){
+  .scrap .pc.tg{ margin:calc(var(--u) * var(--ty,0)) 0 0 calc(var(--ux) * var(--tx,0)); }
+  .scrap [data-id="tag-uiux"]{ --tx:2; --ty:-4; }
+  .scrap [data-id="tag-brand"]{ --tx:-104; --ty:-2; }
+  .scrap [data-id="tag-spatial"]{ --tx:-141; --ty:81; }
+  .scrap [data-id="tag-3d"]{ --tx:64; --ty:77; }
+  .scrap [data-id="tag-xr"]{ --tx:-66; --ty:80; }
 }
 
 
@@ -835,7 +862,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1), inset 0 2px 6px rgba(0,0,0,.5);
   transform:scale(.97);
 }
-@media (max-width:900px){
+@media (max-width:999px){
   .about-grid{ grid-template-columns:1fr; gap:48px; align-items:start; }
   .about-content{ max-width:620px; }
   .scrap{ justify-self:center; max-width:640px; }
@@ -1694,7 +1721,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
   </div>
   <div class="work-grid">
     <article class="work-card" data-rv="up" data-cursor>
-      <a class="work-fr" href="#pathways" data-route="/case-studies/speedline-couriers" data-cursor>
+      <a class="work-fr" href="#pathways" data-route="/case-studies/the-anomaly-observatory" data-cursor>
         <div class="work-img"><span class="work-img__media" style="background-image:url('/case-studies/the-anomaly-observatory.webp')"></span><span class="work-year">2026</span></div>
         <div class="work-copy">
           <div class="work-copy__text">
@@ -1706,7 +1733,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
       </a>
     </article>
     <article class="work-card" data-rv="up" data-cursor>
-      <a class="work-fr" href="#pathways" data-route="/case-studies/vr-mall-navigator" data-cursor>
+      <a class="work-fr" href="#pathways" data-route="/case-studies/the-abandoned-gym-after-the-flood" data-cursor>
         <div class="work-img"><span class="work-img__media" style="background-image:url('/case-studies/the-abandoned-gym-after-the-flood.webp');background-position:62% center"></span><span class="work-year">2026</span></div>
         <div class="work-copy">
           <div class="work-copy__text">
@@ -1730,7 +1757,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
       </a>
     </article>
     <article class="work-card" data-rv="up" data-cursor>
-      <a class="work-fr" href="#pathways" data-route="/case-studies/gloitel-consulting-website-redesign" data-cursor>
+      <a class="work-fr work-fr--wide" href="#pathways" data-route="/case-studies/gloitel-consulting-website-redesign" data-cursor>
         <div class="work-img"><span class="work-img__media" style="background-image:url('/case-studies/gloitel-consulting-website-redesign.webp'),url('/case-studies/gloitel-consulting-website-redesign.webp');background-size:auto 90%,cover;background-position:calc(50% - 6px) center,center;background-repeat:no-repeat"></span><span class="work-live"><span class="work-live__dot"></span>LIVE</span><span class="work-year">2026</span></div>
         <div class="work-copy">
           <div class="work-copy__text">
@@ -1750,7 +1777,7 @@ body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
          href="https://…" target="_blank" rel="noopener noreferrer" and
          remove data-route. -->
     <article class="work-card" data-rv="up" data-cursor>
-      <a class="work-fr" href="#pathways" data-route="/case-studies/speedline-couriers" data-cursor>
+      <a class="work-fr" href="#pathways" data-route="/case-studies/speedline-couriers-logistics-dashboard" data-cursor>
         <div class="work-img"><span class="work-img__media" style="background-image:url('/case-studies/logistics-dashboard.png')"></span><span class="work-year">2025</span></div>
         <div class="work-copy">
           <div class="work-copy__text">
@@ -4957,6 +4984,14 @@ function layoutWord() {
   /* on a tall frame the mounds sit near mid-height, so the baseline has to
      ride above them or the whole word disappears into the grass */
   const base = hit(0, narrow ? -.02 : -.40);
+  /* In a low window the hero copy reaches down to where the word stands. Measure
+     the copy and, only when the two would meet, set the word just below it. */
+  const copy = document.querySelector('.hero-top');
+  if (copy) {
+    const clear = copy.offsetTop + copy.offsetHeight + 20;
+    const ceil = hit(0, 1 - 2 * clear / vpH()).y - WORD.ink.asc * s * 1.35;
+    if (base.y > ceil) base.y = Math.max(ceil, Math.min(base.y, hit(0, -.8).y));
+  }
   WORD.group.scale.set(s, s * 1.35, 1);
   WORD.group.position.set(-WORD.ink.cx * s, base.y, WORD_Z);
   WORD.rise = WORD.ink.asc * s * 1.25;
@@ -5910,12 +5945,13 @@ else addEventListener('DOMContentLoaded', boot);
   const W = 950, H = 770;
   const pieces = [].slice.call(sb.querySelectorAll('.pc'));
   const num = v => parseFloat(v) || 0;
-  const unit = () => sb.clientWidth / W;
+  const unit = () => sb.clientHeight / H;
+  const unitX = () => unit() + Math.max(0, sb.clientWidth - W * unit()) / 699;   // same as --ux
   const get = (p, k) => num(p.style.getPropertyValue(k));
   const put = (p, x, y) => { p.style.setProperty('--x', x.toFixed(2)); p.style.setProperty('--y', y.toFixed(2)); };
   const bound = (p, x, y) => {
-    const u = unit(), w = p.offsetWidth / u, h = p.offsetHeight / u;
-    return [Math.max(-w * .5, Math.min(W - w * .5, x)), Math.max(-h * .5, Math.min(H - h * .5, y))];
+    const u = unit(), ux = unitX(), w = p.offsetWidth / ux, h = p.offsetHeight / u;
+    return [Math.max(-w * .5, Math.min(sb.clientWidth / ux - w * .5, x)), Math.max(-h * .5, Math.min(H - h * .5, y))];
   };
 
   pieces.forEach((p, i) => {
@@ -5946,7 +5982,7 @@ else addEventListener('DOMContentLoaded', boot);
     const p = e.target.closest && e.target.closest('.pc');
     if (!p || flow.matches || e.pointerType === 'touch' || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const u = unit(), t = getComputedStyle(p).translate, m = t && t !== 'none' ? t.split(' ') : ['0', '0'];
-    const x = get(p, '--x') + num(m[0]) / u, y = get(p, '--y') + num(m[1] || 0) / u;   // bake the parallax offset in
+    const x = get(p, '--x') + num(m[0]) / unitX(), y = get(p, '--y') + num(m[1] || 0) / u;   // bake the parallax offset in
     put(p, x, y);
     p.classList.add('is-drag'); p.style.zIndex = ++zTop;
     drag = { p, sx: e.clientX, sy: e.clientY, x, y, id: e.pointerId };
@@ -5955,7 +5991,7 @@ else addEventListener('DOMContentLoaded', boot);
   });
   sb.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const u = unit(), c = bound(drag.p, drag.x + (e.clientX - drag.sx) / u, drag.y + (e.clientY - drag.sy) / u);
+    const u = unit(), c = bound(drag.p, drag.x + (e.clientX - drag.sx) / unitX(), drag.y + (e.clientY - drag.sy) / u);
     put(drag.p, c[0], c[1]);
   });
   const drop = e => { if (!drag || (e && e.pointerId !== drag.id)) return; drag.p.classList.remove('is-drag'); drag = null; };

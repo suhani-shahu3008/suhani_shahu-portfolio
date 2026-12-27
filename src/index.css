@@ -1185,7 +1185,7 @@ body,
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 
   position: fixed;
-  right: calc(var(--pad) - 4px);
+  right: calc(var(--pad) / 2 - 11px); /* centred in the page margin, so the ticks never lie over cards or text */
   top: 50%;
   transform: translateY(-50%);
   z-index: 45;
@@ -2006,6 +2006,16 @@ body,
 
 /* Gloitel only: starts slightly less zoomed in; hover still eases to scale(1). */
 .cs-media--soft img { transform: scale(1.05); object-position: 54% center; }
+/* On small laptops the frame is almost square and would cut the logo at both ends:
+   there the picture keeps a wider shape and melts into its own black above and below. */
+.cs-media--soft { container-type: size; background: #000; }
+@container (max-aspect-ratio: 13 / 10) {
+  .cs-media--soft img {
+    position: absolute; inset: 0; margin: auto 0; height: calc(100cqw / 1.3); object-position: 51% center;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cs-card, .cs-media img { transition: none; }
@@ -2169,10 +2179,13 @@ body,
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
   .cs-featured {
     height: 260vh;
   }
+}
+
+@media (max-width: 860px) {
   .cs-featured__viz {
     width: min(85vw, 520px);
   }

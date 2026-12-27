@@ -20,12 +20,14 @@ const DEFAULT_LINKS = [
  *   logoText?: string,
  *   logoTo?: string,
  *   links?: Array<{ to: string, label: string, alt?: string }>,
+ *   scroller?: Window | null,   // the window that scrolls, when the page lives in an iframe (Home)
  * }} props
  */
 export default function SiteNav({
   logoText = DEFAULT_LOGO_TEXT,
   logoTo = '/',
   links = DEFAULT_LINKS,
+  scroller = null,
 }) {
   const navRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -46,20 +48,21 @@ export default function SiteNav({
   useEffect(() => {
     const nav = navRef.current
     if (!nav) return
+    const target = scroller || window
     let last = 0
     const onScroll = () => {
-      const y = window.scrollY
+      const y = target.scrollY
       nav.classList.toggle('stuck', y > 40)
       nav.classList.toggle(
         'hide',
-        !nav.classList.contains('menu-open') && y > last + 4 && y > window.innerHeight * 0.8
+        !nav.classList.contains('menu-open') && y > last + 4 && y > target.innerHeight * 0.8
       )
       last = y
     }
     onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    target.addEventListener('scroll', onScroll, { passive: true })
+    return () => target.removeEventListener('scroll', onScroll)
+  }, [scroller])
 
   useEffect(() => {
     const onKeydown = e => { if (e.key === 'Escape') setMenuOpen(false) }
