@@ -1,0 +1,100 @@
+/* 03 and 06 · Brand identity and next project; the first rules are shared with 04 and 05, which have their own file (bharatSanskritiWebsite.css). Uses the grid and type of 02 (.bo-row, .bo-k, .bo-h, .bo-m, .bo-p).
+   The logo stands on the brand's dark brown; everything below it is on the near-black of the page, except two things at her word: the typefaces on ivory, and the mockups on their own beige. Pictures and website screens have 8px corners (--r8); a side that touches the edge of the window stays square.
+   Every animated element is written here in its finished state; the motion file sets the "before". */
+.bi, .bw, .bl, .bx { --soft: rgba(246, 238, 224, .84); --hair: rgba(246, 238, 224, .24); --gap: clamp(12px, 1.25vw, 20px); --air: clamp(104px, 11vw, 220px); --sec: clamp(92px, 9vw, 176px); --brown: #34251c; --r8: 8px; position: relative; overflow-x: clip; }
+:is(.bi, .bw, .bl, .bx) :where(ul, ol, li, figure, figcaption, h3) { margin: 0; padding: 0; list-style: none; }
+:is(.bi, .bw, .bl) :where(img, video) { display: block; width: 100%; height: auto; max-width: none; }
+:is(.bi, .bw, .bl, .bx) em { font-style: normal; color: #e4bf7e; }
+/* the typefaces stand on the ivory of the website */
+.bs-lt { --soft: #5d4631; --hair: rgba(52, 37, 28, .24); background: #f5f3ef; color: #34251c; }
+.bs .bs-lt .bo-h { color: #34251c; } .bs-lt em { color: #a5732f; } .bs .bs-lt .bo-k { color: #8a6230; } .bs .bs-lt .bo-k b { color: #34251c; }
+.bs-lt { padding-bottom: var(--air); } .bi-dark { background: var(--bg); }
+
+/* ---------- the annotations of 03 and 04 (BharatSanskritiMarks.jsx): a point, a fine line, an arrowhead. One gold that shows on the dark ground and on the light pages ---------- */
+.bm-scene { position: relative; } .bm-lines { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bm-lines path { fill: none; stroke: #c1924b; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; } .bm-lines path:first-child { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--on, 1)); } .bm-lines path:nth-child(2) { opacity: calc((var(--on, 1) - .86) * 8); } :is(.bm-lines, .bi-arrows) circle { fill: #c1924b; opacity: calc(var(--on, 1) * 8); }
+/* the lines in the components of 04 end in a small round point, as on the whole screen before them; a deeper gold where the point stands on a light page */
+[data-end='dot'] .bm-lines path { stroke: #c39a55; stroke-width: 1; } [data-end='dot'] .bm-lines circle { r: 3px; fill: #ecc887; opacity: calc((var(--on, 1) - .86) * 8); }
+.bm b { display: inline-block; font-weight: 500; font-size: clamp(17px, 1.3vw, 24px); line-height: 1.35; } .bm p { margin: 3px 0 0; font-size: clamp(15px, 1.12vw, 20px); line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- 03 A · the logo ---------- */
+/* the brown starts below the user flow of 02 (bharatSanskritiOverview.css) and is full from the first line on */
+.bi-top { background: linear-gradient(180deg, color-mix(in srgb, #34251c 50.0%, var(--bg)) 0%, color-mix(in srgb, #34251c 68.4%, var(--bg)) 25%, color-mix(in srgb, #34251c 84.4%, var(--bg)) 50%, color-mix(in srgb, #34251c 95.7%, var(--bg)) 75%, #34251c) 0 0 / 100% var(--sec) no-repeat, #34251c; padding: var(--sec) 0 clamp(20px, 3vw, 56px); grid-template-rows: auto auto 1fr; }
+.bi-top__k { grid-column: 2 / 14; padding-top: 16px !important; border-top: 1px solid var(--hair); }
+.bi-top__say { grid-column: 2 / 7; grid-row: 2; margin-top: clamp(26px, 2.7vw, 48px); } .bi-top__say .bo-p { max-width: 27em; margin-top: clamp(18px, 1.8vw, 32px); }
+.bi-logo { grid-column: 8 / 14; grid-row: 2 / 4; align-self: center; margin-top: clamp(26px, 2.7vw, 48px) !important; }
+.bs .bi-parts { grid-column: 2 / 7; grid-row: 3; align-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 1.9vw, 34px) var(--gap); margin-top: clamp(34px, 3.4vw, 64px); }
+.bi-parts > div { padding-top: 12px; border-top: 1px solid var(--hair); } .bi-parts dd { margin-top: 4px; font-size: clamp(15px, 1.1vw, 19px); }
+.bi-parts .bi-given { grid-column: 1 / 3; } .bi-given .bo-p { max-width: 31em; } .bi-parts > div:last-child { grid-column: 1 / 3; display: grid; } .bi-parts > div:last-child dd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: center; margin-top: 12px; } .bi-parts img { width: min(100%, 300px); }
+
+/* ---------- 03 B · the palette on a page of the website. The list is as tall as the screen beside it, six equal rows; an arrow runs from each colour to its place ---------- */
+.bi-pal { background: linear-gradient(180deg, color-mix(in srgb, var(--brown) 100.0%, var(--bg)) 0%, color-mix(in srgb, var(--brown) 96.0%, var(--bg)) 12%, color-mix(in srgb, var(--brown) 84.4%, var(--bg)) 25%, color-mix(in srgb, var(--brown) 68.4%, var(--bg)) 37.5%, color-mix(in srgb, var(--brown) 50.0%, var(--bg)) 50%, color-mix(in srgb, var(--brown) 31.6%, var(--bg)) 62.5%, color-mix(in srgb, var(--brown) 15.6%, var(--bg)) 75%, color-mix(in srgb, var(--brown) 4.0%, var(--bg)) 88%, color-mix(in srgb, var(--brown) 0.0%, var(--bg)) 100%) 0 0 / 100% calc(var(--air) * 1.2) no-repeat, var(--bg); padding-bottom: var(--air); } .bi-pal .bo-turn { padding-top: var(--air); }
+.bi-pal__scene { display: grid; grid-template-columns: minmax(262px, 21.5vw) clamp(34px, 3.8vw, 72px) minmax(0, 1fr); padding-left: var(--p); }
+.bi-pal__list { display: grid; grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.bi-pal__list li { position: relative; display: flex; flex-direction: column; justify-content: center; padding-right: clamp(66px, 6vw, 112px) !important; }
+.bi-pal__list i { position: absolute; right: 0; top: 50%; width: clamp(50px, 4.4vw, 84px); aspect-ratio: 1; margin-top: calc(clamp(50px, 4.4vw, 84px) / -2); } .bi-pal__list li:nth-child(3) i { box-shadow: inset 0 0 0 1px rgba(215, 181, 109, .6); }
+.bi-pal__list b { font-weight: 500; font-size: clamp(17px, 1.36vw, 25px); line-height: 1.25; letter-spacing: -.005em; } .bi-pal__list span { margin-top: 2px; font-size: clamp(14px, 1.02vw, 18px); line-height: 1.4; color: #dcc193; }
+.bs .bi-pal__list p { margin-top: 3px; font-size: clamp(14.5px, 1.06vw, 19px); line-height: 1.38; color: var(--soft); text-wrap: balance; }
+.bi-pal__pic { grid-column: 3; position: relative; overflow: hidden; border-radius: var(--r8) 0 0 var(--r8); background: #ebe5dc; }
+
+/* ---------- 03 C · the typefaces. Each line has the size it has on the website at 1440 px, and grows with the screen ---------- */
+.bo-turn.bi-type .bo-h { grid-column: 2 / 9; } .bo-turn.bi-type .bo-p { grid-column: 10 / 14; padding-bottom: .35em; }
+.bi-scale > div { align-items: baseline; padding: clamp(14px, 1.5vw, 28px) 0; position: relative; } .bi-scale > div::before { content: ''; position: absolute; left: var(--p); right: var(--p); top: 0; height: 1px; background: var(--hair); transform: scaleX(var(--on, 1)); transform-origin: 0 50%; }
+.bi-scale dt { grid-column: 2 / 5; display: grid; font-size: clamp(14px, 1.02vw, 18px); line-height: 1.5; color: #5d4631; } .bi-scale dt i { font-style: normal; color: #8a6230; }
+/* the role, and an arrow from it to the words that wear it */
+.bi-scale dt b { display: flex; align-items: center; gap: .8em; margin: 0 calc(8px - var(--gap)) 2px 0; font-weight: 500; font-size: 1.12em; color: #34251c; } .bi-scale dt b::after { content: ''; flex: 1; min-width: 14px; height: 9px; background: radial-gradient(circle at 2px 50%, #c1924b 1.6px, transparent 2.2px), linear-gradient(#c1924b, #c1924b) 0 50% / calc(100% - 1px) 1px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='9' fill='none' stroke='%23c1924b' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M.8 1.7 6.4 4.5 .8 7.3'/%3E%3C/svg%3E") 100% 50% no-repeat; clip-path: inset(0 calc((1 - var(--on, 1)) * 100%) 0 0); }
+.bi-scale dd { grid-column: 5 / 14; font-family: var(--bs-serif); font-weight: var(--wt); font-size: calc(var(--px) / 1440 * 100vw * .92); line-height: 1.12; letter-spacing: -.004em; text-wrap: balance; }
+.bi-scale .is-sans dd { max-width: 44em; font-family: 'Manrope', var(--bs-sans); font-size: max(calc(var(--px) * .5px + 8px), calc(var(--px) / 1440 * 100vw)); line-height: 1.6; letter-spacing: 0; color: #6e5235; text-wrap: pretty; }
+.bi-scale .is-list dd { display: grid; gap: 8px; max-width: none; color: #34251c; } .is-list dd p { display: flex; flex-wrap: wrap; gap: 4px 2.4em; } .is-list dd p + p { font-size: max(14px, .857em); }
+
+/* ---------- 03 D ---------- */
+/* its foot goes into the dark ground of the page */
+.bi-glass { overflow: hidden; } .bi-glass picture { display: block; mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.00) calc(100% - 12.5vw), rgb(0 0 0 / 0.96) calc(100% - 10.9vw), rgb(0 0 0 / 0.84) calc(100% - 9.4vw), rgb(0 0 0 / 0.68) calc(100% - 7.8vw), rgb(0 0 0 / 0.50) calc(100% - 6.2vw), rgb(0 0 0 / 0.32) calc(100% - 4.7vw), rgb(0 0 0 / 0.16) calc(100% - 3.1vw), rgb(0 0 0 / 0.04) calc(100% - 1.6vw), rgb(0 0 0 / 0.00) calc(100% - 0.0vw)); } .bi-glass img { height: auto; }
+/* the words stand on the screen itself, each with an arrow to its part. All places in % of the screen's width, counted from its upper left corner */
+.bi-dark { padding-bottom: var(--air); } .bi-dark .bo-turn { padding-top: var(--air); } .bi-look { position: relative; } .bi-arrows { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; pointer-events: none; } .bi-arrows.is-phone { display: none; }
+.bi-arrows path { fill: none; stroke: #c1924b; stroke-width: .078; stroke-linecap: round; stroke-linejoin: round; } .bi-arrows path:first-child { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--on, 1)); } .bi-arrows path:nth-child(2) { opacity: calc((var(--on, 1) - .86) * 8); }
+.bi-notes { margin: 0; } .bi-notes > div { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1vw); width: clamp(150px, 13.2vw, 260px); text-shadow: 0 0 12px rgba(15, 11, 9, .85), 0 1px 3px rgba(15, 11, 9, .6); } .bi-notes dt, .bi-tag { font-weight: 500; font-size: clamp(17px, 1.3vw, 25px); line-height: 1.35; color: var(--copy); } .bi-notes dd { margin: 3px 0 0; font-size: clamp(14px, 1.06vw, 20px); line-height: 1.5; color: rgba(246, 238, 224, .94); text-wrap: pretty; }
+.bi-tag { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1vw); visibility: hidden; text-shadow: 0 0 10px rgba(15, 11, 9, .85); }
+
+/* ---------- 03 E · two mockups on one beige ground, each in its own composition ---------- */
+.bi-mocks { padding-top: clamp(40px, 5vw, 100px); background: linear-gradient(90deg, #e1d7ca 12%, #ded5c8 30%) 0 0 / 100% 60vw no-repeat, #e3d9cd; } .bi-mocks figure { position: relative; }
+.bi-mocks figcaption { color: #34251c; } .bs .bi-mocks .bo-h { color: #34251c; font-size: clamp(32px, 3.9vw, 74px); } .bi-mocks em { color: #8d5f22; } .bi-mocks .bo-p { color: #4a3626; }
+.bi-mocks .is-home figcaption { position: absolute; right: var(--p); bottom: clamp(24px, 3.4vw, 64px); width: 30vw; } .bi-mocks .bo-p { margin-top: .7em; }
+.bi-mocks .is-form { display: grid; grid-template-columns: 30vw minmax(0, 1fr); align-items: center; background: linear-gradient(180deg, #e6dece, #e3d9cd 26%); } .bi-mocks .is-form img { order: 2; mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 7%, #000 15%), linear-gradient(180deg, transparent, #000 14%); mask-composite: intersect; } .bi-mocks .is-form figcaption { padding: 0 0 6vw var(--p); }
+
+/* ---------- 06 ---------- */
+.bx { background: #02030a; }
+.bx-card { position: relative; display: block; overflow: hidden; height: clamp(540px, 54vw, 1180px); max-height: 92vh; max-height: 92svh; min-height: 40vw; color: inherit; text-decoration: none; }
+.bx-pic { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: #02030a; } .bx-pic :is(img, canvas) { position: absolute; display: block; max-width: none; } .bx-pic .is-face { position: absolute; display: block; transition: filter 1s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.bx-pic .is-light { inset: 0; width: 100%; height: 100%; object-fit: cover; } .bx-pic .is-face { right: -9%; top: 0; height: 100%; min-width: 86%; aspect-ratio: 16 / 9; mix-blend-mode: screen; filter: brightness(1.12); } .bx-pic .is-face > * { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.bx:has(a:is(:hover, :focus-visible)) .bx-pic .is-face { filter: brightness(1.45); transform: scale(1.025); } .bx-card:focus-visible { outline: 2px solid var(--gold); outline-offset: -6px; }
+.bx-say { position: absolute; left: var(--p); bottom: clamp(34px, 4vw, 76px); width: 45vw; } .bs .bx-say .bo-h { margin: clamp(12px, 1.2vw, 22px) 0 clamp(12px, 1.3vw, 24px); font-size: clamp(40px, 5.1vw, 100px); line-height: 1; } .bx-say .bo-p { max-width: 26em; color: rgba(246, 238, 224, .92); }
+.bx-go { position: absolute; right: var(--p); bottom: clamp(34px, 4vw, 76px); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px) {
+  .bi-top__say { grid-column: 2 / 14; } .bi-logo { grid-column: 3 / 13; grid-row: 3; justify-self: center; width: min(100%, 620px); } .bs .bi-parts { grid-column: 2 / 14; grid-row: 4; }
+  .bo-turn.bi-type .bo-h { grid-column: 2 / 14; } .bo-turn.bi-type .bo-p { grid-column: 2 / 11; margin-top: 20px; }
+  /* too narrow for the words: the names stay on the screen, the words stand below it */
+  .bi-tag { visibility: visible; } .bi-arrows path { stroke-width: .13; } .bi .bi-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px var(--gap); padding: 20px var(--p) 0; } .bi-tag { font-size: 15px; } .bi-notes > div { position: static; width: auto; padding-top: 12px; border-top: 1px solid var(--hair); text-shadow: none; } .bi-notes dd { font-size: 15px; color: var(--soft); }
+}
+/* up to 1100px: the palette's screen, then its colours three by three */
+@media (max-width: 1100px) {
+  .bi-pal__scene { grid-template-columns: minmax(0, 1fr); padding-left: 0; } .bi-pal__pic { grid-row: 1; border-radius: 0; } .bi-pal .bm-lines { display: none; }
+  .bi-pal__list { grid-template: none / repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); padding: 28px var(--p) 0 !important; } .bi-pal__list li { justify-content: start; padding: 0 0 0 64px !important; } .bi-pal__list i { right: auto; left: 0; top: 3px; margin: 0; }
+}
+@media (max-width: 720px) {
+  .bi, .bw, .bl, .bx { --sec: 92px; --air: 100px; }
+  .bi-pal__pic { margin: 0 var(--p); border-radius: var(--r8); } .bi-pal__list { grid-template: none / repeat(2, minmax(0, 1fr)); gap: 24px 18px; } .bi-pal__list li { padding: 60px 0 0 !important; } .bi-pal__list i { width: 48px; }
+  .bi-logo { grid-column: 2 / 14; } .bs .bi-parts { grid-template-columns: minmax(0, 1fr); } .bi-parts > div:last-child, .bi-parts .bi-given { grid-column: 1; }
+  .bo-turn.bi-type .bo-p { grid-column: 2 / 14; }
+  .bi-scale dt, .bi-scale dd { grid-column: 2 / 14; } .bi-scale dt { margin-bottom: 10px; } .bi-scale dt b { margin-right: 0; } .bi-scale dt b::after { display: none; } .bi-scale dd { font-size: calc(var(--px) * .16px + 25px); } .bi-scale .is-sans dd { font-size: calc(var(--px) * .5px + 7px); } .is-list dd p { gap: 4px 1.3em; }
+  .bi-glass picture { mask-image: linear-gradient(180deg, rgb(0 0 0 / 1.00) calc(100% - 40.0vw), rgb(0 0 0 / 0.96) calc(100% - 35.0vw), rgb(0 0 0 / 0.84) calc(100% - 30.0vw), rgb(0 0 0 / 0.68) calc(100% - 25.0vw), rgb(0 0 0 / 0.50) calc(100% - 20.0vw), rgb(0 0 0 / 0.32) calc(100% - 15.0vw), rgb(0 0 0 / 0.16) calc(100% - 10.0vw), rgb(0 0 0 / 0.04) calc(100% - 5.0vw), rgb(0 0 0 / 0.00) calc(100% - 0.0vw)); }
+  .bi .bi-notes { grid-template-columns: minmax(0, 1fr); } .bi-tag { font-size: 17px; } .bi-arrows.is-wide { display: none; } .bi-arrows.is-phone { display: block; } .bi-arrows path { stroke-width: .29; } .bi-tag { left: calc(var(--px) * 1%); top: calc(var(--py) * 1vw); }
+  .bi-mocks .is-home img { height: 88vw; object-fit: cover; object-position: 42% 50%; } .bi-mocks .is-home figcaption { position: static; width: auto; padding: 28px var(--p) 34px; } .bi-mocks .is-form { grid-template-columns: minmax(0, 1fr); } .bi-mocks .is-form img { order: 0; mask-image: linear-gradient(180deg, transparent, #000 14%); } .bi-mocks .is-form figcaption { padding: 24px var(--p) 48px; }
+}
+/* the next project: its whole picture, then the words under it */
+@media (max-width: 760px) {
+  .bx { padding-bottom: 64px; } .bx-card { height: auto; max-height: none; min-height: 0; } .bx-pic { position: relative; inset: auto; height: 96vw; } .bx-pic .is-face { right: -52%; min-width: 0; }
+  .bx-say { position: static; width: auto; padding: 30px var(--p) 0; } .bx-go { position: static; padding: 26px var(--p) 0; }
+}

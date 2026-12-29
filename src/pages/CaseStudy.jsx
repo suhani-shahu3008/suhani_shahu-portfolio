@@ -3,11 +3,13 @@ import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import AnomalyObservatory from './case-studies/AnomalyObservatory'
 import AbandonedGym from './case-studies/AbandonedGym'
+import BharatSanskriti from './case-studies/BharatSanskriti'
 
 // Case studies that have their own page. The rest show the stub until they are built.
 const PAGES = {
   'the-anomaly-observatory': AnomalyObservatory,
   'the-abandoned-gym-after-the-flood': AbandonedGym,
+  'bharat-sanskriti-website': BharatSanskriti,
 }
 
 export default function CaseStudy() {
