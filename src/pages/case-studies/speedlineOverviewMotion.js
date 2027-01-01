@@ -50,20 +50,20 @@ export function initSpeedlineOverview(root) {
   const watch = new ResizeObserver(lay); watch.observe(way); picture.addEventListener('load', lay)
   const ctx = gsap.context(() => {
     if (still) return
-    const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 })
-    gsap.to(at, { v: 1, ease: 'none', onUpdate: draw, scrollTrigger: { ...scrub(q('.sl-way__stops'), 'top 74%'), endTrigger: picture, end: '34% 50%' } })
-    gsap.from('.sl-way__idea > *', { opacity: 0, y: 40, ease: 'none', stagger: 0.25, scrollTrigger: scrub(q('.sl-way__idea'), 'top 98%', 'top 70%') })
+    const scrub = (trigger, start, end) => ({ trigger, start, end, scrub: 0.4 })
+    gsap.to(at, { v: 1, ease: 'none', onUpdate: draw, scrollTrigger: { ...scrub(q('.sl-way__stops'), 'top 84%'), endTrigger: picture, end: '34% 62%' } })
+    gsap.from('.sl-way__idea > *', { opacity: 0, y: 40, ease: 'none', stagger: 0.25, scrollTrigger: scrub(q('.sl-way__idea'), 'top 100%', 'top 80%') })
     /* the concept: the light comes on, the truck rolls to its place (it faces left), the photograph settles downwards, then a second line runs past the three parts */
     const list = q('.sl-concept__list'), parts = [...list.children], run = { v: 0 }
     const pass = () => { list.style.setProperty('--run', run.v); parts.forEach((el, i) => el.classList.toggle('is-ahead', run.v < i / 3)) }
     pass()
     for (const [name, from] of [['.sl-concept__truck', { xPercent: 6 }], ['.sl-concept__world', { yPercent: -6 }]]) {
       const frame = q(name)
-      gsap.fromTo(frame.firstElementChild, { scale: 1.14, ...from }, { scale: 1, xPercent: 0, yPercent: 0, ease: 'none', scrollTrigger: scrub(frame, 'top 96%', 'top 14%') })
-      gsap.fromTo(frame, { '--night': 0.6 }, { '--night': 0, ease: 'none', scrollTrigger: scrub(frame, 'top 90%', 'top 48%') })
+      gsap.fromTo(frame.firstElementChild, { scale: 1.14, ...from }, { scale: 1, xPercent: 0, yPercent: 0, ease: 'none', scrollTrigger: scrub(frame, 'top 100%', 'top 30%') })
+      gsap.fromTo(frame, { '--night': 0.6 }, { '--night': 0, ease: 'none', scrollTrigger: scrub(frame, 'top 98%', 'top 62%') })
     }
-    gsap.to(run, { v: 1, ease: 'none', onUpdate: pass, scrollTrigger: scrub(list, 'top 97%', 'top 74%') })
-    gsap.from(parts.flatMap((el) => [...el.querySelectorAll('h4, p')]), { opacity: 0.2, ease: 'none', stagger: 0.12, scrollTrigger: scrub(list, 'top 97%', 'top 74%') })
+    gsap.to(run, { v: 1, ease: 'none', onUpdate: pass, scrollTrigger: scrub(list, 'top 100%', 'top 80%') })
+    gsap.from(parts.flatMap((el) => [...el.querySelectorAll('h4, p')]), { opacity: 0.2, ease: 'none', stagger: 0.12, scrollTrigger: scrub(list, 'top 100%', 'top 80%') })
   }, root)
   return () => { ctx.revert(); watch.disconnect(); picture.removeEventListener('load', lay) }
 }

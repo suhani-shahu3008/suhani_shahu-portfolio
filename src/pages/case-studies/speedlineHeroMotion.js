@@ -38,8 +38,8 @@ export function assemble(el) {
   const ctx = gsap.context(() => {
     /* the words come in as on the other case studies */
     gsap.timeline()
-      .from(q('h1 span'), { yPercent: 42, autoAlpha: 0, duration: 1.6, ease: 'power3.out', stagger: 0.16 }, 0.1)
-      .from(q('.sl-hero__what, .sl-hero__line, .sl-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 1, ease: 'power2.out', stagger: 0.08 }, 0.45)
+      .from(q('h1 span'), { yPercent: 42, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09 }, 0)
+      .from(q('.sl-hero__what, .sl-hero__line, .sl-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 0.65, ease: 'power2.out', stagger: 0.05 }, 0.2)
 
     tl = gsap.timeline({ paused: true, onComplete: end })
       .from(q('.sl-flat__empty'), { opacity: 0, duration: 0.5, ease: 'power2.out' }, 0)
@@ -67,6 +67,6 @@ export function assemble(el) {
   const load = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}) }
   const dir = q('.sl-flat__empty')[0].src.replace(/[^/]+$/, '')
   const ready = Promise.all([...[...cover.querySelectorAll('img')].map((i) => i.decode().catch(() => {})), load(`${dir}screen.webp`), load(`${dir}screen-blank.webp`)])
-  Promise.race([ready, new Promise((ok) => setTimeout(ok, 2500))]).then(() => new Promise((ok) => setTimeout(ok, 200))).then(() => { if (alive) tl.play() })
+  Promise.race([ready, new Promise((ok) => setTimeout(ok, 2500))]).then(() => new Promise((ok) => setTimeout(ok, 60))).then(() => { if (alive) tl.timeScale(1.25).play() })
   return () => { alive = false; tl.kill(); ctx.revert(); end() }
 }

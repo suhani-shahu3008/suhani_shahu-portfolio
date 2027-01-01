@@ -18,8 +18,8 @@ export function initLanguageMotion(root) {
   const $ = (s, el = la) => el.querySelector(s)
   const $$ = (s, el = la) => [...el.querySelectorAll(s)]
   const small = matchMedia('(max-width: 767px)').matches, narrow = matchMedia('(max-width: 1100px)').matches
-  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.6, invalidateOnRefresh: true } })
-  const once = (trigger, start = 'top 80%') => gsap.timeline({ defaults: { ease: 'power2.inOut', duration: 0.8 }, scrollTrigger: { trigger, start } }) /* plays once by default */
+  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.4, invalidateOnRefresh: true } })
+  const once = (trigger, start = 'top 100%') => gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.6 }, scrollTrigger: { trigger, start } }) /* plays once by default */
 
   /* ---------- cursor trail ---------- */
   /* sets a class while its trigger is in view. It hangs on an empty timeline so it is measured after the others: a bare ScrollTrigger.create() measures
@@ -30,33 +30,33 @@ export function initLanguageMotion(root) {
   /* ---------- annotated hall ---------- */
   $$('.ao-la-scene').forEach((s) => {
     const pic = $('[data-scene-pic]', s), im = $('img', pic), list = $('[data-notes]', s)
-    scrub(s, 'top 96%', 'top 24%')
+    scrub(s, 'top 100%', 'top 58%')
       .fromTo(pic, { clipPath: small ? 'inset(8% 6% 0% 6%)' : 'inset(14% 18% 0% 18%)' }, { clipPath: OPEN }, 0)
       .fromTo(im, { scale: 1.2 }, { scale: 1 }, 0)
     if (narrow) {
-      once(pic, 'top 34%').fromTo($$('.ao-la-dot', pic), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'power2.out' }, 0)
-      once(list, 'top 90%').fromTo($$('li', list), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, 0)
+      once(pic, 'top 76%').fromTo($$('.ao-la-dot', pic), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.06, ease: 'power2.out' }, 0)
+      once(list, 'top 100%').fromTo($$('li', list), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out' }, 0)
       return
     }
-    const tl = once(s, 'top 26%')
-    $$('li', list).forEach((li, i) => draw(tl, $('i', li), li.matches('.is-l') ? fromLeft : fromRight, 1, i * 0.28)
-      .fromTo($('div', li), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i * 0.28 + 0.4))
+    const tl = once(s, 'top 80%')
+    $$('li', list).forEach((li, i) => draw(tl, $('i', li), li.matches('.is-l') ? fromLeft : fromRight, 0.55, i * 0.05)
+      .fromTo($('div', li), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i * 0.05 + 0.05))
   })
 
   /* ---------- plan ---------- */
   const plan = $('[data-plan]'), disc = $('.ao-la-plan__p', plan)
-  scrub(disc, small ? 'top 60%' : 'top 46%', small ? 'top 6%' : 'top 0%').fromTo($('[data-roof]', plan), { clipPath: 'circle(72% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)' }, 0)
+  scrub(disc, small ? 'top 82%' : 'top 78%', small ? 'top 34%' : 'top 30%').fromTo($('[data-roof]', plan), { clipPath: 'circle(72% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)' }, 0)
   const notes = $$('.ao-la-plan__n li', plan)
-  if (narrow && small) once($('.ao-la-plan__n', plan), 'top 88%').fromTo(notes, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, 0)
+  if (narrow && small) once($('.ao-la-plan__n', plan), 'top 100%').fromTo(notes, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' }, 0)
   else {
-    const tl = once(plan, 'top 20%')
-    notes.forEach((li, i) => draw(tl, $('i', li), fromLeft, 1.1, i * 0.35)
-      .fromTo($$('h4, p', li), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i * 0.35 + 0.65))
+    const tl = once(plan, 'top 82%')
+    notes.forEach((li, i) => draw(tl, $('i', li), fromLeft, 0.55, i * 0.05)
+      .fromTo($$('h4, p', li), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i * 0.05 + 0.05))
   }
 
   /* ---------- close-ups ---------- */
   $$('[data-forms] figure').forEach((f, i) => {
-    once(f, 'top 82%').fromTo($('div', f), { clipPath: DOWN }, { clipPath: OPEN, duration: 1 }, small ? 0 : i * 0.16)
+    once(f, 'top 102%').fromTo($('div', f), { clipPath: DOWN }, { clipPath: OPEN, duration: 0.65 }, small ? 0 : i * 0.05)
     scrub(f, 'top bottom', 'bottom top').fromTo($('img', f), { scale: 1.18 }, { scale: 1 }, 0)
   })
 
@@ -64,18 +64,18 @@ export function initLanguageMotion(root) {
   const mat = $('[data-mat]'), tiles = $$('figure', mat)
   const sample = (tl, f, at, mask) => {
     const pic = $('img', f)
-    tl.fromTo($('div', f), { clipPath: mask }, { clipPath: OPEN, duration: 0.9 }, at)
-      .fromTo($('figcaption', f), { clipPath: RIGHT }, { clipPath: OPEN, duration: 0.7, ease: 'power2.out' }, at + 0.55)
-    if (f.matches('.is-led')) tl.fromTo(pic, { filter: 'brightness(.14)' }, { filter: 'brightness(1.4)', duration: 0.45, ease: 'power2.in' }, at + 0.8).to(pic, { filter: 'brightness(1)', duration: 0.9, ease: 'power2.out' }, at + 1.25)
-    else tl.fromTo(pic, { filter: 'brightness(.22)' }, { filter: 'brightness(1)', duration: 1.2, ease: 'power1.inOut' }, at + 0.35)
+    tl.fromTo($('div', f), { clipPath: mask }, { clipPath: OPEN, duration: 0.65 }, at)
+      .fromTo($('figcaption', f), { clipPath: RIGHT }, { clipPath: OPEN, duration: 0.45, ease: 'power2.out' }, at + 0.1)
+    if (f.matches('.is-led')) tl.fromTo(pic, { filter: 'brightness(.14)' }, { filter: 'brightness(1.4)', duration: 0.35, ease: 'power2.in' }, at + 0.3).to(pic, { filter: 'brightness(1)', duration: 0.6, ease: 'power2.out' }, at + 0.65)
+    else tl.fromTo(pic, { filter: 'brightness(.22)' }, { filter: 'brightness(1)', duration: 0.7, ease: 'power1.out' }, at + 0.1)
   }
-  if (small) tiles.forEach((f, i) => sample(once(f, 'top 86%'), f, i && !(i % 2) ? 0.18 : 0, DOWN))
-  else { const tl = once(mat, 'top 72%'); tiles.forEach((f, i) => sample(tl, f, i ? 0.3 + i * 0.24 : 0, i ? RIGHT : UP)) }
+  if (small) tiles.forEach((f, i) => sample(once(f), f, i && !(i % 2) ? 0.08 : 0, DOWN))
+  else tiles.forEach((f, i) => sample(once(f, 'top 100%'), f, i ? 0.08 + (i % 2 ? 0 : 0.08) : 0, i ? RIGHT : UP)) /* each row waits until it is on the screen */
   scrub(mat, 'top bottom', 'bottom 30%').fromTo(tiles.map((f) => $('img', f)), { scale: (i) => (i ? 1.12 : 1.2) }, { scale: 1 }, 0)
 
   /* ---------- light ---------- */
   const light = $('[data-light]'), views = $$('.ao-la-light__p img', light)
-  scrub(light, small ? 'top 66%' : 'top 58%', small ? 'top 24%' : 'top 12%').fromTo($('[data-lit]', light), { '--lit': 0 }, { '--lit': 1 }, 0)
+  scrub(light, small ? 'top 82%' : 'top 78%', small ? 'top 38%' : 'top 30%').fromTo($('[data-lit]', light), { '--lit': 0 }, { '--lit': 1 }, 0)
   scrub(light, 'top 90%', 'top 4%').fromTo(views, { scale: 1.1, transformOrigin: '50% 42%' }, { scale: 1 }, 0)
-  once($('dl', light), small ? 'top 86%' : 'top 62%').fromTo($$('dl > div', light), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.16, ease: 'power2.out' }, 0)
+  once($('dl', light), small ? 'top 98%' : 'top 92%').fromTo($$('dl > div', light), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' }, 0)
 }

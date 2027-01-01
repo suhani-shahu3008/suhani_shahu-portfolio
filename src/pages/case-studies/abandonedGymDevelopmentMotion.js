@@ -21,7 +21,7 @@ function turnIn(group, phone) {
   ;[...group.children].sort((a, b) => foot(a) - foot(b)).forEach((el, i, list) => { if (!i || foot(el) - foot(list[i - 1]) > group.offsetWidth * 0.03) rows.push([]); rows.at(-1).push(el) })
   rows.forEach((row) => {
     row.sort((a, b) => a.offsetLeft - b.offsetLeft)
-    const one = 1.5, gap = phone ? 0.12 : 0.085, all = one + gap * (row.length - 1), run = { s: 0 }, top = () => Math.min(...row.map((el) => el.offsetTop))
+    const one = 1.05, gap = phone ? 0.07 : 0.045, all = one + gap * (row.length - 1), run = { s: 0 }, top = () => Math.min(...row.map((el) => el.offsetTop))
     const show = () => row.forEach((el, i) => {
       const s = (run.s - i * gap) / one, t = s > 0.999 ? 1 : Math.max(0, s), left = (1 - t) ** 3
       el.style.transform = t === 1 ? '' : `perspective(1000px) translate3d(0, ${left * 26}px, ${left * -240}px) rotateY(${left * -62}deg)`
@@ -29,8 +29,8 @@ function turnIn(group, phone) {
     })
     show()
     const play = gsap.to(run, { s: all, duration: all, ease: 'none', onUpdate: show, paused: true })
-    ScrollTrigger.create({ trigger: group, start: () => `top+=${top()} 97%`, onEnter: () => play.play() })
-    ScrollTrigger.create({ trigger: group, start: () => `top+=${top()} 103%`, onLeaveBack: () => { play.pause(0); show() } })
+    ScrollTrigger.create({ trigger: group, start: () => `top+=${top()} 102%`, onEnter: () => play.play() })
+    ScrollTrigger.create({ trigger: group, start: () => `top+=${top()} 108%`, onLeaveBack: () => { play.pause(0); show() } })
   })
   return () => [...group.children].forEach((el) => { el.style.transform = ''; el.style.opacity = '' })
 }
@@ -41,23 +41,23 @@ export function initDevelopmentMotion(root) {
   const mm = gsap.matchMedia(root)
   mm.add({ wide: '(min-width: 701px)', phone: '(max-width: 700px)' }, ({ conditions: { phone } }) => {
     let off
-    const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.4, invalidateOnRefresh: true } })
-    all('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }))
-    all('.is-now').forEach((el) => gsap.fromTo(el, { '--on': 0 }, { '--on': 1, duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }))
-    all('figure:not(.ag-dv__light) figcaption').forEach((c) => gsap.fromTo(c, { clipPath: 'inset(0% 100% -20% 0%)' }, { clipPath: 'inset(0% 0% -20% 0%)', duration: 0.8, ease: 'power2.out', clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 98%', once: true } }))
+    const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.3, invalidateOnRefresh: true } })
+    all('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 102%', once: true } }))
+    all('.is-now').forEach((el) => gsap.fromTo(el, { '--on': 0 }, { '--on': 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 100%', once: true } }))
+    all('figure:not(.ag-dv__light) figcaption').forEach((c) => gsap.fromTo(c, { clipPath: 'inset(0% 100% -20% 0%)' }, { clipPath: 'inset(0% 0% -20% 0%)', duration: 0.5, ease: 'power2.out', clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 102%', once: true } }))
 
     all('[data-floor] .ag-dv__all').forEach((g) => { off = turnIn(g, phone) })
 
     all('[data-wide]').forEach((f) => {
       const pic = f.querySelector('.ag-dv__pic'), img = f.querySelector('img'), kind = f.dataset.wide
-      scrub(pic, 'top bottom', 'top 58%').fromTo(pic, { clipPath: phone ? 'inset(0% 5% 0% 5%)' : 'inset(0% 13% 0% 13%)' }, { clipPath: OPEN }, 0)
+      scrub(pic, 'top bottom', 'top 68%').fromTo(pic, { clipPath: phone ? 'inset(0% 5% 0% 5%)' : 'inset(0% 13% 0% 13%)' }, { clipPath: OPEN }, 0)
       if (kind === 'hands') scrub(pic, 'top bottom', 'bottom top').fromTo(img, { scale: 1, transformOrigin: '56% 40%' }, { scale: 1.34 }, 0)
-      else scrub(pic, 'top bottom', 'top 38%').fromTo(img, { scale: 1.14 }, { scale: 1 }, 0)
+      else scrub(pic, 'top bottom', 'top 46%').fromTo(img, { scale: 1.14 }, { scale: 1 }, 0)
     })
 
     all('[data-open]').forEach((f) => {
       const pic = f.querySelector('.ag-dv__pic')
-      scrub(f, 'top bottom', 'top 66%').fromTo(pic, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0).fromTo(pic.querySelector('img'), { scale: 1.16 }, { scale: 1 }, 0)
+      scrub(f, 'top bottom', 'top 72%').fromTo(pic, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0).fromTo(pic.querySelector('img'), { scale: 1.16 }, { scale: 1 }, 0)
     })
 
     /* one line under a row of stages, drawn from the first to the last */
@@ -65,19 +65,19 @@ export function initDevelopmentMotion(root) {
 
     all('[data-compare]').forEach((p) => {
       const range = p.querySelector('input')
-      const run = scrub(p, phone ? 'top 97%' : 'top 94%', phone ? 'top 66%' : 'top 48%').fromTo(p, { '--x': '92%' }, { '--x': '50%', onUpdate: () => { range.value = parseFloat(p.style.getPropertyValue('--x')) } }, 0)
+      const run = scrub(p, 'top 100%', phone ? 'top 72%' : 'top 58%').fromTo(p, { '--x': '92%' }, { '--x': '50%', onUpdate: () => { range.value = parseFloat(p.style.getPropertyValue('--x')) } }, 0)
       range.addEventListener('input', () => { run.scrollTrigger?.kill(); run.kill() }, { once: true })
     })
 
     all('[data-axo]').forEach((a) => {
-      const house = a.querySelector('.ag-dv__house'), tl = scrub(a, 'top 94%', phone ? 'top 38%' : 'top 28%')
+      const house = a.querySelector('.ag-dv__house'), tl = scrub(a, 'top 100%', phone ? 'top 48%' : 'top 40%')
       tl.fromTo(house, { yPercent: -24 }, { yPercent: 0, ease: 'sine.inOut' }, 0) /* closed, the building stands higher; it opens upwards and downwards */
       all('img', house).forEach((i) => tl.fromTo(i, { yPercent: +i.dataset.to }, { yPercent: 0, ease: 'sine.inOut' }, 0))
       if (!phone) all('[data-part]', a).forEach((p, i) => tl.fromTo(p, { opacity: 0.42 }, { opacity: 1, duration: 0.24 }, 0.16 + i * 0.13))
     })
 
     all('[data-light]').forEach((l) => {
-      const [, ...on] = all('img', l), [one, ...rest] = all('li', l), tl = scrub(l.querySelector('.ag-dv__pic'), 'top 90%', phone ? 'top 46%' : 'top 36%')
+      const [, ...on] = all('img', l), [one, ...rest] = all('li', l), tl = scrub(l.querySelector('.ag-dv__pic'), 'top 96%', phone ? 'top 54%' : 'top 46%')
       gsap.set(one, { '--on': 1 })
       on.forEach((i, k) => tl.fromTo(i, { opacity: 0 }, { opacity: 1, duration: 0.22 }, 0.12 + k * 0.29).fromTo(rest[k], { '--on': 0, color: 'rgba(243,236,224,.62)' }, { '--on': 1, color: 'rgba(243,236,224,1)', duration: 0.22 }, 0.12 + k * 0.29))
     })

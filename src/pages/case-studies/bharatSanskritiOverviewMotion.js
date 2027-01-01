@@ -17,19 +17,19 @@ export function initOverviewMotion(root) {
   if (!root) return undefined
   const $ = (s, el = root) => el.querySelector(s), $$ = (s, el = root) => [...el.querySelectorAll(s)]
   const small = matchMedia('(max-width: 900px)').matches, off = []
-  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.4 } })
-  const once = (trigger, start) => gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger, start, once: true } })
+  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.3 } })
+  const once = (trigger, start) => gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger, start } })
 
   const ctx = gsap.context(() => {
-    $$('[data-rise]').forEach((el) => once(el, 'top 97%').fromTo(el, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9 }))
+    $$('[data-rise]').forEach((el) => once(el, 'top 102%').fromTo(el, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }))
 
     /* A · --l is how far the light has spread (css: .bo-win__frame::before) */
     const win = $('[data-win]'), frame = $('.bo-win__frame', win), pic = $('img', frame)
-    scrub(win, 'top 98%', small ? 'top 46%' : 'top 40%')
+    scrub(win, 'top 100%', small ? 'top 60%' : 'top 56%')
       .fromTo(frame, { '--l': 0 }, { '--l': 1, ease: 'sine.inOut' }, 0)
       .fromTo(pic, { scale: 1.14, yPercent: 3 }, { scale: 1.03, yPercent: 0, ease: 'sine.out' }, 0)
-      .fromTo($('.bo-win__cap .bo-m', win), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.62)
-      .fromTo($$('.bo-win__cap dl > div', win), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.06 }, 0.68)
+      .fromTo($('.bo-win__cap .bo-m', win), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, 0.45)
+      .fromTo($$('.bo-win__cap dl > div', win), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.05 }, 0.5)
     if (!small && matchMedia('(hover: hover)').matches) {
       const x = gsap.quickTo(pic, 'x', { duration: 1, ease: 'power3' }), y = gsap.quickTo(pic, 'y', { duration: 1, ease: 'power3' })
       const move = (e) => { x((e.clientX / innerWidth - 0.5) * -26); y((e.clientY / innerHeight - 0.5) * -16) }, rest = () => { x(0); y(0) }
@@ -39,14 +39,14 @@ export function initOverviewMotion(root) {
 
     /* B · the picture opens softly from its foot upwards; the hairline is drawn, then the direction follows */
     const pic2 = $('[data-brief]'), mine = $('.bo-brief__mine')
-    scrub(pic2, 'top 98%', 'top 50%').fromTo(pic2, { clipPath: 'inset(16% 0% 0% 0%)' }, { clipPath: OPEN, ease: 'sine.out' }, 0).fromTo($('img', pic2), { scale: 1.08 }, { scale: 1, ease: 'sine.out' }, 0)
-    once(mine, 'top 92%').fromTo(mine, { '--on': 0 }, { '--on': 1, duration: 1.1 }, 0).fromTo(mine.children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.2)
+    scrub(pic2, 'top 100%', 'top 64%').fromTo(pic2, { clipPath: 'inset(16% 0% 0% 0%)' }, { clipPath: OPEN, ease: 'sine.out' }, 0).fromTo($('img', pic2), { scale: 1.08 }, { scale: 1, ease: 'sine.out' }, 0)
+    once(mine, 'top 100%').fromTo(mine, { '--on': 0 }, { '--on': 1, duration: 0.7 }, 0).fromTo(mine.children, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.07 }, 0.05)
 
     /* C */
     $$('.bo-tile').forEach((f) => {
       const box = $('.bo-tile__in', f)
-      scrub(f, 'top bottom', 'top 60%').fromTo(box, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0).fromTo($('img', box), { scale: 1.16 }, { scale: 1 }, 0)
-      once($('figcaption', f), 'top 96%').fromTo($('figcaption', f).children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0)
+      scrub(f, 'top bottom', 'top 70%').fromTo(box, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0).fromTo($('img', box), { scale: 1.16 }, { scale: 1 }, 0)
+      once($('figcaption', f), 'top 102%').fromTo($('figcaption', f).children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.07 }, 0)
     })
 
     /* D · up to 1240px the shapes appear one by one; on the board each line runs to its arrowhead, then the shape it reaches opens in the same direction */
@@ -54,10 +54,10 @@ export function initOverviewMotion(root) {
     scrub(inlet, 'top 92%', 'bottom 84%').fromTo(inlet, { '--go': 0 }, { '--go': 1 }, 0)
     if (matchMedia('(max-width: 1240px)').matches) $$('.bo-n, .bo-dn, .bo-loop', board).forEach((el) => {
       const line = el.matches('.bo-dn')
-      once(el, 'top 90%').fromTo(el, line ? { scaleY: 0, transformOrigin: '50% 0%' } : { opacity: 0, y: 10 }, { ...(line ? { scaleY: 1 } : { opacity: 1, y: 0 }), duration: 0.45, ease: 'power2.out' })
+      once(el, 'top 100%').fromTo(el, line ? { scaleY: 0, transformOrigin: '50% 0%' } : { opacity: 0, y: 10 }, { ...(line ? { scaleY: 1 } : { opacity: 1, y: 0 }), duration: 0.45, ease: 'power2.out' })
     })
     else {
-      const tl = scrub(board, 'top 84%', 'top 24%'), walk = $('[data-walk]', board)
+      const tl = scrub(board, 'top 94%', 'top 36%'), walk = $('[data-walk]', board)
       $$('[data-k]', board).forEach((el) => {
         const k = +el.dataset.k
         if (el.matches('.ln')) tl.fromTo(el, { strokeDasharray: '1 2', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: +el.dataset.t || 0.6 }, k)

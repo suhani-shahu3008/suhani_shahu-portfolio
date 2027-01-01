@@ -79,7 +79,7 @@
 .sl-wire g { opacity: 0; } .sl-wire circle:first-child { fill: rgba(108, 151, 255, .3); } .sl-wire circle:last-child { fill: #fff; }
 .sl-dot { position: absolute; z-index: 2; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--blue); background: #fff; box-shadow: 0 0 0 5px var(--bg); transition: border-color .45s, background .45s; }
 .sl-rs .is-ahead > .sl-dot { border-color: rgba(163, 188, 250, .5); background: var(--bg); }
-.sl-rs :is(.sl-emp section, .sl-ins li, .sl-jr li) > :not(.sl-dot), .sl-jr__mood b { transition: opacity .6s cubic-bezier(.2, .7, .1, 1); } .sl-rs .is-ahead > :not(.sl-dot) { opacity: .4; }
+.sl-rs :is(.sl-emp section, .sl-ins li, .sl-jr li) > :not(.sl-dot), .sl-jr__mood b { transition: opacity .35s cubic-bezier(.2, .7, .1, 1); } .sl-rs .is-ahead > :not(.sl-dot) { opacity: .4; }
 
 /* ---------- persona ---------- */
 .sl-her { position: relative; margin: var(--room) var(--p) 0; }

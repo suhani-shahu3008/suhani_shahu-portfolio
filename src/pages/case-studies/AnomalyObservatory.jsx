@@ -45,7 +45,7 @@ export default function AnomalyObservatory() {
         {/* ================= 01 · CINEMATIC HERO · "Four corners" (approved direction 12) ================= */}
         <section className="ao-hero" id="ao-hero">
           <div className="ao-hero__stage">
-            <img className="ao-hero__img" src={img('render-aerial')} alt="The lotus-shaped Observatory seen from above, inside its orbital ring" fetchPriority="high" />
+            <img className="ao-hero__img" src={img('render-aerial-wide-3960')} srcSet={[2640, 3960, 5280].map((w) => `${img(`render-aerial-wide-${w}`)} ${w}w`).join(', ')} sizes="(max-width: 900px) 330vw, 277vh" width="5280" height="1600" alt="The lotus-shaped Observatory seen from above, inside its orbital ring" fetchPriority="high" />
           </div>
 
           <div className="ao-hero__tl" data-hero="">

@@ -13,14 +13,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 export const OPEN = 'inset(0% 0% 0% 0%)'
 const FROM = { up: 'inset(26% 0% 0% 0%)', down: 'inset(0% 0% 34% 0%)', left: 'inset(0% 0% 0% 30%)', right: 'inset(0% 30% 0% 0%)', sides: 'inset(0% 16% 0% 16%)' }
-export const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.4, invalidateOnRefresh: true } })
+export const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger, start, end, scrub: 0.3, invalidateOnRefresh: true } })
 export const scene = (build) => (root) => {
   if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return undefined
   const mm = gsap.matchMedia(root)
   mm.add({ wide: '(min-width: 721px)', phone: '(max-width: 720px)' }, ({ conditions: { phone } }) => {
     const undo = build((s) => root.querySelector(s), (s) => [...root.querySelectorAll(s)], phone)
-    root.querySelectorAll('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }))
-    root.querySelectorAll('[data-open]').forEach((f) => scrub(f, 'top bottom', 'top 56%').fromTo(f, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0))
+    root.querySelectorAll('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 102%', once: true } }))
+    root.querySelectorAll('[data-open]').forEach((f) => scrub(f, 'top bottom', 'top 68%').fromTo(f, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0))
     return undo
   })
   return () => mm.revert()
@@ -36,30 +36,30 @@ export const initIdentityMotion = scene(($, $$, phone) => {
   }
   open()
   const shine = () => { const m = sheen.v > 129 ? '' : `linear-gradient(105deg, rgba(0,0,0,.62) ${sheen.v - 26}%, #000 ${sheen.v}%, rgba(0,0,0,.62) ${sheen.v + 26}%)`; logo.style.maskImage = m; logo.style.webkitMaskImage = m }
-  scrub(logo, 'top 92%', phone ? 'top 40%' : 'top 34%').fromTo(arch, { v: 0 }, { v: 1, ease: 'sine.inOut', onUpdate: open }, 0).fromTo($('[data-logo] img'), { scale: 1.12 }, { scale: 1, ease: 'sine.out' }, 0)
-  gsap.to(sheen, { v: 130, duration: 2.2, ease: 'sine.inOut', delay: 0.3, onUpdate: shine, scrollTrigger: { trigger: logo, start: 'top 44%', once: true } })
+  scrub(logo, 'top 100%', phone ? 'top 54%' : 'top 50%').fromTo(arch, { v: 0 }, { v: 1, ease: 'sine.inOut', onUpdate: open }, 0).fromTo($('[data-logo] img'), { scale: 1.12 }, { scale: 1, ease: 'sine.out' }, 0)
+  gsap.to(sheen, { v: 130, duration: 1.5, ease: 'sine.inOut', onUpdate: shine, scrollTrigger: { trigger: logo, start: 'top 54%', once: true } })
 
   /* the page opens towards the list; then each colour comes in and its arrow runs to its place on the page */
   const pic = $('.bi-pal__pic'), rows = $$('.bi-pal__list li'), lines = $$('.bi-pal .bm-lines g')
-  scrub(pic, 'top bottom', 'top 42%').fromTo(pic, { clipPath: phone ? FROM.up : 'inset(0% 0% 0% 34%)' }, { clipPath: OPEN }, 0)
-  gsap.timeline({ scrollTrigger: { trigger: $('.bi-pal__list'), start: phone ? 'top 90%' : 'top 58%', once: true } })
-    .from(rows, { opacity: 0, x: phone ? 0 : -16, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'all' }, 0)
-    .fromTo(lines, { '--on': 0 }, { '--on': 1, duration: 1.1, ease: 'power2.inOut', stagger: 0.1 }, 0.4)
+  scrub(pic, 'top bottom', 'top 58%').fromTo(pic, { clipPath: phone ? FROM.up : 'inset(0% 0% 0% 34%)' }, { clipPath: OPEN }, 0)
+  gsap.timeline({ scrollTrigger: { trigger: $('.bi-pal__list'), start: phone ? 'top 98%' : 'top 82%' } })
+    .from(rows, { opacity: 0, x: phone ? 0 : -16, duration: 0.55, ease: 'power3.out', stagger: 0.05, clearProps: 'all' }, 0)
+    .fromTo(lines, { '--on': 0 }, { '--on': 1, duration: 0.75, ease: 'power2.inOut', stagger: 0.06 }, 0.2)
 
-  $$('[data-line]').forEach((row) => gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: row, start: 'top 96%', once: true } })
-    .fromTo(row, { '--on': 0 }, { '--on': 1, duration: 1.1, ease: 'power2.inOut' }, 0)
-    .from(row.children, { y: 26, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity' }, 0.1))
-  scrub($('.bi-glass'), 'top bottom', 'top 30%').fromTo($('.bi-glass img'), { scale: 1.12 }, { scale: 1 }, 0)
+  $$('[data-line]').forEach((row) => gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: row, start: 'top 100%' } })
+    .fromTo(row, { '--on': 0 }, { '--on': 1, duration: 0.7, ease: 'power2.out' }, 0)
+    .from(row.children, { y: 26, opacity: 0, duration: 0.55, stagger: 0.05, clearProps: 'transform,opacity' }, 0.04))
+  scrub($('.bi-glass'), 'top bottom', 'top 44%').fromTo($('.bi-glass img'), { scale: 1.12 }, { scale: 1 }, 0)
   /* on the screen: the name comes in, then its arrow is drawn to the part it names */
   $$('[data-tag]').forEach((tag, i) => {
-    gsap.timeline({ scrollTrigger: { trigger: tag, start: 'top 74%', once: true } }).from(tag, { opacity: 0, duration: 0.6 }, 0).fromTo($$(`[data-arrow="${tag.dataset.tag}"]`), { '--on': 0 }, { '--on': 1, duration: 1, ease: 'power2.inOut' }, 0.25)
+    gsap.timeline({ scrollTrigger: { trigger: tag, start: 'top 92%' } }).from(tag, { opacity: 0, duration: 0.45 }, 0).fromTo($$(`[data-arrow="${tag.dataset.tag}"]`), { '--on': 0 }, { '--on': 1, duration: 0.7, ease: 'power2.inOut' }, 0.1)
     const note = $$('.bi-notes > div')[i]
-    gsap.from(note, { y: 14, opacity: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: note, start: () => (getComputedStyle(note).position === 'absolute' ? 'top 74%' : 'top 97%'), once: true } })
+    gsap.from(note, { y: 14, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: note, start: () => (getComputedStyle(note).position === 'absolute' ? 'top 92%' : 'top 102%'), once: true } })
   })
 })
 
 export const initNextSceneMotion = scene(($, $$, phone) => {
-  const pic = $('[data-reveal]'), tl = scrub(pic, 'top bottom', phone ? 'top 44%' : 'top 30%')
+  const pic = $('[data-reveal]'), tl = scrub(pic, 'top bottom', phone ? 'top 58%' : 'top 48%')
   tl.fromTo(pic, { clipPath: 'inset(0% 0% 62% 0%)' }, { clipPath: OPEN, ease: 'sine.inOut' }, 0).fromTo($('.bx-pic .is-face'), { xPercent: phone ? 0 : 9, opacity: 0.1 }, { xPercent: 0, opacity: 1, ease: 'sine.out' }, 0)
-  gsap.from([...$('.bx-say').children, $('.bx-go')], { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12, clearProps: 'all', scrollTrigger: phone ? { trigger: $('.bx-say'), start: 'top 96%', once: true } : { trigger: pic, start: 'top 48%', once: true } })
+  gsap.from([...$('.bx-say').children, $('.bx-go')], { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.07, clearProps: 'all', scrollTrigger: phone ? { trigger: $('.bx-say'), start: 'top 100%', once: true } : { trigger: pic, start: 'top 70%', once: true } })
 })

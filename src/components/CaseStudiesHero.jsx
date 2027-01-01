@@ -112,7 +112,7 @@ export default function CaseStudiesHero() {
       g.addColorStop(0, `rgba(246,184,209,${Math.min(1, a).toFixed(3)})`); g.addColorStop(1, 'rgba(246,184,209,0)')
       ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(x - R, y - R, R * 2, R * 2)
     }
-    const loadGlow = (t) => 1 - sstep(0.1, 1.8, t)
+    const loadGlow = (t) => 1 - sstep(0, 1.1, t)
     const proj = (X, Y, D, z) => { const rel = D - z; if (rel <= 0.03) return null; const sc = 1 / rel; return [st.cx + X * sc - mx * 26 * sc, st.cy + Y * sc - my * 16 * sc, sc, rel] }
 
     function home(q, t, lx, ly, rep) {
@@ -126,7 +126,7 @@ export default function CaseStudiesHero() {
 
     // the solid heading, fading evenly as the particles take over
     function solid(s, t) {
-      const a = sstep(0.05, 0.9, t) * (1 - s), rise = (1 - eOut(clamp01(t / 1.1))) * 14
+      const a = sstep(0, 0.5, t) * (1 - s), rise = (1 - eOut(clamp01(t / 0.7))) * 14
       if (a <= 0.01) return
       ctx.globalAlpha = a; ctx.drawImage(st.src, -mx * 26, -my * 16 + rise, st.W, st.H)
     }
@@ -139,18 +139,18 @@ export default function CaseStudiesHero() {
       const r0 = stage.getBoundingClientRect(), lx = ptrX - r0.left, ly = ptrY - r0.top
 
       const ringA = 1 - sstep(0, 0.1, p), tilt = 0.3
-      const g = eIO(sstep(0.02, 0.22, p))
-      const cz = Math.pow(sstep(0.12, 0.84, p), 1.2) * 5.6, cz2 = Math.pow(sstep(0.12, 0.84, Math.max(0, p - 0.02)), 1.2) * 5.6
+      const g = eIO(sstep(0.01, 0.2, p))
+      const cz = Math.pow(sstep(0.07, 0.8, p), 1.2) * 5.6, cz2 = Math.pow(sstep(0.07, 0.8, Math.max(0, p - 0.02)), 1.2) * 5.6
       const Rw = st.narrow ? W * 0.46 : Math.min(W * 0.4, H * 0.6), tw = t * 0.25 + p * 3.5, end = 1 - sstep(0.88, 0.97, p)
       const RR = [0.66, 0.77, 0.88, 0.99, 1.1], SPAN = 4.2, TURNS = 2.5
       st.orb += 0.0028 + Math.min(0.03, Math.abs(vel) * 0.0009)
-      glowAt(CX, CY, st.fs * 2, Math.max(0.3 * loadGlow(t), 0.16 * sstep(0.6, 1.6, t) * ringA))
+      glowAt(CX, CY, st.fs * 2, Math.max(0.3 * loadGlow(t), 0.16 * sstep(0.35, 1, t) * ringA))
 
       // faint level rings + balls (rest only)
-      const oa = sstep(0.6, 1.8, t) * ringA, balls = []
+      const oa = sstep(0.25, 0.9, t) * ringA, balls = []
       if (oa > 0.01) {
         for (let k = 4; k >= 0; k--) {
-          const lp = eOut(clamp01((t - 0.7 - k * 0.12) / 1.2)); if (lp <= 0) continue
+          const lp = eOut(clamp01((t - 0.3 - k * 0.07) / 0.9)); if (lp <= 0) continue
           const rx = RR[k] * RX
           ctx.globalAlpha = oa * (0.06 - k * 0.006); ctx.strokeStyle = PINK; ctx.lineWidth = 1; ctx.setLineDash(k % 2 ? [2, 7] : [])
           ctx.beginPath(); ctx.ellipse(CX - mx * 26, CY - my * 16, rx, rx * tilt, 0, Math.PI * 0.5, Math.PI * 0.5 + 6.283 * lp); ctx.stroke()

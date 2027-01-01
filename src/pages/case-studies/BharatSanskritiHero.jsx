@@ -36,8 +36,8 @@ export default function BharatSanskritiHero() {
         .to(rise, { v: 145, duration: 1.7, ease: 'sine.inOut', onUpdate: light, onComplete: () => scene.classList.remove('is-rising') }, 0)
         .from(q('.bs-hero__pic'), { scale: 1.03, duration: 2.6, ease: 'power2.out' }, 0)
       words = gsap.timeline({ paused: true })
-        .from(q('.bs-hero__title span'), { yPercent: 42, autoAlpha: 0, duration: 1.6, ease: 'power3.out', stagger: 0.16 }, 0)
-        .from(q('.bs-hero__what, .bs-hero__line, .bs-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 1, ease: 'power2.out', stagger: 0.08 }, 0.35)
+        .from(q('.bs-hero__title span'), { yPercent: 42, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09 }, 0)
+        .from(q('.bs-hero__what, .bs-hero__line, .bs-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 0.65, ease: 'power2.out', stagger: 0.05 }, 0.2)
       /* the clouds drift very slowly behind the temple, only while the hero is on screen */
       const clouds = gsap.fromTo(q('.bs-hero__sky'), { xPercent: -1.4 }, { xPercent: 1.4, duration: 44, ease: 'sine.inOut', yoyo: true, repeat: -1 }).time(22) /* from the middle, where the sky sits as in the picture */
       ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (t) => (t.isActive ? clouds.play() : clouds.pause()) })
@@ -52,7 +52,7 @@ export default function BharatSanskritiHero() {
     const late = new Promise((ok) => setTimeout(ok, 2000))
     const seen = Promise.race([Promise.all([...el.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))), late]).then(() => { if (alive) picture.play() })
     const font = Promise.race([new Promise((ok) => { const l = document.getElementById('bs-fonts'), go = () => document.fonts.load('400 80px "Cormorant Garamond"').then(ok, ok); if (l.sheet) go(); else { l.addEventListener('load', go, { once: true }); l.addEventListener('error', ok, { once: true }) } }), late])
-    Promise.all([seen.then(() => new Promise((ok) => setTimeout(ok, 950))), font]).then(() => { if (alive) words.play() })
+    Promise.all([seen.then(() => new Promise((ok) => setTimeout(ok, 350))), font]).then(() => { if (alive) words.play() })
     return () => { alive = false; ctx.revert(); el.querySelector('.bs-hero__scene').classList.remove('is-rising') }
   }, [])
 

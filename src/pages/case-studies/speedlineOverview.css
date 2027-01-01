@@ -16,7 +16,7 @@
 .sl-way__stops .sl-key { margin: 0 var(--p) 14px; }
 .sl-way__stops ol, .sl-concept__list { list-style: none; margin: 0; padding: 0; }
 .sl-way__stops ol { display: block; position: relative; height: 13vw; min-height: 176px; }
-.sl-stop { position: absolute; left: var(--p); top: 0; width: 17.5vw; padding-top: 30px; transition: opacity .6s cubic-bezier(.2, .7, .1, 1); }
+.sl-stop { position: absolute; left: var(--p); top: 0; width: 17.5vw; padding-top: 30px; transition: opacity .35s cubic-bezier(.2, .7, .1, 1); }
 .sl-stop:nth-child(2) { left: 34.5vw; top: 2.9vw; width: 24vw; } .sl-stop:nth-child(3) { left: calc(70.8vw - 7px); top: 6.4vw; padding: 0 0 0 30px; width: 24vw; }
 .sl-stop i, .sl-concept__list i { position: absolute; left: 0; top: 0; z-index: 3; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--blue); background: #fff; box-shadow: 0 0 0 5px var(--bg); transition: border-color .45s, background .45s; }
 .sl-stop:nth-child(3) i { top: 5px; }

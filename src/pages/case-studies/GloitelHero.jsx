@@ -25,10 +25,10 @@ export default function GloitelHero() {
     const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
     const ctx = gsap.context(() => {
       gsap.set(face, { opacity: 0 })
-      gsap.from(light, { opacity: 0, scale: 1.08, transformOrigin: '78% 0%', duration: 3, ease: 'sine.out' })
+      gsap.from(light, { opacity: 0, scale: 1.08, transformOrigin: '78% 0%', duration: 1.8, ease: 'sine.out' })
       words = gsap.timeline({ paused: true })
-        .from(q('.gc-hero__title span'), { yPercent: 42, autoAlpha: 0, duration: 1.6, ease: 'power3.out', stagger: 0.16 }, 0)
-        .from(q('.gc-hero__what, .gc-hero__line, .gc-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 1, ease: 'power2.out', stagger: 0.08 }, 0.35)
+        .from(q('.gc-hero__title span'), { yPercent: 42, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09 }, 0)
+        .from(q('.gc-hero__what, .gc-hero__line, .gc-hero__facts > div'), { autoAlpha: 0, y: 10, duration: 0.65, ease: 'power2.out', stagger: 0.05 }, 0.2)
       /* leaving: the light lags, light and face go dark (the face never slides over the details), the name sinks a little and fades, as on the other pages */
       const scroll = { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true }
       gsap.to(q('.gc-hero__scene'), { y: () => el.offsetHeight * 0.1, ease: 'none', scrollTrigger: { ...scroll } })
@@ -39,9 +39,9 @@ export default function GloitelHero() {
     /* the head is already turning while it comes up. Without a canvas the finished picture comes up on its own */
     const dots = initGloitelFace(el, face, face.querySelector('img'))
     const up = Promise.race([dots.ready, wait(4000).then(() => false)]).then((ok) => {
-      if (alive) ctx.add(() => { gsap.to(face, { opacity: 1, duration: 1.8, ease: 'sine.inOut' }); if (ok) dots.form() })
+      if (alive) ctx.add(() => { gsap.to(face, { opacity: 1, duration: 1.2, ease: 'sine.inOut' }); if (ok) dots.form() })
     })
-    Promise.race([up, wait(1200)]).then(() => wait(450)).then(() => { if (alive) words.play() })
+    Promise.race([up, wait(700)]).then(() => wait(120)).then(() => { if (alive) words.play() })
     return () => { alive = false; dots.end(); ctx.revert() }
   }, [])
 

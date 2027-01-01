@@ -19,7 +19,6 @@ CustomEase.create('aoReveal', '.16,1,.3,1')
 export function initAnomalyMotion(root) {
   if (!root) return () => {}
   const $ = (s, el = root) => el.querySelector(s)
-  const $$ = (s, el = root) => [...el.querySelectorAll(s)]
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches
   const bar = document.querySelector('.ao-progress span')
 
@@ -41,11 +40,11 @@ export function initAnomalyMotion(root) {
        on scroll the ring keeps a slow quarter-turn and the text eases away ---------- */
     const heroImg = $('.ao-hero__img')
     gsap.timeline({ defaults: { ease: 'aoReveal' } })
-      .fromTo(heroImg, { scale: 1.3, rotation: -8, filter: 'brightness(.3)' }, { scale: 1, rotation: 0, filter: 'brightness(1)', duration: 2.8, clearProps: 'filter' }, 0)
-      .from('.ao-hero__line > span', { yPercent: 110, duration: 1.2, stagger: 0.1 }, 0.5)
-      .from('[data-hero]', { y: 14, opacity: 0, duration: 1, stagger: 0.1 }, 0.9)
-    gsap.to(heroImg, { rotation: 3, scale: 1.16, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.ao-hero', start: 'top top', end: 'bottom top', scrub: 0.6 } })
-    gsap.to('.ao-hero [data-hero]', { opacity: 0, y: -24, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.ao-hero', start: '20% top', end: '80% top', scrub: 0.6 } })
+      .fromTo(heroImg, { scale: 1.3, rotation: -8, filter: 'brightness(.3)' }, { scale: 1, rotation: 0, filter: 'brightness(1)', duration: 2.1, clearProps: 'filter' }, 0)
+      .from('.ao-hero__line > span', { yPercent: 110, duration: 0.9, stagger: 0.08 }, 0.15)
+      .from('[data-hero]', { y: 14, opacity: 0, duration: 0.7, stagger: 0.06 }, 0.4)
+    gsap.to(heroImg, { rotation: 3, scale: 1.16, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.ao-hero', start: 'top top', end: 'bottom top', scrub: 0.4 } })
+    gsap.to('.ao-hero [data-hero]', { opacity: 0, y: -24, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.ao-hero', start: '20% top', end: '80% top', scrub: 0.4 } })
     /* 02 overview */
     initOverviewMotion(root)
     /* 03 research */
@@ -66,14 +65,11 @@ export function initAnomalyMotion(root) {
     initNextMotion(root)
   }, root)
 
-  const refresh = () => ScrollTrigger.refresh()
-  const imgs = $$('img').filter((i) => !i.complete)
-  imgs.forEach((i) => i.addEventListener('load', refresh, { once: true }))
-  const t = setTimeout(refresh, 400)
+  /* every picture has its size in the markup, so a picture that arrives moves nothing; changes of height are measured in scrollReady.js */
+  const t = setTimeout(() => ScrollTrigger.refresh(true), 400)
 
   return () => {
     clearTimeout(t)
-    imgs.forEach((i) => i.removeEventListener('load', refresh))
     ctx.revert()
   }
 }

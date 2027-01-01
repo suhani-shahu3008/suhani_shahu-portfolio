@@ -52,12 +52,12 @@ export function playScene(frame, { box, start, come: first, steps, small }) {
     ScrollTrigger.create({ trigger: scene, start: 'top 96px', end: 'bottom top', toggleClass: { targets: frame, className: 'is-held' } })
 
     /* on its way up: the field grows to its full width, first lines draw */
-    const come = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'top 98%', end: () => `top ${top()}px`, scrub: 0.5, invalidateOnRefresh: true } })
+    const come = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: scene, start: 'top 98%', end: () => `top ${top()}px`, scrub: 0.3, invalidateOnRefresh: true } })
     come.fromTo(frame, { scale: 0.88, transformOrigin: '50% 0%' }, { scale: 1, duration: 1 }, 0)
-    first.forEach((b, i) => enter(come, of(b), 0.3 + i * 0.22, 0.45))
+    first.forEach((b, i) => enter(come, of(b), 0.12 + i * 0.18, 0.45))
 
     /* while it holds the screen */
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: move, scrollTrigger: { trigger: scene, start: () => `top ${top()}px`, end: () => `bottom ${top() + frame.offsetHeight}px`, scrub: 0.6, invalidateOnRefresh: true, onRefresh: resize } })
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: move, scrollTrigger: { trigger: scene, start: () => `top ${top()}px`, end: () => `bottom ${top() + frame.offsetHeight}px`, scrub: 0.4, invalidateOnRefresh: true, onRefresh: resize } })
     let at = 0
     steps.forEach(([place, groups, length], i) => {
       tl.to(view, { ...rect(phone ? small[i + 1] : place), duration: 0.55, ease: 'sine.inOut' }, at)
@@ -74,13 +74,13 @@ export function initResearchMotion(root) {
   if (!root) return undefined
   const mm = gsap.matchMedia(root)
   mm.add('(min-width: 1px)', () => {
-    gsap.utils.toArray('.is-now').forEach((el) => gsap.fromTo(el, { '--on': 0 }, { '--on': 1, duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }))
-    gsap.utils.toArray('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 97%', once: true } }))
+    gsap.utils.toArray('.is-now').forEach((el) => gsap.fromTo(el, { '--on': 0 }, { '--on': 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 100%', once: true } }))
+    gsap.utils.toArray('[data-rise]').forEach((el) => gsap.from(el, { y: 22, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 102%', once: true } }))
 
     /* A: the pin is the middle of the map */
     const map = root.querySelector('[data-map]'), front = root.querySelector('[data-front]')
-    gsap.fromTo(map.querySelector('img'), { scale: 1 }, { scale: 1.24, ease: 'none', scrollTrigger: { trigger: map, start: 'top 90%', end: 'bottom 10%', scrub: 0.6 } })
-    const lights = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: front, start: 'top bottom', end: 'top 42%', scrub: 0.5 } }).fromTo(front.querySelector('img'), { scale: 1.1, transformOrigin: '50% 0%' }, { scale: 1, duration: 1 }, 0)
+    gsap.fromTo(map.querySelector('img'), { scale: 1 }, { scale: 1.24, ease: 'none', scrollTrigger: { trigger: map, start: 'top 90%', end: 'bottom 10%', scrub: 0.4 } })
+    const lights = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: front, start: 'top bottom', end: 'top 54%', scrub: 0.4 } }).fromTo(front.querySelector('img'), { scale: 1.1, transformOrigin: '50% 0%' }, { scale: 1, duration: 1 }, 0)
     gsap.utils.toArray('[data-shade]').forEach((s, i) => { /* on, a short dip, on */
       const at = [0.2, 0.42, 0.62, 0.78][i]
       lights.fromTo(s, { opacity: 0.76 }, { opacity: 0.12, duration: 0.05 }, at).to(s, { opacity: 0.5, duration: 0.035 }, at + 0.05).to(s, { opacity: 0, duration: 0.09 }, at + 0.085)
@@ -89,9 +89,9 @@ export function initResearchMotion(root) {
     /* B */
     gsap.utils.toArray('[data-open]').forEach((f) => {
       const box = f.querySelector('.ag-pic'), cap = f.querySelector('figcaption')
-      gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 66%', scrub: 0.4 } })
+      gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 72%', scrub: 0.3 } })
         .fromTo(box, { clipPath: FROM[f.dataset.open] }, { clipPath: OPEN }, 0).fromTo(box.querySelector('img'), { scale: 1.16 }, { scale: 1 }, 0)
-      gsap.fromTo(cap, { clipPath: 'inset(0% 100% -20% 0%)' }, { clipPath: 'inset(0% 0% -20% 0%)', duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: cap, start: 'top 98%', once: true } })
+      gsap.fromTo(cap, { clipPath: 'inset(0% 100% -20% 0%)' }, { clipPath: 'inset(0% 0% -20% 0%)', duration: 0.5, ease: 'power2.out', scrollTrigger: { trigger: cap, start: 'top 102%', once: true } })
     })
   })
   return () => mm.revert()

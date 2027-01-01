@@ -75,7 +75,7 @@ const PROJECTS = [
     // TODO: website URL still to come — the button shows but has no link until it's set.
     website: null,
     tags: ['Logistics', 'Dashboard', 'Design System', 'UI/UX Design', 'Route Planner'],
-    image: '/case-studies/logistics-dashboard.png',
+    image: '/case-studies/logistics-dashboard.webp',
     layout: 'split',
   },
 ]
@@ -87,7 +87,7 @@ const FEATURED_REEL = [
   { id: 'reel-abandoned-gym', image: '/case-studies/the-abandoned-gym-after-the-flood.webp' },
   { id: 'reel-bharat-sanskriti', image: '/case-studies/bharat-sanskriti-website.webp' },
   { id: 'reel-gloitel-consulting', image: '/case-studies/gloitel-consulting-website-redesign.webp' },
-  { id: 'reel-speedline-couriers', image: '/case-studies/logistics-dashboard.png' },
+  { id: 'reel-speedline-couriers', image: '/case-studies/logistics-dashboard.webp' },
 ]
 
 const RAIL_SECTIONS = [

@@ -11,7 +11,7 @@ export function initSpatialMotion(root) {
   const $ = (s, el = sn) => el.querySelector(s)
   const $$ = (s, el = sn) => [...el.querySelectorAll(s)]
   const small = matchMedia('(max-width: 767px)').matches
-  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger, start, end, scrub: 0.5, invalidateOnRefresh: true } })
+  const scrub = (trigger, start, end) => gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger, start, end, scrub: 0.4, invalidateOnRefresh: true } })
   gsap.timeline({ scrollTrigger: { trigger: sn, start: 'top 55%', end: 'bottom 45%', toggleClass: { targets: sn, className: 'is-quiet' } } }) /* cursor trail */
 
   const stop = (tl, li, at) => {
@@ -25,8 +25,8 @@ export function initSpatialMotion(root) {
     if (end) tl.fromTo(end, { opacity: 0 }, { opacity: 1, duration: 0.2 }, at + 0.75)
   }
   $$('[data-row5]').forEach((row) => {
-    if (small) { $$('li', row).forEach((li) => stop(scrub(li, 'top 92%', 'top 46%'), li, 0)); return }
-    const tl = scrub(row, 'top 96%', () => `top ${Math.max(20, Math.round(100 - (row.offsetHeight / innerHeight) * 92))}%`)
+    if (small) { $$('li', row).forEach((li) => stop(scrub(li, 'top 100%', 'top 60%'), li, 0)); return }
+    const tl = scrub(row, 'top 100%', () => `top ${Math.max(30, Math.round(100 - (row.offsetHeight / innerHeight) * 80))}%`)
     const stops = $$('li', row), turn = row.nextElementSibling
     stops.forEach((li, i) => stop(tl, li, i))
     if (!turn?.matches('.ao-sn-turn')) return

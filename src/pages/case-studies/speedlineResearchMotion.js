@@ -89,6 +89,7 @@ export function initSpeedlineResearch(root) {
 
   /* Ananya's line: down from her photograph, past the empathy map (with a branch to its other three parts) and the insights, then into the curve of her day; on a narrow screen straight down to its last stage */
   const lay = () => {
+    if (!root.isConnected) return /* the page is being left: nothing to measure any more */
     const o = her.getBoundingClientRect(), mid = (el) => { const r = el.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2] }, dot = (el) => mid(q('.sl-dot', el))
     const tall = innerWidth <= 900, x = dot(stops[0])[0], parts = stops.filter((s) => s.dataset.stop).map(dot)
     from = face.getBoundingClientRect().bottom - o.top
@@ -108,7 +109,8 @@ export function initSpeedlineResearch(root) {
     ia.lay(); fl.lay(); draw()
   }
   const draw = () => {
-    const y = now.her, gone = y < from + fall ? y - from : fall + across * clamp((y - from - fall) / 300), side = clamp((y - branch[0]) / 220) * branch[1]
+    if (!root.isConnected) return
+    const y = now.her, gone = y < from + fall ? y - from : fall + across * clamp((y - from - fall) / 170), side = clamp((y - branch[0]) / 220) * branch[1]
     part(runA, long, gone); part(runB, Math.max(1, branch[1]), side)
     marks.forEach(([el, at, far]) => el.classList.toggle('is-ahead', y < at - 2 || side < far - 2))
     reach.forEach(([el, at, stage]) => { const ahead = gone < at - 4; el.classList.toggle('is-ahead', ahead); stage?.classList.toggle('is-ahead', ahead) })
@@ -121,13 +123,13 @@ export function initSpeedlineResearch(root) {
   const undo = []
   const ctx = gsap.context(() => {
     if (still) return
-    const small = innerWidth < 768, scrub = (trigger, start, end, more) => ({ trigger, start, end, scrub: 0.6, invalidateOnRefresh: true, ...more })
-    const once = (trigger, start = 'top 78%') => gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger, start, once: true } })
+    const small = innerWidth < 768, scrub = (trigger, start, end, more) => ({ trigger, start, end, scrub: 0.4, invalidateOnRefresh: true, ...more })
+    const once = (trigger, start = 'top 96%') => gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger, start } })
 
     /* the opening: the light comes up over the port as it comes forward, the console rises onto the grid */
     const port = q('[data-port]')
-    gsap.fromTo('.sl-port img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: scrub(port, 'top 100%', 'top 12%') }); gsap.fromTo('.sl-port img', { opacity: 0.22 }, { opacity: 1, ease: 'none', scrollTrigger: scrub(port, 'top 96%', 'top 46%') })
-    gsap.fromTo('[data-desk]', { rotateX: small ? 0 : 7, y: small ? 36 : 84, transformOrigin: '50% 0%' }, { rotateX: 0, y: 0, ease: 'none', scrollTrigger: scrub('[data-desk]', 'top 104%', 'top 56%') })
+    gsap.fromTo('.sl-port img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: scrub(port, 'top 100%', 'top 30%') }); gsap.fromTo('.sl-port img', { opacity: 0.22 }, { opacity: 1, ease: 'none', scrollTrigger: scrub(port, 'top 100%', 'top 62%') })
+    gsap.fromTo('[data-desk]', { rotateX: small ? 0 : 7, y: small ? 36 : 84, transformOrigin: '50% 0%' }, { rotateX: 0, y: 0, ease: 'none', scrollTrigger: scrub('[data-desk]', 'top 104%', 'top 66%') })
 
     /* the graphs play once; the shape and its number move together and always end on the exact figure */
     all('[data-chart]').forEach((el) => {
@@ -137,24 +139,24 @@ export function initSpeedlineResearch(root) {
         bars.forEach((e, i) => { const k = clamp(p * 1.5 - i * 0.14); e.style.transform = e.dataset.g === 'x' ? `scaleX(${k})` : `scaleY(${k})` })
         arcs.forEach((a) => a.c.setAttribute('stroke-dasharray', `${Math.max(0.01, a.on * (a.late ? Math.max(0, p * 2 - 1) : p))} ${a.off}`))
       }
-      undo.push(() => set(1)); set(0); gsap.to(o, { p: 1, duration: 1.7, ease: 'power2.out', onUpdate: () => set(o.p), onComplete: () => set(1), scrollTrigger: { trigger: el, start: 'top 72%', once: true } })
+      undo.push(() => set(1)); set(0); gsap.to(o, { p: 1, duration: 1, ease: 'power2.out', onUpdate: () => set(o.p), onComplete: () => set(1), scrollTrigger: { trigger: el, start: 'top 90%', once: true } })
     })
 
     /* interview 02: the light comes on over the parcels, and each answer fills as it is read */
     const parcels = q('[data-parcels]')
-    gsap.fromTo('[data-parcels] img', { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: scrub(parcels, 'top 96%', 'top 10%') }); gsap.fromTo(parcels, { '--night': 0.6 }, { '--night': 0, ease: 'none', scrollTrigger: scrub(parcels, 'top 90%', 'top 46%') })
-    all('.sl-two dd').forEach((el) => gsap.fromTo(el, { '--read': 0.1 }, { '--read': 1, ease: 'none', scrollTrigger: scrub(el, 'top 86%', 'top 60%') }))
+    gsap.fromTo('[data-parcels] img', { scale: 1.14 }, { scale: 1, ease: 'none', scrollTrigger: scrub(parcels, 'top 100%', 'top 30%') }); gsap.fromTo(parcels, { '--night': 0.6 }, { '--night': 0, ease: 'none', scrollTrigger: scrub(parcels, 'top 98%', 'top 60%') })
+    all('.sl-two dd').forEach((el) => gsap.fromTo(el, { '--read': 0.1 }, { '--read': 1, ease: 'none', scrollTrigger: scrub(el, 'top 97%', 'top 74%') }))
 
     /* the comparison: names open, then the two networks grow to their size; the four shared problems open in order */
     const two = all('[data-vs] section'), tl = once('[data-vs]')
-    two.forEach((s, i) => tl.fromTo(q('header span', s), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6 }, i * 0.15).fromTo(q('u i', s), { scaleX: 0 }, { scaleX: 1, duration: 1.1 }, 0.35 + i * 0.15))
-    gsap.fromTo('.sl-vs__same li', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power2.inOut', stagger: 0.12, scrollTrigger: { trigger: '.sl-vs__same', start: 'top 86%', once: true } })
+    two.forEach((s, i) => tl.fromTo(q('header span', s), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5 }, i * 0.07).fromTo(q('u i', s), { scaleX: 0 }, { scaleX: 1, duration: 0.75 }, 0.15 + i * 0.07))
+    gsap.fromTo('.sl-vs__same li', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.55, ease: 'power2.out', stagger: 0.06, scrollTrigger: { trigger: '.sl-vs__same', start: 'top 99%', once: true } })
 
-    /* Ananya opens from the left, then her line, the architecture and the flow are drawn where the eye is: 68% down the window */
-    once(face, 'top 76%').fromTo(face, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0).fromTo('[data-face] img', { scale: 1.12 }, { scale: 1, duration: 1.3, ease: 'power2.out' }, 0)
-    const read = (el, key, extra = 0) => gsap.fromTo(now, { [key]: 0 }, { [key]: () => el.offsetHeight + extra, ease: 'none', immediateRender: false, onUpdate: draw, scrollTrigger: scrub(el, 'top 68%', () => `bottom+=${extra} 68%`) })
+    /* Ananya opens from the left, then her line, the architecture and the flow are drawn where the eye is: 88% down the window */
+    once(face, 'top 98%').fromTo(face, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.out' }, 0).fromTo('[data-face] img', { scale: 1.12 }, { scale: 1, duration: 1, ease: 'power2.out' }, 0)
+    const read = (el, key, extra = 0) => gsap.fromTo(now, { [key]: 0 }, { [key]: () => el.offsetHeight + extra, ease: 'none', immediateRender: false, onUpdate: draw, scrollTrigger: scrub(el, 'top 88%', () => `bottom+=${extra} 88%`) })
     read(her, 'her', 20); read(q('[data-ia]'), 'ia', 10); read(q('[data-flow]'), 'flow', 120)
-    gsap.fromTo(now, { p: 0 }, { p: 1, ease: 'none', immediateRender: false, onUpdate: draw, scrollTrigger: scrub(q('[data-one]'), 'top 66%', small ? 'bottom 78%' : 'bottom 64%') })
+    gsap.fromTo(now, { p: 0 }, { p: 1, ease: 'none', immediateRender: false, onUpdate: draw, scrollTrigger: scrub(q('[data-one]'), 'top 82%', small ? 'bottom 90%' : 'bottom 80%') })
   }, root)
   return () => { ctx.revert(); undo.forEach((f) => f()); watch.disconnect() } /* the graphs go back to their finished state */
 }

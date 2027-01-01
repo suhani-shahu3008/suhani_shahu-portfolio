@@ -18,13 +18,13 @@ export function initFlowMotion(root) {
   if (matchMedia('(max-width: 1240px)').matches) {
     $$('.ao-ef-n, .ao-ef-d, .ao-ef-ch, .ao-ef-r').forEach((el) => {
       const line = el.matches('.ao-ef-d')
-      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%' } })
+      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 98%' } })
         .fromTo(el, line ? { scaleY: 0, transformOrigin: '50% 0%' } : { opacity: 0, y: 10 }, { ...(line ? { scaleY: 1 } : { opacity: 1, y: 0 }), duration: 0.45, ease: 'power2.out' })
     })
     return
   }
 
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: board, start: 'top 84%', end: 'top 24%', scrub: 0.6, invalidateOnRefresh: true } })
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: board, start: 'top 94%', end: 'top 36%', scrub: 0.4, invalidateOnRefresh: true } })
   $$('[data-k]', board).forEach((el) => {
     const k = +el.dataset.k
     if (el.matches('.ln')) tl.fromTo(el, { strokeDasharray: '1 2', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: +el.dataset.t || 0.6 }, k)

@@ -61,13 +61,13 @@ export default function LetsConnect({
         if (e.target === mast) {
           mast.classList.add('is-in')
           // once every letter has landed, drop the masks so nothing clips
-          doneTimer = setTimeout(() => mast.classList.add('is-done'), 1450 + letters * 32)
+          doneTimer = setTimeout(() => mast.classList.add('is-done'), 800 + letters * 18)
         } else {
-          e.target.style.setProperty('--d', `${k++ * 110}ms`)
+          e.target.style.setProperty('--d', `${k++ * 60}ms`)
           e.target.classList.add('is-in')
         }
       })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 })
+    }, { rootMargin: '0px 0px 4% 0px', threshold: 0 })
     io.observe(mast)
     rows.forEach((r) => io.observe(r))
     return () => { io.disconnect(); clearTimeout(doneTimer) }

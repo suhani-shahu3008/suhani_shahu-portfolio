@@ -9,22 +9,6 @@ export default function CaseStudiesFeatured({ projects }) {
   const stageRef = useRef(null)
   const featured = projects
 
-  useEffect(() => {
-    featured.forEach((p) => {
-      const link = document.createElement('link')
-      link.rel = 'preload'
-      link.as = 'image'
-      link.href = p.image
-      link.dataset.csFeaturedPreload = 'true'
-      document.head.appendChild(link)
-    })
-    return () => {
-      document
-        .querySelectorAll('link[data-cs-featured-preload="true"]')
-        .forEach((l) => l.remove())
-    }
-  }, [])
-
   // Scroll-driven pin + progressive scale. Which image is showing is
   // handled separately below, on its own timer — not tied to scroll.
   useEffect(() => {
@@ -70,7 +54,12 @@ export default function CaseStudiesFeatured({ projects }) {
         stage.style.top = `${rect.height - vh}px`
       }
 
-      const scale = 0.42 + easeOut(p) * (1.85 - 0.42)
+      // The card already grows while the reel is still coming up, so the first
+      // thing that arrives is never a small picture in an empty screen; the
+      // pinned part then carries on from that size to the same full size.
+      const entry = Math.min(1, Math.max(0, 1 - rect.top / vh))
+      const arrived = 0.42 + entry * 0.34
+      const scale = arrived + easeOut(p) * (1.85 - arrived)
 
       stage.style.setProperty('--p', p)
       stage.style.setProperty('--scale', scale)
@@ -137,7 +126,7 @@ export default function CaseStudiesFeatured({ projects }) {
               style={{ '--op': `var(--o${i + 1})` }}
               aria-hidden="true"
             >
-              <img src={p.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+              <img src={p.image} alt="" loading="eager" fetchPriority={i === 0 ? 'high' : 'auto'} />
             </div>
           ))}
         </div>

@@ -76,7 +76,7 @@ html.ao-on, html.ao-on body, html.ao-on #root { overflow-x: clip; }
 .ao-hero { --pad: clamp(20px, 3.4vw, 56px); /* same side padding as the nav */
   position: relative; height: 100svh; min-height: 680px; overflow: hidden; isolation: isolate; background: var(--bg); }
 .ao-hero__stage { position: absolute; z-index: -2; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.ao-hero__img { flex: none; height: 84% !important; width: auto !important; max-width: none !important; aspect-ratio: 16 / 9; object-fit: cover; transform-origin: 50% 48%;
+.ao-hero__img { flex: none; height: 84% !important; width: auto !important; max-width: none !important; aspect-ratio: 33 / 10; /* the sky of the render is carried on to both sides, so no screen sees its edges */ object-fit: cover; transform-origin: 50% 48%;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 76%, transparent 96%), linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 76%, transparent 96%), linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
