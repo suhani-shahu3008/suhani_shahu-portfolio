@@ -33,20 +33,22 @@ export function initAboutMotion(root) {
     })
   }
 
-  // heap: drop pills one by one onto a height map so they really stack
-  function heap(box, pills, tries = 14) {
+  // heap: stack the pills on a height map; each keeps the whole of its tilted box to itself, so no name is covered
+  function heap(box, pills, tries = 24) {
     const lay = () => {
       const W = box.clientWidth, cols = new Array(Math.ceil(W / 4) + 1).fill(0)
       let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
       let top = 0
       pills.forEach((p) => {
         const w = p.offsetWidth, h = p.offsetHeight
-        const baseAt = (x) => { let m = 0; for (let i = Math.floor(x / 4), e = Math.min(cols.length - 1, Math.ceil((x + w) / 4)); i <= e; i++) m = Math.max(m, cols[i]); return m }
+        const r = (rnd() - 0.5) * 8, sin = Math.abs(Math.sin(r * Math.PI / 180))
+        const bw = w + h * sin, bh = h + w * sin
+        const baseAt = (x) => { let m = 0; for (let i = Math.floor(x / 4), e = Math.min(cols.length - 1, Math.ceil((x + bw) / 4)); i <= e; i++) m = Math.max(m, cols[i]); return m }
         let x = 0, base = Infinity
-        for (let t = 0; t < tries; t++) { const cx = Math.round(rnd() * Math.max(0, W - w)), cb = baseAt(cx); if (cb < base) { base = cb; x = cx } }
-        for (let i = Math.floor(x / 4), e = Math.min(cols.length - 1, Math.ceil((x + w) / 4)); i <= e; i++) cols[i] = base + h * 0.92
-        p._x = x; p._y = base; p._r = (rnd() - 0.5) * 16
-        top = Math.max(top, base + h)
+        for (let t = 0; t < tries; t++) { const cx = Math.round(rnd() * Math.max(0, W - bw)), cb = baseAt(cx); if (cb < base) { base = cb; x = cx } }
+        for (let i = Math.floor(x / 4), e = Math.min(cols.length - 1, Math.ceil((x + bw) / 4)); i <= e; i++) cols[i] = base + bh + 6
+        p._x = x + (bw - w) / 2; p._y = base + (bh - h) / 2; p._r = r
+        top = Math.max(top, base + bh)
       })
       box.style.height = top + 40 + 'px'
       pills.forEach((p) => { p.style.left = p._x + 'px'; p.style.bottom = p._y + 'px'; p.style.setProperty('--r', p._r + 'deg') })
@@ -55,48 +57,82 @@ export function initAboutMotion(root) {
     return lay
   }
 
-  // tool balls: one small hand-written simulation in a long tray
+  // tool balls: they drop in one after another, settle, and can be picked up and thrown; logos and names stay upright
   function balls(box, els) {
-    const R = (a, b) => a + Math.random() * (b - a)
-    const sim = { on: false, mx: -999, my: -999, gx: 0, gy: 0.35 }
-    const B = els.map((el) => ({ el, r: 0, x: 0, y: 0, vx: 0, vy: 0 }))
+    const R = (a, b) => a + Math.random() * (b - a), clamp = gsap.utils.clamp
+    const B = els.map((el) => ({ el, r: 0, x: 0, y: 0, vx: 0, vy: 0, a: 0, wait: 0 }))
+    const still = () => { box.classList.add('still') }
+    if (REDUCE) { still(); return }
+    let on_ = false, calm = 0, held = null, grab = null
+    const wake = () => { calm = 0 }
+    const put = (b) => { b.el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) rotate(${b.a.toFixed(2)}deg)` }
     const reset = () => {
       const W = box.clientWidth
-      B.forEach((b, i) => { b.r = b.el.offsetWidth / 2; b.x = R(b.r, W - b.r); b.y = -R(60, 900) - i * 40; b.vx = R(-2, 2); b.vy = 0 })
+      const order = gsap.utils.shuffle(B.map((_, i) => i))
+      const r0 = B[0].el.offsetWidth / 2, cols = Math.max(1, Math.floor(W / (r0 * 2 + 6)))
+      order.forEach((i, k) => {
+        const b = B[i]; b.r = b.el.offsetWidth / 2
+        const cell = W / cols
+        b.x = clamp(b.r, W - b.r, cell * ((k * 2 + (k / cols | 0)) % cols + 0.5) + R(-12, 12))
+        b.y = -b.r - 4; b.vx = R(-1.2, 1.2); b.vy = 0; b.a = 0; b.wait = k * 5
+        put(b)
+      })
+      held = null; wake()
     }
-    const still = () => { const W = box.clientWidth; let x = 0, y = 0; B.forEach((b) => { b.r = b.el.offsetWidth / 2; if (x + b.r * 2 > W) { x = 0; y += b.r * 2 + 10 } b.el.style.transform = `translate(${x}px, ${y}px)`; x += b.r * 2 + 10 }) }
-    if (REDUCE) { box.classList.add('still'); still(); return }
-    reset()
     const step = () => {
-      if (!sim.on) return
-      const W = box.clientWidth, H = box.clientHeight
-      for (let k = 0; k < 2; k++) {
-        B.forEach((b) => {
-          b.vx += sim.gx; b.vy += sim.gy; b.vx *= 0.995; b.vy *= 0.995
-          const dx = b.x - sim.mx, dy = b.y - sim.my, d = Math.hypot(dx, dy)
-          if (d < 120 && d > 0) { const f = (120 - d) / 120 * 1.6; b.vx += dx / d * f; b.vy += dy / d * f }
-          b.x += b.vx / 2; b.y += b.vy / 2
-          if (b.y > H - b.r) { b.y = H - b.r; b.vy *= -0.45; b.vx *= 0.92 }
-          if (b.x < b.r) { b.x = b.r; b.vx *= -0.6 }
-          if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -0.6 }
+      if (!on_ || calm > 50) return
+      const W = box.clientWidth, H = box.clientHeight, N = 3
+      let fast = 0
+      const live = B.filter((b) => !(b.wait > 0 && b.wait--))
+      for (let k = 0; k < N; k++) {
+        live.forEach((b) => {
+          if (b === held) return
+          b.vy += 0.7 / N; b.vx *= 0.996; b.vy *= 0.996
+          b.x += b.vx / N; b.y += b.vy / N
+          if (b.y > H - b.r) { b.y = H - b.r; b.vy = b.vy > 2 ? -b.vy * 0.36 : 0; b.vx *= 0.94 }
+          if (b.x < b.r) { b.x = b.r; b.vx *= -0.5 }
+          if (b.x > W - b.r) { b.x = W - b.r; b.vx *= -0.5 }
         })
-        for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
-          const a = B[i], b = B[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), m = a.r + b.r
+        for (let pass = 0; pass < 2; pass++) for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+          const a = live[i], b = live[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), m = a.r + b.r + 2
           if (d > 0 && d < m) {
-            const nx = dx / d, ny = dy / d, ov = (m - d) / 2
-            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov
+            const nx = dx / d, ny = dy / d, ov = m - d, wa = a === held ? 0 : b === held ? 1 : 0.5
+            a.x -= nx * ov * wa; a.y -= ny * ov * wa; b.x += nx * ov * (1 - wa); b.y += ny * ov * (1 - wa)
             const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny
-            if (rv < 0) { const imp = -rv * 0.85; a.vx -= imp * nx / 2; a.vy -= imp * ny / 2; b.vx += imp * nx / 2; b.vy += imp * ny / 2 }
+            if (rv < 0) { const imp = -rv * 1.25; a.vx -= imp * nx * wa; a.vy -= imp * ny * wa; b.vx += imp * nx * (1 - wa); b.vy += imp * ny * (1 - wa) }
           }
         }
       }
-      B.forEach((b) => { b.el.style.transform = `translate(${b.x - b.r}px, ${b.y - b.r}px) rotate(${(b.x + b.y) * 1.1}deg)` })
+      live.forEach((b) => {
+        b.x = clamp(b.r, W - b.r, b.x); b.y = Math.min(b.y, H - b.r)
+        const move = Math.hypot(b.x - (b.px ?? 0), b.y - (b.py ?? 0)); b.px = b.x; b.py = b.y; fast = Math.max(fast, move)
+        b.a += (clamp(-12, 12, b.vx * 2.4) - b.a) * 0.12
+        if (move < 0.08) b.a *= 0.9
+        put(b)
+      })
+      calm = !held && live.length === B.length && fast < 0.12 ? calm + 1 : 0
     }
+    reset()
     tick(step)
-    on(box, 'pointermove', (e) => { const r = box.getBoundingClientRect(); sim.mx = e.clientX - r.left; sim.my = e.clientY - r.top })
-    on(box, 'pointerleave', () => { sim.mx = sim.my = -999 })
-    on(box, 'pointerdown', () => B.forEach((b) => { b.vy -= R(6, 11); b.vx += R(-4, 4) }))
-    ScrollTrigger.create({ trigger: box, start: 'top 90%', end: 'bottom top', refreshPriority: -1, onToggle: (s) => { sim.on = s.isActive }, onEnter: reset })
+    const at = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
+    const hop = () => { B.forEach((b) => { b.vy -= R(7, 13); b.vx += R(-4, 4) }); wake() }
+    on(box, 'pointerdown', (e) => {
+      const el = e.target.closest('.tb')
+      if (!el || e.pointerType === 'touch') return hop()
+      held = B.find((b) => b.el === el); const [x, y] = at(e)
+      grab = { x: held.x - x, y: held.y - y }; held.vx = held.vy = 0
+      el.classList.add('is-held'); box.setPointerCapture(e.pointerId); wake(); e.preventDefault()
+    })
+    on(box, 'pointermove', (e) => {
+      if (!held) return
+      const [x, y] = at(e), nx = clamp(held.r, box.clientWidth - held.r, x + grab.x), ny = clamp(held.r, box.clientHeight - held.r, y + grab.y)
+      held.vx = clamp(-22, 22, nx - held.x); held.vy = clamp(-22, 22, ny - held.y); held.x = nx; held.y = ny; wake()
+    })
+    const drop = () => { if (!held) return; held.el.classList.remove('is-held'); held = null; wake() }
+    on(box, 'pointerup', drop); on(box, 'pointercancel', drop)
+    on(window, 'resize', wake)
+    ScrollTrigger.create({ trigger: box, start: 'top 85%', end: 'bottom top', refreshPriority: -1, onToggle: (s) => { on_ = s.isActive; wake() }, onEnter: reset })
+    return () => { box.scrollLeft = 0; reset() }
   }
 
   // masked line reveal (base layer)
@@ -123,7 +159,8 @@ export function initAboutMotion(root) {
   const ctx = gsap.context(() => {
     if (REDUCE) { $('.hx').classList.add('is-in'); balls($('.w2-tray'), $$('.w2-tray .tb')); return }
     heap($('.d1-heap'), pills)
-    balls($('.w2-tray'), $$('.w2-tray .tb'))
+    const again = balls($('.w2-tray'), $$('.w2-tray .tb'))
+    on($('[data-replay="tools"]'), 'click', again)
   }, root)
 
   // Life: muted videos, loaded only when the file is really there; tap toggles the caption
@@ -208,10 +245,12 @@ export function initAboutMotion(root) {
     }
     const eio = gsap.parseEase('power2.inOut'), eout = gsap.parseEase('power1.out')
     const P = { p: 0 }
+    // the hero owns the photo again: drop everything only the hand-off sets (a leftover x showed as a black strip)
+    const release = () => { px.style.clipPath = ''; gsap.set(img, { x: 0 }); swap(false) }
     const apply = () => {
       if (!HX) return
       // the hero still owns the photo: re-render it so nothing written here stays behind
-      if (HXTL && HXTL.progress() < 1) { px.style.clipPath = ''; swap(false); HXTL.render(HXTL.totalTime(), true, true); return }
+      if (HXTL && HXTL.progress() < 1) { release(); HXTL.render(HXTL.totalTime(), true, true); return }
       if (P.p > 0) target()
       if (!T) return
       const p = P.p, e = eio(p), y0 = -HX.H * 0.1
@@ -224,6 +263,8 @@ export function initAboutMotion(root) {
     swap(false)
     // both scrubs can finish in the same frame: once the hero lets go, apply the hand-off again
     HXTL.eventCallback('onComplete', apply)
+    // scrolling back up, the hand-off can stop updating before it reaches zero, so the hero releases it too
+    HXTL.eventCallback('onUpdate', () => { if (HXTL.progress() < 1 && gsap.getProperty(img, 'x') !== 0) release() })
     gsap.to(P, { p: 1, ease: 'none', onUpdate: apply, scrollTrigger: { trigger: '.d1-story-grid', start: 'top bottom', end: 'top 14%', scrub: 1.2, onRefresh: () => { target(); if (P.p > 0) apply() } } })
 
     /* 3 · EXPERIENCE: reading band, meter, rows from alternating sides */
@@ -255,7 +296,9 @@ export function initAboutMotion(root) {
     /* 6 · SKILLS: pills tumble into the heap once */
     const R = gsap.utils.random
     gsap.set(pills, { rotation: (i, p) => p._r, opacity: 0 })
-    ScrollTrigger.create({ trigger: '.d1-heap', start: 'top 75%', once: true, onEnter: () => gsap.fromTo(pills, { y: () => -innerHeight * 0.9, rotation: () => R(-90, 90), opacity: 0 }, { y: 0, rotation: (i, p) => p._r, opacity: 1, duration: 1.2, ease: 'bounce.out', stagger: 0.07 }) })
+    const tumble = () => gsap.fromTo(pills, { y: () => -innerHeight * 0.9, rotation: () => R(-90, 90), opacity: 0 }, { y: 0, rotation: (i, p) => p._r, opacity: 1, duration: 1.2, ease: 'bounce.out', stagger: 0.07, overwrite: true })
+    ScrollTrigger.create({ trigger: '.d1-heap', start: 'top 75%', once: true, onEnter: tumble })
+    on($('[data-replay="skills"]'), 'click', tumble)
 
     /* 8 · LIFE: cards come in from the left, below and right; videos play once settled */
     const vids = lifeCards.map((x) => x.querySelector('video'))

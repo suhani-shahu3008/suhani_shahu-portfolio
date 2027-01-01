@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
+import Button from '../components/Button'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import LetsConnect from '../components/LetsConnect'
 import SiteRail from '../components/SiteRail'
-import Button from '../components/Button'
 import GrainField from '../components/GrainField'
 import { DownloadIcon } from '../../packages/design-system/src/index.js'
 import { initAboutMotion } from './about/aboutMotion'
@@ -58,14 +58,19 @@ const SKILLS = [
 ]
 
 // the site's own tool icons (public/tools)
+// logos are the makers' own app icons; nothing here is drawn by hand
 const TOOLS = [
-  { n: 'Figma', i: 'figma.svg' }, { n: 'Figma Make / Figma Agent', i: 'figma-make.svg' },
-  { n: 'Adobe Illustrator', i: 'illustrator.svg' }, { n: 'Adobe Photoshop', i: 'photoshop.svg' },
-  { n: 'Adobe After Effects', i: 'after-effects.svg' }, { n: 'Adobe Firefly', i: 'firefly.svg' },
-  { n: 'Framer', i: '' }, { n: 'Blender', i: 'blender.svg' }, { n: 'Unity', i: '' },
-  { n: 'Canva', i: 'canva.png' }, { n: 'Claude Code / Claude Design', i: 'claude.svg' },
-  { n: 'Antigravity / Vibe Code', i: 'antigravity.svg' }, { n: 'ChatGPT / Codex', i: 'chatgpt.svg' },
+  { n: 'Figma', i: 'app/figma.webp' }, { n: 'Figma Make / Figma Agent', i: 'app/figma.webp' },
+  { n: 'Adobe Illustrator', i: 'app/illustrator.webp' }, { n: 'Adobe Photoshop', i: 'app/photoshop.webp' },
+  { n: 'Adobe After Effects', i: 'app/after-effects.webp' }, { n: 'Adobe Firefly', i: 'firefly.svg' },
+  { n: 'Framer', i: 'app/framer.webp' }, { n: 'Blender', i: 'app/blender.webp' }, { n: 'Unity', i: 'app/unity.webp' },
+  { n: 'Canva', i: 'canva.png' }, { n: 'Claude Code / Claude Design', i: 'app/claude.webp' },
+  { n: 'Antigravity / Vibe Code', i: 'app/antigravity.webp' }, { n: 'ChatGPT / Codex', i: 'app/chatgpt.webp' },
 ]
+const Replay = ({ what }) => (
+  <Button variant="secondary" size="sm" data-replay={what} aria-label={`Replay the ${what} animation`}
+    icon={<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>}>Replay</Button>
+)
 
 // her videos go in public/videos/life/; until then each card shows a labelled placeholder
 const LIFE = [
@@ -221,18 +226,18 @@ export default function About() {
 
         {/* 6 · Skills & Expertise */}
         <section className="d1-sk" id="skills">
-          <div className="d1-head"><Label num="06">Skills &amp; Expertise</Label></div>
+          <div className="d1-head ab-replay-head"><Label num="06">Skills &amp; Expertise</Label><Replay what="skills" /></div>
           <div className="d1-heap">{SKILLS.map((s) => <span className="pill" key={s}>{s}</span>)}</div>
         </section>
 
         {/* 7 · Tools & Software */}
         <section className="w2-tools" id="tools">
-          <div className="w2-hd"><Label num="07">Tools &amp; Software</Label></div>
+          <div className="w2-hd ab-replay-head"><Label num="07">Tools &amp; Software</Label><Replay what="tools" /></div>
           <div className="w2-tray">
             {TOOLS.map((t) => (
               <span className="tb" title={t.n} key={t.n}>
-                {t.i ? <img src={`/tools/${t.i}`} alt={t.n} /> : <b>{t.n[0]}</b>}
-                <small>{t.n.split(' / ')[0]}</small>
+                {t.i ? <img src={`/tools/${t.i}`} alt="" draggable="false" /> : <b>{t.n.slice(0, 2)}</b>}
+                <small>{t.n}</small>
               </span>
             ))}
           </div>
