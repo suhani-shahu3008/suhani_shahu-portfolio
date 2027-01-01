@@ -47,7 +47,7 @@ export function GloitelNext() {
         <p className="go-k">Next project</p>
         <h2 className="go-h" id="gc-next-title"><span>{NEXT.title[0]}</span> <span>{NEXT.title[1]}</span></h2>
         <p className="go-p">{NEXT.desc}</p>
-        <div><Button as="a" href={NEXT.to} variant="secondary" size="lg" iconTrailing={<Arrow />}>Explore Project</Button></div>
+        <div><Button as="a" href={NEXT.to} variant="primary" size="lg" iconTrailing={<Arrow />}>Explore Project</Button></div>
       </div>
     </section>
   )
