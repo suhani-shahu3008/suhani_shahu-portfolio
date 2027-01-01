@@ -1,0 +1,97 @@
+/* 04 · Micro interactions and animations. The columns, type and lines of section 02 (.go-row, .go-k, .go-h, .go-p, .go-win).
+   Every animated element is written here in its finished state; the motion file sets the "before". All type in Avenir, DM Sans only inside her design. */
+.gc-ix { --soft: rgba(243, 246, 255, .84); --hair: rgba(214, 226, 255, .28); --gap: 32px; --air: clamp(96px, 10.4vw, 208px); --mid: clamp(84px, 9vw, 176px); position: relative; overflow-x: clip; padding: clamp(40px, 4vw, 80px) 0 var(--air); background: var(--bg);
+  --gentle: linear(0, .037 4%, .127 8%, .24 12%, .361 16%, .479 20%, .587 24%, .682 28%, .763 32%, .829 36%, .881 40%, .921 44%, .951 48%, .989 56%, 1.008 65%, 1.013 75%, 1.008 88%, 1); }
+.gc-ix :where(ul, ol, li, dl, dd) { margin: 0; padding: 0; list-style: none; } .gc-ix em { font-style: normal; color: var(--blue); }
+.gc-ix img { display: block; width: 100%; height: auto; max-width: none; }
+.gc-ix button { -webkit-tap-highlight-color: transparent; } .gc-ix button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+.gi-top { align-items: end; } .gi-top__k { grid-column: 1 / 13; padding-top: 16px !important; margin-bottom: clamp(26px, 2.7vw, 50px) !important; border-top: 1px solid var(--hair); }
+.gi-top .go-h { grid-column: 1 / 9; } .gi-top .go-p { grid-column: 9 / 13; padding-bottom: .35em; }
+/* the name of a component, one line about it, and how it behaves */
+.gi-about { grid-column: 1 / 5; } .gc .gi-about h3 { font-weight: 500; font-size: clamp(25px, 2.3vw, 44px); line-height: 1.16; letter-spacing: -.016em; } .gc .gi-about .go-p { margin-top: clamp(10px, .9vw, 17px); }
+.gi-about dl { margin-top: clamp(24px, 2.4vw, 46px); } .gi-about dl > div { display: flex; justify-content: space-between; gap: 20px; padding: clamp(10px, .84vw, 16px) 0; border-top: 1px solid var(--hair); font-size: clamp(14px, 1.06vw, 19px); line-height: 1.45; } .gi-about dt { color: var(--soft); } .gi-about dd { font-weight: 500; text-align: right; }
+.gi-head { margin-top: var(--mid); } .gi-head .gi-about { grid-column: 1 / 13; display: grid; grid-template-columns: subgrid; align-items: baseline; } .gi-head h3 { grid-column: 1 / 6; } .gi-head .go-p { grid-column: 6 / 13; margin: 0 !important; }
+
+/* the same component twice, at rest and in its other state: the second comes in over the first in the time set in Figma.
+   The first only leaves once it is covered, so words that both share never turn dim on the way */
+.gi-two { position: relative; flex: none; display: block; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); padding: 0; border: 0; border-radius: calc(6.4 * var(--u)); background: none; cursor: pointer; }
+.gi-two img { position: absolute; inset: 0; height: 100%; } .gi-card { position: relative; } .gi-card > :nth-child(2) { position: absolute; inset: 0; }
+.gi-two > :first-child, .gi-card > :first-child { transition: opacity .1s linear; } .gi-two > :nth-child(2), .gi-card > :nth-child(2) { opacity: 0; transition: opacity var(--t, 1.02s) var(--gentle); }
+.gi-two:is([aria-pressed='true'], [aria-selected='true'], [aria-expanded='true'], .is-lit) > :first-child, .gi-card.is-lit > :first-child { opacity: 0; transition: opacity calc(var(--t, 1.02s) * .35) linear calc(var(--t, 1.02s) * .6); } .gi-two:is([aria-pressed='true'], [aria-selected='true'], [aria-expanded='true'], .is-lit) > :nth-child(2), .gi-card.is-lit > :nth-child(2) { opacity: 1; }
+@media (hover: hover) { .gi-card:hover > :first-child { opacity: 0; transition: opacity .36s linear .61s; } .gi-card:hover > :nth-child(2) { opacity: 1; } }
+
+/* ---------- the light of the label ---------- */
+.gi-light { display: grid; place-items: center; height: clamp(250px, 33vw, 640px); margin: clamp(40px, 4.2vw, 80px) var(--p) 0; } .gc-ix .gi-light > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 100% 0; opacity: .5; }
+.gi-tag { --u: clamp(2px, .3vw, 5.8px); position: relative; width: calc(128.2 * var(--u)); height: calc(40 * var(--u)); border-radius: calc(6.4 * var(--u)); background: rgb(16 24 40 / .5); box-shadow: 0 0 calc(40 * var(--u)) rgb(21 72 230 / .6); } .gc-ix .gi-tag img { position: absolute; inset: 0; height: 100%; }
+.gi-light .gi-tag { background: rgb(8 12 25 / .78); }
+/* the border, 2 wide, is a window on the gradient behind it */
+.gi-tag i { --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128.2 40'%3E%3Crect x='1' y='1' width='126.2' height='38' rx='5.4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); position: absolute; inset: 0; overflow: hidden; background: rgb(74 85 101 / .3); -webkit-mask: var(--ring) 0 0 / 100% 100% no-repeat; mask: var(--ring) 0 0 / 100% 100% no-repeat; }
+.gi-tag b { position: absolute; left: calc(-27.4 * var(--u)); top: calc(-69.46 * var(--u)); width: calc(188.454 * var(--u)); aspect-ratio: 1; transform: var(--m, matrix(.680801, -.752273, .5028, .535625, 0, 0)); background: conic-gradient(from 90deg, rgb(72 84 105 / .3242) 0deg, #1447e6 31.39deg, rgb(71 84 107 / .3337) 71.02deg, rgb(74 85 101 / .3) 358.876deg, rgb(72 84 105 / .3242) 360deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .gi-tag:not(.gi-tag--still) b { animation: gi-travel 2.4s linear infinite paused; will-change: transform; } .gi-steps li { animation: gi-turn 2.4s linear infinite paused; } .gi-steps li:nth-child(2) { animation-delay: -1.8s; } .gi-steps li:nth-child(3) { animation-delay: -1.2s; } .gi-steps li:nth-child(4) { animation-delay: -.6s; }
+  /* it only runs while it can be seen */
+  .gc-ix.is-light :is(.gi-tag b, .gi-steps li) { animation-play-state: running; }
+}
+@keyframes gi-travel { 0%, 100% { transform: matrix(.680801, -.752273, .5028, .535625, 0, 0); } 25% { transform: matrix(.940552, -.288636, .192917, .739987, 0, 0); } 50% { transform: matrix(-.95731, .670455, -.448114, -.753171, 0, 0); } 75% { transform: matrix(-1.1626, .188636, -.12608, -.914683, 0, 0); } }
+@keyframes gi-turn { 0%, 100% { opacity: 1; } 25%, 75% { opacity: .34; } }
+.gi-steps { margin-top: clamp(30px, 3vw, 56px); align-items: start; } .gi-steps ol { grid-column: 6 / 13; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(14px, 1.7vw, 32px); container-type: inline-size; }
+.gi-steps .gi-tag { --u: calc((100cqw - 3 * clamp(14px, 1.7vw, 32px)) / 512.8); box-shadow: 0 0 calc(26 * var(--u)) rgb(21 72 230 / .45); } .gi-steps li p { margin-top: clamp(18px, 1.7vw, 32px); font-size: clamp(14px, 1.06vw, 19px); color: var(--soft); } .gi-steps li p b { margin-right: .5em; font-weight: 500; color: var(--copy); }
+
+/* ---------- buttons ---------- */
+.gi-tries { --u: clamp(1.7px, .15vw, 2.9px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(28px, 2.8vw, 54px) var(--p) 0 !important; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.gi-tries li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 0 clamp(14px, 1.7vw, 32px) clamp(16px, 1.5vw, 28px); } .gi-tries li + li { border-left: 1px solid var(--hair); } .gi-tries li:nth-child(3) { --u: clamp(1.25px, .112vw, 2.2px); }
+.gi-tries li:nth-child(3) .gi-two { border-radius: 50%; } .gi-try { grid-column: 1 / 3; display: grid; place-items: center; height: clamp(190px, 18.4vw, 360px); } .gi-tries p { font-size: clamp(14px, 1.06vw, 19px); line-height: 1.45; color: var(--soft); } .gi-tries p b { display: block; font-weight: 500; color: var(--copy); }
+.gi-tries .gi-now { align-self: end; transition: color .4s ease; } .gi-now[data-on='true'] { color: var(--blue); }
+.gi-filters { margin-top: clamp(26px, 2.6vw, 50px); align-items: center; } .gi-filters p { grid-column: 1 / 4; } .gi-filters > div { --u: clamp(1px, .0765vw, 1.47px); grid-column: 4 / 13; display: flex; flex-wrap: wrap; gap: calc(11 * var(--u)); }
+
+/* ---------- menu ---------- */
+.gi-side { margin-top: var(--mid); align-items: center; } .gi-side > :nth-child(2) { grid-column: 5 / 13; } .gi-side .gi-about { padding-right: clamp(0px, 2vw, 40px); }
+.gi-nav { container-type: inline-size; background: #02040f; } .gi-bar { --u: calc(100cqw / 500); display: flex; gap: calc(20 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)) 0; border-bottom: 1px solid rgb(214 226 255 / .14); } .gi-bar .gi-two:focus-visible { outline-offset: -6px; }
+.gi-menus { --u: calc(100cqw / 500); position: relative; height: calc(236 * var(--u)); margin: calc(14 * var(--u)) calc(16 * var(--u)) 0; }
+.gi-menu { position: absolute; inset: 0; display: flex; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(-6%); transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; } .gi-menu.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease, transform 1.02s var(--gentle), visibility 0s; }
+.gi-menu > div { position: relative; width: calc(var(--w) * var(--u)); height: calc(220 * var(--u)); } .gi-menu > div + div { width: calc(var(--w) * var(--u)); }
+/* the whole column in blue, exactly over the white one; each heading and link is a window on it */
+.gi-menu i { position: absolute; inset: 0; opacity: 0; background: #1447e6; -webkit-mask: var(--src) 0 0 / 100% 100% no-repeat; mask: var(--src) 0 0 / 100% 100% no-repeat; mask-mode: luminance; cursor: pointer; transition: opacity 1.02s var(--gentle); } .gi-menu i.is-lit { opacity: 1; }
+@media (hover: hover) { .gi-menu i:hover { opacity: 1; } }
+
+/* ---------- cards: both columns have the same height, from the proportions of the cards ---------- */
+.gi-cards { container-type: inline-size; display: grid; grid-template-columns: 35.2fr 63.01fr; column-gap: 1.79%; margin: clamp(28px, 2.8vw, 54px) var(--p) 0; } .gi-cards > div:last-child { display: flex; flex-direction: column; justify-content: space-between; }
+
+/* ---------- questions: shut 78 high, open 146 or 170, at a width of 656. The list keeps the height it has with one open, so nothing below it moves ---------- */
+.gi-faq { --row: calc(100cqw / 656); --sp: clamp(10px, .97vw, 18px); container-type: inline-size; } .gi-faq::after { content: ''; display: block; } .gi-side--faq { align-items: start; }
+.gi-faq li { height: calc(78 * var(--row)); overflow: hidden; border-radius: calc(24 * var(--row)); transition: height 1.02s var(--gentle); } .gi-faq li.is-open { height: calc(var(--open) * var(--row)); } .gi-faq li + li { margin-top: var(--sp); }
+.gi-faq button { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; padding: 0; border: 0; border-radius: calc(24 * var(--row)); background: none; cursor: pointer; } .gc-ix .gi-faq button:focus-visible { outline-offset: -2px; }
+.gi-faq picture { position: absolute; inset: 0 0 auto; transition: opacity .1s linear; } .gi-faq .is-open picture { opacity: 0; transition: opacity .2s linear .4s; } .gi-faq picture + picture { opacity: 0; transition: opacity .55s ease; } .gi-faq .is-open picture + picture { opacity: 1; transition: opacity .55s ease; }
+
+.gi-alerts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.79vw, 34px); margin: clamp(28px, 2.8vw, 54px) var(--p) 0; }
+
+/* ---------- tabs: the panel is 36 of padding and one or two rows of tools, 161.8 high, at a width of 1280 ---------- */
+.gi-stack { container-type: inline-size; margin: clamp(28px, 2.8vw, 54px) var(--p) 0; } .gi-tabs { --u: max(1px, calc(100cqw / 1180)); display: flex; flex-wrap: wrap; justify-content: center; gap: calc(12 * var(--u)) calc(20 * var(--u)); }
+.gi-room { --s: calc(100cqw / 1280); min-height: calc(429 * var(--s)); margin-top: clamp(22px, 2.6vw, 50px); }
+.gi-panel { position: relative; overflow: hidden; height: calc((72 + var(--rows) * 161.8 + (var(--rows) - 1) * 33.2) * var(--s)); border: 1px solid rgb(255 255 255 / .12); border-radius: calc(16 * var(--s)); background: #020309; transition: height 1.02s var(--gentle); }
+.gi-tools { position: absolute; inset: calc(36 * var(--s)) calc(35 * var(--s)) auto; display: flex; flex-wrap: wrap; gap: calc(33.2 * var(--s)) calc(32.6 * var(--s)); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; } .gi-tools--mid { justify-content: center; } .gi-tools.is-on { opacity: 1; visibility: visible; transition: opacity .8s ease .12s, visibility 0s; }
+.gi-tool { position: relative; width: calc(200.2 * var(--s)); height: calc(161.8 * var(--s)); background: var(--tiles) var(--at) / calc(var(--n) * 100%) 100% no-repeat; }
+/* under the pointer the logo grows to 1.3 and the border turns blue, in 1.66 s */
+.gi-tool i { position: absolute; left: 28.42%; top: 12.98%; width: 42.96%; height: 38.32%; background: var(--logos) var(--at) / calc(var(--n) * 100%) 100% no-repeat; transition: transform 1.66s var(--gentle); } .gi-tool::after { content: ''; position: absolute; inset: 0; border: 1px solid #1447e6; border-radius: calc(8 * var(--s)); opacity: 0; transition: opacity 1.66s var(--gentle); }
+.gi-tool.is-lit i { transform: scale(1.3026); } .gi-tool.is-lit::after { opacity: 1; }
+@media (hover: hover) { .gi-tool:hover i { transform: scale(1.3026); } .gi-tool:hover::after { opacity: 1; } }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .gc-ix { --gap: 20px; } .gi-top .go-h { grid-column: 1 / 13; } .gi-top .go-p { grid-column: 1 / 11; margin-top: 18px; padding-bottom: 0; }
+  .gi-steps .gi-about, .gi-steps ol, .gi-filters p, .gi-filters > div, .gi-side .gi-about, .gi-side > :nth-child(2) { grid-column: 1 / 13; } .gi-steps ol, .gi-side > :nth-child(2) { margin-top: 30px; } .gi-filters > div { margin-top: 16px; }
+}
+/* on a phone her 1440 design is shown in parts, large enough to be read */
+@media (max-width: 640px) {
+  .gi-top .go-p { grid-column: 1 / 13; } .gi-head .gi-about { display: block; } .gi-head .go-p { margin-top: 8px !important; }
+  .gi-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; } .gi-steps .gi-tag { --u: calc((100cqw - 14px) / 256.4); }
+  .gi-tries { grid-template-columns: 1fr; } .gi-tries li { padding-left: 0; padding-right: 0; } .gi-tries li + li { border-left: 0; border-top: 1px solid var(--hair); } .gi-try { height: 168px; }
+  .gi-bar { --u: calc(100cqw / 404); gap: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)) 0; }
+  .gi-menus { --u: calc(100cqw / 256); height: calc(430 * var(--u)); } .gi-menu { display: block; } .gi-menu > div + div { margin-left: calc(3 * var(--u)); } .gi-menu:not(.gi-menu--what) > div + div { margin-top: calc(-118 * var(--u)); margin-left: calc(-8 * var(--u)); } .gi-menu--engineering > div + div { margin-top: calc(-88 * var(--u)) !important; }
+  .gi-cards { grid-template-columns: 1fr; row-gap: 14px; } .gi-cards > div:last-child { gap: 14px; } .gi-wide { display: none; }
+  .gi-faq { --row: calc(100cqw / 432); } .gi-faq li { height: calc(var(--shut-p) * var(--row)); } .gi-faq li.is-open { height: calc(var(--open-p) * var(--row)); }
+  .gi-alerts { grid-template-columns: 1fr; } .gi-tabs { gap: 10px; }
+  .gi-room { --s: calc(100cqw / 446); min-height: calc(546 * var(--s)); } .gi-panel { height: calc((28 + var(--rows-p) * 161.8 + (var(--rows-p) - 1) * 16) * var(--s)); } .gi-tools { inset: calc(14 * var(--s)) calc(13 * var(--s)) auto; gap: calc(16 * var(--s)); }
+}
+@media (prefers-reduced-motion: reduce) { .gc-ix :is(.gi-two > *, .gi-card > *, .gi-menu, .gi-menu.is-on, .gi-menu i, .gi-faq li, .gi-faq picture, .gi-panel, .gi-tools, .gi-tools.is-on, .gi-tool i, .gi-tool::after) { transition: none; } .gi-tool::after { transition: none; } }

@@ -4,12 +4,14 @@ import SiteFooter from '../components/SiteFooter'
 import AnomalyObservatory from './case-studies/AnomalyObservatory'
 import AbandonedGym from './case-studies/AbandonedGym'
 import BharatSanskriti from './case-studies/BharatSanskriti'
+import GloitelConsulting from './case-studies/GloitelConsulting'
 
 // Case studies that have their own page. The rest show the stub until they are built.
 const PAGES = {
   'the-anomaly-observatory': AnomalyObservatory,
   'the-abandoned-gym-after-the-flood': AbandonedGym,
   'bharat-sanskriti-website': BharatSanskriti,
+  'gloitel-consulting-website-redesign': GloitelConsulting,
 }
 
 export default function CaseStudy() {

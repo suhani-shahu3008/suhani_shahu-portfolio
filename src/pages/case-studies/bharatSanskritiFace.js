@@ -5,7 +5,7 @@
 const W = 1920, H = 1080, FLOOR = 6, TEX = 256
 const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 30)))
 
-async function takeApart(img, live) {
+export async function takeApart(img, live) {
   await img.decode()
   const c = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = c.getContext('2d', { willReadFrequently: true })
   await idle(); if (!live()) return null
@@ -43,7 +43,7 @@ const DOTS = [`${HEAD}layout(location=0) in uvec2 at; layout(location=1) in uint
   void main(){ vec2 p = vec2(at) + .5 + texelFetch(off, ivec2(int(dot_) % ${TEX}, int(dot_) / ${TEX}), 0).xy; c = texelFetch(pic, ivec2(at), 0).rgb; mid = vec2(p.x, ${H}. - p.y); gl_PointSize = 3.; gl_Position = vec4(p.x / ${W / 2}. - 1., 1. - p.y / ${H / 2}., 0., 1.); }`,
 `${HEAD}in vec3 c; flat in vec2 mid; out vec4 o; void main(){ vec2 d = max(vec2(0.), 1. - abs(gl_FragCoord.xy - mid)); o = vec4(c * d.x * d.y, 1.); }`]
 
-function makePainter(canvas, { px, still, at, dot, home }) {
+export function makePainter(canvas, { px, still, at, dot, home }) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false })
   if (!gl) return null
   const program = (src) => {
