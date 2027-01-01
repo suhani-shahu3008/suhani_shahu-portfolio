@@ -1,0 +1,84 @@
+/* 02 Project overview & concept. Same grid as the Anomaly Observatory's overview: 12 columns, 24px apart, inside the page margin; the statement over nine of them, the notes over the last three. Everything is scoped under .sl.
+   --pw, --px: width and left edge of the laptop picture. Every element's normal state is its finished state. */
+.sl-ov { --hair: rgba(214, 226, 255, .2); --label: #a3bcfa; position: relative; z-index: 0; padding: clamp(56px, 5vw, 72px) 0 clamp(64px, 6vw, 96px); overflow-x: clip; }
+.sl-ov em { font-style: normal; color: var(--blue-text); white-space: nowrap; }
+.sl-label, .sl-key { font-weight: 500; font-size: 12px; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+.sl-label span { margin-right: 14px; }
+.sl-ov__label { margin: 0 var(--p); padding-top: 16px; position: relative; } .sl-ov__label::before { content: ''; position: absolute; left: 0; top: 0; width: calc((100% - 264px) * 7 / 12 + 144px); height: 1px; background: var(--hair); }
+.sl-ov__top, .sl-way__stops ol, .sl-way__idea, .sl-concept, .sl-concept__list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.sl-ov__top { align-items: end; margin: clamp(28px, 2.6vw, 40px) var(--p) 0; }
+.sl-ov__top h2 { grid-column: 1 / 10; font-weight: 500; font-size: clamp(32px, 3.9vw, 72px); line-height: 1.07; letter-spacing: -.028em; text-wrap: balance; }
+.sl-ov__top > p { grid-column: 10 / -1; margin-bottom: 6px; padding-top: 14px; border-top: 1px solid var(--hair); font-size: clamp(16px, 1.11vw, 20px); line-height: 1.52; color: rgba(243, 246, 255, .88); text-wrap: pretty; }
+
+/* ---------- the route: three stops, then into the laptop ---------- */
+.sl-way { position: relative; margin-top: clamp(48px, 4.4vw, 76px); padding-bottom: 4.6vw; --pw: 100vw; --px: 0px; }
+.sl-way__stops { position: relative; z-index: 2; }
+.sl-way__stops .sl-key { margin: 0 var(--p) 14px; }
+.sl-way__stops ol, .sl-concept__list { list-style: none; margin: 0; padding: 0; }
+.sl-way__stops ol { display: block; position: relative; height: 13vw; min-height: 176px; }
+.sl-stop { position: absolute; left: var(--p); top: 0; width: 17.5vw; padding-top: 30px; transition: opacity .6s cubic-bezier(.2, .7, .1, 1); }
+.sl-stop:nth-child(2) { left: 34.5vw; top: 2.9vw; width: 24vw; } .sl-stop:nth-child(3) { left: calc(70.8vw - 7px); top: 6.4vw; padding: 0 0 0 30px; width: 24vw; }
+.sl-stop i, .sl-concept__list i { position: absolute; left: 0; top: 0; z-index: 3; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--blue); background: #fff; box-shadow: 0 0 0 5px var(--bg); transition: border-color .45s, background .45s; }
+.sl-stop:nth-child(3) i { top: 5px; }
+.sl-stop h3 { font-weight: 500; font-size: clamp(21px, 1.74vw, 32px); line-height: 1.2; letter-spacing: -.012em; } .sl-stop h3::first-letter { text-transform: uppercase; }
+.sl-stop p { margin-top: 6px; font-size: clamp(15px, 1.08vw, 19px); line-height: 1.5; color: var(--soft); text-wrap: balance; }
+.sl-stop.is-ahead { opacity: .42; } .sl-stop.is-ahead i, .sl-concept__list .is-ahead i { border-color: rgba(163, 188, 250, .5); background: var(--bg); }
+
+.sl-way__line { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke-linejoin: round; }
+.sl-way__line .is-plan { stroke: rgba(163, 188, 250, .26); stroke-width: 1.5; } .sl-way__line .is-road { stroke: var(--blue); stroke-width: 2.5; } .sl-way__line .is-map { stroke: #1b57f0; }
+.sl-way__line g { opacity: 0; } .sl-way__line circle:first-child { fill: rgba(108, 151, 255, .3); } .sl-way__line circle:last-child { fill: #fff; }
+
+.sl-scene { position: relative; z-index: 0; margin: -5.4vw 0 0; aspect-ratio: 4096 / 2660; overflow: hidden; background: var(--bg); } /* the room in the picture is pure black: where it is darker than the page, the page shows */
+.sl .sl-scene img { position: absolute; left: var(--px); top: 0; width: var(--pw); height: auto; aspect-ratio: 4096 / 2731; max-width: none; mix-blend-mode: lighten; }
+.sl-scene__dusk { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+.sl-scene__shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 2%, transparent 22%), linear-gradient(90deg, var(--bg), transparent 12%), linear-gradient(270deg, var(--bg), transparent 16%); }
+.sl-way__idea { position: absolute; z-index: 2; left: var(--p); right: var(--p); bottom: 0; align-items: end; }
+.sl-way__idea > div { grid-column: 1 / 9; display: grid; gap: 14px; }
+.sl-way__idea h3, .sl-concept__title h3 { font-weight: 500; font-size: clamp(25px, 2.78vw, 52px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.sl-way__idea dl { grid-column: 10 / -1; display: grid; gap: 12px; }
+.sl-way__idea dl > div { padding-top: 10px; border-top: 1px solid rgba(214, 226, 255, .28); }
+.sl-way__idea dt { font-weight: 500; font-size: 12px; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
+.sl-way__idea dd { margin-top: 3px; font-size: clamp(15px, 1.05vw, 19px); line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- the concept: heading and truck on the left, the photograph beside both, and the three parts on a line underneath; no words on the pictures ---------- */
+.sl-concept { position: relative; margin: clamp(72px, 7vw, 124px) var(--p) 0; }
+.sl-concept__title { grid-column: 1 / 8; display: grid; gap: 14px; margin-bottom: clamp(24px, 2vw, 36px); }
+.sl-concept figure { position: relative; margin: 0; overflow: hidden; border-radius: 4px; background: #0d1016; }
+.sl-concept__truck { grid-column: 1 / 8; aspect-ratio: 5 / 4; } .sl-concept__world { grid-column: 8 / -1; grid-row: 1 / 3; }
+.sl .sl-concept img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; } .sl .sl-concept__world img { object-position: 42% 50%; }
+.sl-concept figure::after { content: ''; position: absolute; inset: 0; background: #07090d; opacity: var(--night, 0); }
+.sl-concept__list { grid-column: 1 / -1; position: relative; margin-top: clamp(32px, 3vw, 52px); }
+.sl-concept__list::before { content: ''; position: absolute; left: 0; right: 0; top: 6.5px; height: 2px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(var(--run, 1)); }
+.sl-concept__list li { position: relative; grid-column: span 4; padding: 32px 12% 0 0; }
+.sl-concept__list h4 { margin: 0; font-weight: 500; font-size: clamp(18px, 1.46vw, 27px); line-height: 1.2; letter-spacing: -.01em; }
+.sl-concept__list p { margin-top: 7px; font-size: clamp(15px, 1.05vw, 19px); line-height: 1.5; color: rgba(243, 246, 255, .84); text-wrap: pretty; }
+
+/* ---------- tablet and phone: the route runs down the left edge, then turns into the laptop ---------- */
+@media (max-width: 1360px) and (min-width: 901px) { .sl-way { padding-bottom: 8vw; } } /* the details get taller here: they stay clear of the laptop */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .sl-ov__top h2 { grid-column: 1 / 9; } .sl-ov__top > p { grid-column: 9 / -1; } .sl-way__idea dl { grid-column: 9 / -1; } .sl-way__idea > div { grid-column: 1 / 8; }
+  .sl-way { padding-bottom: 13vw; } .sl-stop:nth-child(3) { width: 27vw; }
+}
+@media (max-width: 900px) {
+  .sl-ov__label::before { width: 100%; }
+  .sl-ov__top h2 { font-size: clamp(32px, 5.5vw, 48px); } .sl-way__idea h3, .sl-concept__title h3 { font-size: clamp(25px, 3.9vw, 34px); }
+  .sl-ov__top { display: block; } .sl-ov__top > p { margin: 20px 0 0; max-width: 560px; }
+  .sl-way { --pw: 140vw; --px: -28vw; padding-bottom: 0; }
+  .sl-way__stops .sl-key { margin-bottom: 20px; }
+  .sl-way__stops ol { height: auto; min-height: 0; padding: 0 var(--p); display: grid; grid-template-columns: 1fr; gap: 26px; }
+  .sl .sl-stop, .sl .sl-stop:nth-child(n) { position: relative; left: 0; top: 0; width: auto; padding: 0 0 0 36px; } .sl .sl-stop:nth-child(n) i { top: 5px; }
+  .sl-scene { margin-top: 20px; aspect-ratio: auto; height: 82vw; }
+  .sl-scene__shade { background: linear-gradient(0deg, var(--bg) 2%, transparent 20%); }
+  .sl-way__idea { position: relative; left: 0; right: 0; display: block; margin: 24px var(--p) 0; }
+  .sl-way__idea dl { margin-top: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .sl-concept { margin-top: clamp(56px, 9vw, 80px); column-gap: 12px; } .sl-concept__title { grid-column: 1 / -1; gap: 12px; } .sl-concept__world { grid-row: 2; }
+  .sl-concept__list { margin-top: 32px; grid-template-columns: 1fr; row-gap: 26px; }
+  .sl-concept__list li { grid-column: 1; padding: 0 0 0 36px; max-width: 620px; } .sl-concept__list i { top: 4px; }
+  .sl-concept__list::before { display: none; } .sl-concept__list li:nth-child(2) { --n: 1; }
+  .sl-concept__list li:not(:last-child)::after { content: ''; position: absolute; left: 6.5px; top: 12px; bottom: -32px; width: 2px; background: var(--blue); transform-origin: 50% 0; transform: scaleY(clamp(0, var(--run, 1) * 3 - var(--n, 0), 1)); }
+}
+@media (max-width: 600px) {
+  .sl-way { --pw: 160vw; --px: -36vw; } .sl-scene { height: 94vw; }
+  .sl-way__idea dl { grid-template-columns: 1fr; gap: 12px; }
+  .sl-concept figure { margin: 0 calc(-1 * var(--p)); border-radius: 0; } .sl-concept__truck { grid-column: 1 / -1; } .sl-concept .sl-concept__world { grid-column: 1 / -1; grid-row: auto; margin-top: 8px; aspect-ratio: 1; }
+}

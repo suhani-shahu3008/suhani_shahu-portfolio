@@ -1,0 +1,81 @@
+/* 08 Reflection & credits (.sl-rf) and 09 Next project (.sl-nx). Grid, type and spacing of Sections 02 to 07. No boxes: type under hairlines, one wide picture between the lessons and the takeaways.
+   Every element's normal state is its finished state; the motion file only sets where it starts. No pin, no sticky. */
+.sl-rf { --hair: rgba(214, 226, 255, .2); --label: #a3bcfa; --room: clamp(84px, 9vw, 160px); --body: clamp(16px, 1.11vw, 20px); --note: clamp(15px, 1.05vw, 19px); position: relative; z-index: 0; padding: clamp(56px, 5vw, 72px) 0 0; overflow-x: clip; }
+.sl-rf em { font-style: normal; color: var(--blue-text); }
+.sl-rf :where(ul, li, dl, dd, figure, h4) { margin: 0; padding: 0; list-style: none; }
+.sl-rf h3 { font-weight: 500; font-size: clamp(25px, 2.78vw, 52px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+:is(.sl-rf__top, .sl-lr > div, .sl-ky, .sl-cr, .sl-cr dl > div) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.sl-rf [data-rule] { position: relative; } .sl-rf [data-rule]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--hair); transform: scaleX(var(--on, 1)); transform-origin: 0 50%; }
+
+/* ---------- the opening ---------- */
+.sl-rf__label { position: relative; margin: 0 var(--p); padding-top: 16px; } .sl-rf__label::before { content: ''; position: absolute; left: 0; top: 0; width: calc((100% - 264px) * 7 / 12 + 144px); height: 1px; background: var(--hair); }
+.sl-rf__top { align-items: end; } .sl-rf__label + .sl-rf__top { margin: clamp(28px, 2.6vw, 40px) var(--p) 0; }
+.sl-rf__top h2 { grid-column: 1 / 9; font-weight: 500; font-size: clamp(32px, 3.9vw, 72px); line-height: 1.07; letter-spacing: -.028em; text-wrap: balance; }
+.sl-rf__top > p { grid-column: 9 / -1; font-size: var(--body); line-height: 1.52; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- four lessons ---------- */
+.sl-lr { margin: clamp(56px, 5.8vw, 104px) var(--p) 0; }
+.sl-lr > div { padding: clamp(22px, 1.9vw, 34px) 0 clamp(44px, 4.6vw, 84px); } .sl-lr > div:last-child { padding-bottom: 0; }
+.sl-lr > div > div { grid-column: 1 / 8; } .sl-rf__k { margin-bottom: 12px; font-size: var(--note); line-height: 1.4; color: var(--label); }
+.sl-lr > div > p { grid-column: 8 / -1; padding-top: calc(var(--note) * 1.4 + 15px); font-size: var(--body); line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- the phones, from edge to edge; the picture is taller than its window and travels through it ---------- */
+.sl-ph { margin-top: clamp(56px, 6vw, 108px) !important; } .sl-ph > div { overflow: hidden; aspect-ratio: 2 / 1; }
+.sl .sl-ph img { display: block; width: 100%; max-width: none; height: auto; transform: translateY(-12.5%); }
+.sl-ph figcaption { margin: 16px var(--p) 0; font-size: var(--note); line-height: 1.48; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- key takeaways ---------- */
+.sl-ky { margin: var(--room) var(--p) 0; } .sl-ky > h3 { grid-column: 1 / 5; padding-top: clamp(22px, 1.9vw, 34px); } .sl-ky > ul { grid-column: 5 / -1; }
+.sl-ky li { display: block; padding: clamp(22px, 1.9vw, 34px) 0 clamp(40px, 3.9vw, 72px); } .sl-ky li:last-child { padding-bottom: 0; }
+.sl-ky h4 { font-weight: 500; font-size: clamp(29px, 3.54vw, 66px); line-height: 1.08; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.sl-ky li p { max-width: 36em; margin-top: clamp(12px, 1.1vw, 20px); font-size: var(--body); line-height: 1.52; color: var(--soft); text-wrap: pretty; }
+
+/* ---------- credits ---------- */
+.sl-cr { margin: var(--room) var(--p) 0; align-items: start; } .sl-cr > h3 { grid-column: 1 / 5; } .sl-cr__how { grid-column: 5 / 11; margin-top: clamp(1px, .35vw, 7px) !important; font-size: var(--body); line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+.sl-cr dl { grid-column: 1 / -1; margin-top: clamp(36px, 3.6vw, 64px); }
+.sl-cr dl > div { padding: clamp(18px, 1.5vw, 26px) 0 clamp(30px, 2.9vw, 52px); } .sl-cr dl > div:last-child { padding-bottom: 0; }
+.sl-cr dt { grid-column: 1 / 5; padding-top: .2em; font-size: var(--note); line-height: 1.4; color: var(--label); }
+.sl-cr dd { grid-column: span 4; } .sl-cr dd:is(.is-me, .is-wide) { grid-column: span 8; }
+.sl-cr h4 { font-weight: 500; font-size: clamp(19px, 1.53vw, 28px); line-height: 1.25; letter-spacing: -.015em; color: var(--ink); } .sl-cr dd p { max-width: 25em; font-size: var(--note); line-height: 1.5; color: var(--soft); text-wrap: pretty; } .sl-cr h4 + p { margin-top: 4px; } .sl-cr .is-wide p { max-width: 42em; font-size: var(--body); }
+.sl-cr .is-me h4 { font-size: clamp(25px, 2.36vw, 44px); letter-spacing: -.025em; } .sl-cr .is-me p { font-size: var(--body); }
+.sl-cr .is-me ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-top: clamp(20px, 1.9vw, 34px); } .sl-cr .is-me li { font-size: var(--note); line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+
+/* ---------- the last words, and the road to the next project: one line that leaves SpeedLine in blue and reaches the Observatory in its own pink ---------- */
+.sl-end, .sl-nx { --cx: 66vw; }
+.sl-end { margin-top: var(--room); } .sl-end p { max-width: 21em; margin: 0 var(--p); font-weight: 500; font-size: clamp(32px, 3.9vw, 72px); line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
+.sl-rt { display: block; width: calc(var(--cx) - var(--p)); height: clamp(96px, 9.3vw, 170px); margin: clamp(40px, 4.2vw, 76px) 0 clamp(24px, 2.2vw, 40px) var(--p); padding: 1.5px 1.5px 0 0; box-sizing: border-box; border-radius: 0 clamp(20px, 2.2vw, 40px) 0 0; background: linear-gradient(100deg, var(--blue-text) 45%, #c9b4ec 82%, #f3bddc); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); clip-path: inset(0 var(--ra, 0%) var(--rb, 0%) 0); }
+
+/* ================= 09 · next project ================= */
+/* --h is the height of the sky, --cx the middle of the Observatory. In the picture the ring is .4 of the height wide to each side, with sky all around it; its middle stands at 64.97% of the width and 53.3% of the height (labs/speedline-work/zoomout.py). */
+.sl-nx { --h: max(clamp(600px, 100svh, 62vw), 51vw); --star: #f5edf5; --petal: #f3bddc; position: relative; z-index: 0; height: var(--h); overflow: hidden; background: #0a0a12; color: var(--star); }
+.sl-nx__pic, .sl-nx__pic span { position: absolute; inset: 0; display: block; } .sl-nx__pic span { transform-origin: var(--cx) 53.3%; }
+.sl .sl-nx__pic img { position: absolute; top: 0; left: calc(var(--cx) - var(--h) * 1.3172); width: auto; max-width: none; height: calc(100% + 8px); }
+.sl-nx__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg), rgba(11, 13, 17, .62) 5%, rgba(11, 13, 17, .2) 12%, transparent 20%), linear-gradient(0deg, #0a0a12, rgba(10, 10, 18, .5) 7%, transparent 18%), linear-gradient(90deg, rgba(10, 10, 18, .78), rgba(10, 10, 18, .5) 24%, transparent 42%); }
+.sl-nx__say { --t: clamp(36px, calc((var(--cx) - var(--h) * .4935 - var(--p) - 36px) / 7.05), 98px); position: absolute; left: var(--p); top: 53.3%; width: calc(var(--t) * 7.05); transform: translateY(-50%); pointer-events: none; }
+.sl-nx__say .btn { pointer-events: auto; font-family: var(--sl-sans); }
+.sl-nx__k { margin-left: -1px !important; font-weight: 500; font-size: 12px; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: var(--petal); }
+/* The name: two lines of one width. In Avenir Next 500 the drawn letters are 7.139 and 7.098 em wide and start .008 and .05 em from their edge; the offsets and the spacing of each line bring both to the same left and right edge, in one line with the label, the text and the button. */
+.sl-nx h2 { margin-top: clamp(14px, 1.25vw, 24px); font-weight: 500; font-size: var(--t); line-height: .98; text-transform: uppercase; white-space: nowrap; font-kerning: normal; }
+.sl-nx h2 > span { display: block; overflow: hidden; margin: 0 -.08em; padding: 0 .08em; } .sl-nx h2 > span > span { display: inline-block; margin-left: -.008em; letter-spacing: -.012em; word-spacing: -.02em; }
+.sl-nx h2 > span:last-child { color: var(--petal); } .sl-nx h2 > span:last-child > span { margin-left: -.05em; letter-spacing: -.0099em; word-spacing: 0; }
+.sl-nx__what { margin-left: -.03em !important; margin-top: clamp(20px, 1.8vw, 36px) !important; font-weight: 500; font-size: clamp(18px, 1.46vw, 27px); line-height: 1.32; text-wrap: balance; }
+.sl-nx__p { margin-left: -.03em !important; margin-top: 12px !important; font-size: clamp(15px, 1.11vw, 20px); line-height: 1.55; color: rgba(245, 237, 245, .84); text-wrap: pretty; }
+.sl-nx__say .btn { margin-top: clamp(22px, 2.1vw, 38px); } .sl-nx .btn-icon { transition: transform .3s; } .sl-nx .btn:hover .btn-icon { transform: translate(3px, -3px); }
+
+@media (max-width: 1100px) {
+  .sl-rf__top > p { grid-column: 8 / -1; } .sl-rf__top h2 { grid-column: 1 / 8; }
+}
+@media (max-width: 900px) {
+  .sl-rf__top h2, .sl-rf__top > p, .sl-lr > div > div, .sl-ky > h3, .sl-ky > ul, .sl-cr > h3, .sl-cr__how { grid-column: 1 / -1; }
+  .sl-rf__top > p { max-width: 36em; margin-top: 22px; } .sl-lr > div > p { grid-column: 1 / -1; max-width: 38em; padding-top: 14px; } .sl-ky > h3 { padding: 0 0 26px; } .sl-cr__how { max-width: 38em; margin-top: 14px !important; }
+  .sl-ph > div { aspect-ratio: 5 / 4; } .sl .sl-ph img { width: 140%; margin-left: -20%; transform: translateY(-7.1%); }
+  /* the Observatory first, its words under it */
+  .sl-end, .sl-nx { --cx: 50vw; } .sl-nx { --h: min(104vw, 900px); height: auto; padding-bottom: clamp(48px, 9vw, 84px); }
+  .sl-nx__pic { position: relative; inset: auto; height: var(--h); overflow: hidden; } .sl-nx__pic::after { background: linear-gradient(180deg, var(--bg), rgba(11, 13, 17, .5) 5%, transparent 14%), linear-gradient(0deg, #0a0a12, rgba(10, 10, 18, .6) 6%, transparent 15%); }
+  .sl-nx__say { --t: min(calc((100vw - var(--p) * 2) / 7.05), 78px); position: static; width: auto; margin: 18px var(--p) 0; transform: none; } .sl-nx__p { max-width: 34em; }
+}
+@media (max-width: 600px) {
+  .sl-cr dl > div { display: block; } .sl-cr dt { margin-bottom: 14px; } .sl-cr dd + dd { margin-top: 20px; } .sl-cr .is-me ul { grid-template-columns: 1fr; gap: 8px; }
+  .sl-nx__say .btn { width: 100%; } .sl-rt { height: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-nx .btn-icon { transition: none; } }
